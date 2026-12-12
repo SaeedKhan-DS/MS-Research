@@ -1,0 +1,19 @@
+date,weekday,dataset_Holiday,python_holidays,python_holidays_name,events_table,python_holidays_comparison,eid_window_comparison,action
+2023-07-27,Thursday,0,True,Ashura,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2023-07-28,Friday,0,True,Ashura,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2023-09-29,Friday,0,True,Prophet's Birthday,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2023-11-09,Thursday,0,True,Iqbal Day,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-02-05,Monday,0,True,Kashmir Solidarity Day,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-05-28,Tuesday,0,True,Youm-e-Takbeer,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-06-16,Sunday,1,False,,,dataset flag; not in python-holidays — near (±1 day) a python-holidays date,dataset flag adjacent (±1 day) to an Eid window (possible pre/post-Eid holiday),review against official notification; original value retained
+2024-06-19,Wednesday,0,True,Eid al-Adha,eid_adha,python-holidays date; NOT flagged in dataset — near (±1 day) a dataset-flagged date,eid_adha window day: dataset NOT flagged,review against official notification; original value retained
+2024-07-15,Monday,0,True,Ashura,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-07-16,Tuesday,0,True,Ashura,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-09-17,Tuesday,0,True,Prophet's Birthday,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2024-11-09,Saturday,0,True,Iqbal Day,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2025-02-05,Wednesday,0,True,Kashmir Solidarity Day,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2025-03-30,Sunday,1,False,,,dataset flag; not in python-holidays — near (±1 day) a python-holidays date,dataset flag adjacent (±1 day) to an Eid window (possible pre/post-Eid holiday),review against official notification; original value retained
+2025-04-02,Wednesday,0,True,Eid al-Fitr,eid_fitr,python-holidays date; NOT flagged in dataset — near (±1 day) a dataset-flagged date,eid_fitr window day: dataset NOT flagged,review against official notification; original value retained
+2025-05-28,Wednesday,0,True,Youm-e-Takbeer,,python-holidays date; NOT flagged in dataset,,review against official notification; original value retained
+2025-06-06,Friday,1,False,,,dataset flag; not in python-holidays — near (±1 day) a python-holidays date,dataset flag adjacent (±1 day) to an Eid window (possible pre/post-Eid holiday),review against official notification; original value retained
+2025-06-09,Monday,0,True,Eid al-Adha,eid_adha,python-holidays date; NOT flagged in dataset — near (±1 day) a dataset-flagged date,eid_adha window day: dataset NOT flagged,review against official notification; original value retained

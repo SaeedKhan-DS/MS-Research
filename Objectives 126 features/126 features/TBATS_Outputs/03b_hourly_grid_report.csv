@@ -1,0 +1,10 @@
+item,value
+grid_first_target_time,2023-07-06 09:00:00
+grid_last_target_time,2025-06-30 18:00:00
+n_grid_hours,17410
+n_rows_in_artifact,17410
+n_grid_hours_without_a_row,0
+n_grid_hours_target_unobserved (NaN),2
+n_usable_development_rows,13787
+n_locked_test_eligible_rows,2611
+policy,no demand value is interpolated; gaps are handled by contiguous-run estimation + state propagation without update (TBATS)

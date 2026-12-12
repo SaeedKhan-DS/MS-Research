@@ -1,0 +1,49 @@
+section,check,status,critical,result
+provenance,"required artifacts present (full-row parquet, eligibility CSV, manifest)",PASS,True,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs
+provenance,SHA-256 of objective_2_1_selected_features_full_rows.parquet equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,SHA-256 of objective_2_1_modeling_eligibility.csv equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,SHA-256 of objective_2_1_selected_features_modeling_subset.parquet equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,manifest row counts equal loaded row counts,PASS,True,"full 17410, elig 17410"
+provenance,artifacts are not synthetic demo output,PASS,True,synthetic flag = False
+provenance,Objective 2.1 validation summary contains no FAIL,PASS,True,"{'PASS': 32, 'INFO': 2, 'NOT_PERFORMED': 1}"
+provenance,Objective 2.1 horizon is 1 h,PASS,True,1
+schema,full-row file has the documented metadata columns,PASS,True,[]
+schema,eligibility manifest has the documented columns,PASS,True,[]
+schema,feature column names are unique,PASS,True,0
+schema,at least one selected predictor,PASS,True,126 predictors
+schema,all predictors are numeric/boolean,PASS,True,[]
+schema,no target / metadata / diagnostic / forecast-weather / unverified-calendar columns among predictors,PASS,True,[]
+schema,predictors == Objective 2.1 consensus RETAIN set,PASS,True,126 vs 126; sym.diff 0
+schema,predictor count equals the 126 used by the LightGBM notebook,PASS,False,126 predictors
+schema,ordered predictor list identical to the LightGBM notebook's selected_features.txt,PASS,True,126 reference vs 126 loaded; same set=True; same order=True
+alignment,forecast origins unique and strictly chronological,PASS,True,2023-07-06 08:00:00 -> 2025-06-30 17:00:00
+alignment,row_id unique and equals canonical position,PASS,True,
+alignment,full-row and eligibility timestamps identical row by row,PASS,True,
+alignment,target_time - forecast_origin == exactly 1 hour for every row,PASS,True,['0 days 01:00:00']
+alignment,regular hourly origin grid,PASS,False,0 non-hourly steps (informational)
+alignment,no duplicate rows (ignoring row_id),PASS,True,0
+values,no infinite predictor values,PASS,True,0
+values,audit_n_missing_selected_features equals recomputed missing count,PASS,True,
+values,target has no infinities; NaN positions equal eligibility target_observed==False (target never imputed),PASS,True,2 missing targets
+partitions,partition labels are the documented set,PASS,True,"{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+partitions,locked test is one contiguous block after all development origins,PASS,True,locked from 2025-03-13 22:00:00
+partitions,all development TARGET times precede the locked test start (purge verified),PASS,True,last dev target 2025-03-13 21:00:00
+partitions,usable-development rows are development rows with observed target,PASS,True,
+partitions,locked-test-eligible rows are locked-test rows with observed target,PASS,True,
+target definition,origin demand verified as an available selected predictor (development rows only) -> persistence eligible,PASS,False,matching predictor(s): ['y__lag1']
+target definition,target equals Objective 1 demand at origin + 1 h (equality only; all rows),PASS,True,0 mismatches in 17410 rows; source 01_analysis_ready_dataset.parquet
+design,calibration and final-training rows are disjoint usable development rows,PASS,True,"train 12306, calibration 1480"
+design,every final-training TARGET time precedes the calibration start (no label overlap),PASS,True,last train target 2025-01-11 04:00:00 < 2025-01-11 05:00:00
+design,calibration block ends before the locked test start (targets included),PASS,True,2025-03-13 20:00:00 / last target 2025-03-13 21:00:00 < 2025-03-13 22:00:00
+design,tuning fold 1: train targets precede validation; validation ends before calibration; train within final-train block,PASS,True,"train 9685, val 1141 (2024-09-09 21:00:00 -> 2024-11-10 12:00:00)"
+design,locked test rows lie after calibration block and are not in any training/tuning set,PASS,True,2611 eligible test rows from 2025-03-13 22:00:00
+hybrid design,final-fit pool targets precede the end boundary and the locked test,PASS,True,"12306 rows, last target 2025-01-11 04:00:00 < 2025-01-11 05:00:00"
+hybrid design,OOF block 1: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 6165 (last target 2024-04-16 04:00:00), block 1080 [2024-04-16 05:00:00 -> 2024-05-31 05:00:00)"
+hybrid design,OOF block 2: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 7245 (last target 2024-05-31 04:00:00), block 1080 [2024-05-31 05:00:00 -> 2024-07-15 05:00:00)"
+hybrid design,OOF block 3: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 8325 (last target 2024-07-15 04:00:00), block 1080 [2024-07-15 05:00:00 -> 2024-08-29 05:00:00)"
+hybrid design,OOF block 4: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 9405 (last target 2024-08-29 04:00:00), block 743 [2024-08-29 05:00:00 -> 2024-10-13 05:00:00)"
+hybrid design,OOF block 5: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 10148 (last target 2024-10-13 04:00:00), block 1078 [2024-10-13 05:00:00 -> 2024-11-27 05:00:00)"
+hybrid design,OOF block 6: non-empty; every training target < block start and <= every block forecast origin; block outside holdout/test,PASS,True,"train 11226 (last target 2024-11-27 04:00:00), block 1080 [2024-11-27 05:00:00 -> 2025-01-11 05:00:00)"
+reproducibility,saved XGBoost model reloads and reproduces predictions (max abs diff <= 1e-06),PASS,True,0.000e+00
+reproducibility,saved CatBoost meta model reloads and reproduces predictions (max abs diff <= 1e-06),PASS,True,0.000e+00
+reproducibility,saved Prophet model reloads and reproduces predictions (max abs diff <= 1e-06),PASS,True,0.000e+00

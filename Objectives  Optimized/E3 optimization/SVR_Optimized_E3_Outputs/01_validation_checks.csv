@@ -1,0 +1,38 @@
+section,check,status,result
+provenance,SHA-256 of objective_2_1_selected_features_full_rows.parquet equals the Objective 2.1 manifest value,PASS,listed in manifest
+provenance,SHA-256 of objective_2_1_modeling_eligibility.csv equals the Objective 2.1 manifest value,PASS,listed in manifest
+provenance,artefacts are not synthetic demo output,PASS,synthetic flag = False
+provenance,Objective 2.1 horizon is 1 h,PASS,1
+schema,full-row file has the documented metadata columns,PASS,[]
+schema,eligibility manifest has the documented columns,PASS,[]
+schema,feature column names are unique strings,PASS,
+schema,at least one predictor,PASS,126 Objective 2.1 predictors
+schema,all predictors are numeric/boolean,PASS,[]
+schema,no target / metadata / diagnostic / forecast-weather / unverified-calendar columns among predictors,PASS,[]
+schema,predictors == Objective 2.1 consensus RETAIN set,PASS,126 predictors
+alignment,forecast origins unique and strictly chronological,PASS,2023-07-06 08:00:00 -> 2025-06-30 17:00:00
+alignment,row_id equals canonical position,PASS,
+alignment,full-row and eligibility timestamps identical row by row,PASS,
+alignment,target_time - forecast_origin == exactly 1 hour for every row,PASS,
+values,no infinite predictor values,PASS,0
+values,target never imputed: NaN positions equal target_observed == False,PASS,2 missing targets
+partitions,partition labels are the documented set,PASS,"{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+partitions,locked test is one contiguous block after all development origins,PASS,locked from 2025-03-13 22:00:00
+partitions,all development TARGET times precede the locked-test start (purge verified),PASS,last dev target 2025-03-13 21:00:00
+partitions,usable-development rows are development rows with observed target,PASS,
+target definition,origin demand verified as an available predictor (development rows) -> valid anchor D(o),PASS,matching predictor(s): ['y__lag1']
+design,held-out block and final-training rows are disjoint usable development rows,PASS,"train 12306, held-out 1480"
+design,every final-training TARGET time precedes the held-out start (no label overlap),PASS,2025-01-11 04:00:00 < 2025-01-11 05:00:00
+design,held-out block ends before the locked test starts (targets included),PASS,2025-03-13 20:00:00 / last target 2025-03-13 21:00:00 < 2025-03-13 22:00:00
+design,tuning fold 1: train targets precede validation; validation ends before the held-out block; train within final-train block,PASS,"train 9685, val 1141 (2024-09-09 21:00:00 -> 2024-11-10 12:00:00)"
+design,tuning fold 2: train targets precede validation; validation ends before the held-out block; train within final-train block,PASS,"train 10826, val 1480 (2024-11-10 13:00:00 -> 2025-01-11 04:00:00)"
+design,locked-test rows lie after the held-out block and in no training/tuning set,PASS,2611 test rows from 2025-03-13 22:00:00
+design,split sizes equal the QRF reference (train / held-out / test) -> directly comparable evaluation rows,PASS,"(12306, 1480, 2611) vs (12306, 1480, 2611)"
+features,E2 diff features are causal: identical when recomputed from demand truncated at the origin (120 random origins),PASS,0 mismatches
+features,locked-test targets are masked while development features are built,PASS,masked from 2025-03-13 22:00:00
+E0,trial 0 (baseline configuration) reproduces the Baseline stage score exactly (deterministic fits),PASS,45.078699 vs 45.078699
+final model,imputer medians equal medians recomputed from the final-training rows only,PASS,
+final model,scaler saw exactly the final-training rows,PASS,12306 == 12306
+final model,saved scikit-learn objects reload and reproduce the held-out predictions (max abs diff <= 1e-8),PASS,
+locked-test,development E2 features are identical whether or not locked-test targets are visible (no backward leakage),PASS,
+locked-test,anchor column equals demand at the origin on locked-test rows,PASS,info

@@ -1,0 +1,127 @@
+feature,family,availability_at_origin,missing_rate_train,n_unique_train
+y__lag1,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1945
+y__lag12,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1946
+y__lag24,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1950
+y__lag48,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1974
+y__lag72,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1995
+y__lag96,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1997
+y__lag168,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1996
+y__lag336,demand_lags,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1997
+y__rstd24,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11372
+y__riqr24,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1443
+y__ewm_std12,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11471
+y__ewm_std24,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11472
+y__diff1,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,476
+y__diff3,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,925
+y__diff6,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1254
+y__diff24,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,928
+y__diff168,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1345
+y__diff2nd,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,518
+y__pct1,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,10886
+y__pct24,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11017
+y__pct168,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11210
+y__slope6,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,5272
+y__slope24,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,10864
+y__momentum24,demand_changes,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11465
+y__levelchg12,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,6116
+y__maxabsstep6,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,255
+wx_temperature__lag3,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,3476
+wx_temperature__lag12,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,3475
+wx_temperature__diff3,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,3543
+wx_temperature__diff24,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,2843
+wx_temperature__rstd12,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11460
+wx_humidity__diff3,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11477
+wx_humidity__diff24,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11477
+wx_humidity__rstd12,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11474
+wx_precipitation__lag3,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,187
+wx_precipitation__diff3,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,320
+wx_precipitation__rstd12,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,2433
+wx_cdd__sum24,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,5281
+wx_temp_x_weekend,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,2107
+wx_humidex__at_origin,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11472
+cyc_hour_sin,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,14
+cyc_hour_cos,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,14
+cyc_dow_sin,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,7
+cyc_dow_cos,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,4
+cyc_doy_sin,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,365
+seas_doy,other,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,365
+seas_fourier_annual2_cos,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,365
+seas_fourier_annual3_sin,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,365
+seas_fourier_annual3_cos,fourier_cyclical,known in advance (deterministic calendar / Fourier encoding),0.0,243
+seas_profile_how_expanding,seasonal_profile,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11176
+seas_profile_how_4w,seasonal_profile,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,5519
+spec336__band_semi_daily,spectral,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11475
+spec336__band_daily,spectral,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11474
+spec336__total_power,spectral,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,11475
+cal_hour,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,24
+cal_dow,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,7
+cal_is_weekend,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,2
+cal_is_jumuah,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,2
+cal_peak_winter,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,2
+cal_peak_summer,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,2
+cal_peak_any,calendar,known in advance (deterministic calendar / Fourier encoding),0.0,2
+wx_cdd_x_weekend,weather_wx,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,1055
+y__paper_lag128,demand_rolling_stats,demand-derived (history up to origin; parity-tested where the definition is a lag / rolling statistic),0.0,1997
+atto_temperature_2m__paper_std12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11091
+atto_temperature_2m__paper_ewmstd12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11475
+atto_temperature_2m__paper_minmax12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,3888
+atto_temperature_2m__paper_skew12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11450
+atto_temperature_2m__paper_minmax24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,7410
+atto_temperature_2m__paper_skew24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11315
+atto_temperature_2m__paper_lag128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,734
+atto_temperature_2m__paper_minmax128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,8220
+atto_relative_humidity_2m__paper_std12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11472
+atto_relative_humidity_2m__paper_skew12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11473
+atto_relative_humidity_2m__paper_std24,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11352
+atto_relative_humidity_2m__paper_skew128,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11470
+atto_precipitation__paper_skew128,weather_station_precipitation,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,1834
+atto_wind_speed_10m__paper_skew12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11383
+atto_wind_speed_10m__paper_minmax24,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,9594
+atto_wind_speed_10m__paper_std128,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11375
+atto_wind_speed_10m__paper_skew128,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11373
+atto_wind_speed_10m__paper_kurt128,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11376
+chak_temperature_2m__paper_kurt12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11458
+chak_temperature_2m__paper_minmax24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,7545
+chak_temperature_2m__paper_minmax128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,8457
+chak_relative_humidity_2m__paper_std12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11476
+chak_relative_humidity_2m__paper_p5012,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,6933
+chak_relative_humidity_2m__paper_minmax24,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,9724
+chak_relative_humidity_2m__paper_minmax128,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,10916
+chak_precipitation__paper_lag128,weather_station_precipitation,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,81
+chak_precipitation__paper_mean128,weather_station_precipitation,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,587
+chak_wind_speed_10m__paper_std24,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11434
+isla_temperature_2m__paper_kurt12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11442
+isla_temperature_2m__paper_kurt128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11451
+isla_relative_humidity_2m__paper_minmax12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,7670
+isla_relative_humidity_2m__paper_std128,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11471
+isla_precipitation__paper_kurt24,weather_station_precipitation,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,1612
+isla_precipitation__paper_kurt128,weather_station_precipitation,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,2132
+isla_wind_speed_10m__paper_lag12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,1475
+isla_wind_speed_10m__paper_skew12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11437
+isla_wind_speed_10m__paper_kurt12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11437
+isla_wind_speed_10m__paper_p5012,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,5096
+jehl_temperature_2m__paper_ewmstd12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11472
+jehl_temperature_2m__paper_skew12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11462
+jehl_temperature_2m__paper_kurt12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11461
+jehl_temperature_2m__paper_ewmstd24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11474
+jehl_temperature_2m__paper_skew24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11320
+jehl_temperature_2m__paper_skew128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11450
+jehl_relative_humidity_2m__paper_std12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11476
+jehl_relative_humidity_2m__paper_minmax24,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,9787
+jehl_wind_speed_10m__paper_kurt24,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11428
+jehl_wind_speed_10m__paper_minmax128,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,10182
+jehl_wind_speed_10m__paper_kurt128,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11440
+rawa_temperature_2m__paper_minmax12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,3891
+rawa_temperature_2m__paper_skew12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11455
+rawa_temperature_2m__paper_kurt12,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11455
+rawa_temperature_2m__paper_lag24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,770
+rawa_temperature_2m__paper_minmax24,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,7657
+rawa_temperature_2m__paper_lag128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,770
+rawa_temperature_2m__paper_ewmmean128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11475
+rawa_temperature_2m__paper_kurt128,weather_station_temperature,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11448
+rawa_relative_humidity_2m__paper_minmax12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,6264
+rawa_relative_humidity_2m__paper_kurt12,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11476
+rawa_relative_humidity_2m__paper_std24,weather_station_relative_humidity,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11468
+rawa_wind_speed_10m__paper_lag12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,1520
+rawa_wind_speed_10m__paper_kurt12,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11436
+rawa_wind_speed_10m__paper_std24,weather_station_wind_speed,observed exogenous (assumed available at origin; hour convention UNVERIFIED),0.0,11425

@@ -1,0 +1,29 @@
+section,check,status,critical,result
+baseline,baseline output files on disk match output_manifest.csv (informational),PASS,False,44 files listed; mismatching: []
+algorithms,"synthetic unit + leakage tests passed (sign convention, gamma=0 equivalence, causality, delayed feedback, drift behaviour)",PASS,True,SYNTHETIC data only; see code
+adaptive-design,all rows (development stream and test) are in strictly increasing chronological order,PASS,True,2024-09-09 21:00:00 -> 2025-06-30 16:00:00
+adaptive-design,feedback availability: the target of every earlier row is observed no later than the origin of every later row (target_j <= origin_t for j < t),PASS,True,1-hour-ahead targets are revealed at the next origin
+adaptive-design,development stream ends before the locked test begins and contains no locked-test row,PASS,True,last development target 2025-03-13 21:00:00 <= first test origin 2025-03-13 22:00:00
+adaptive-design,the test stream equals the original locked-test rows (positions and targets),PASS,True,2611 rows
+adaptive-design,development stream targets equal Y_ARR at the stored positions,PASS,True,4101 rows
+adaptive-design,base quantiles are finite and ordered P10 <= P50 <= P90 on every row,PASS,True,taken from STAGES['P'] (already ordered)
+adaptive-design,burn-in smaller than the development stream and development evaluation segment non-empty,PASS,True,"development rows 4101, scored from row 720 (3381 rows)"
+adaptive-design,calibration block is a contiguous tail of the development stream (used for the EnbPI development segment),PASS,True,1480 rows
+adaptive-design,regular hourly grid across the stream (informational: windows are counted in rows),WARN,False,4 non-hourly steps
+selection,no candidate evaluated on development used a fallback (min_hist) interval in the scored segment,PASS,True,burn-in covers the warm-up
+enbpi,EnbPI ensemble is trained on the frozen final-training rows only (no calibration or test row),PASS,True,"12306 rows, B=10, 30 trees each, 136 rows without an out-of-bag model dropped"
+test-protocol,[80 %] rolling_W168: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,rolling_W168
+test-protocol,[80 %] aci_sym_g0.025_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,aci_sym_g0.025_W720
+test-protocol,[80 %] aci_asym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,aci_asym_g0.01_W720
+test-protocol,[90 %] rolling_W168: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,rolling_W168
+test-protocol,[90 %] aci_sym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,aci_sym_g0.01_W720
+test-protocol,[90 %] aci_asym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development),PASS,True,aci_asym_g0.01_W720
+test-protocol,every adaptive test interval was issued from a full history (no fallback interval in the test segment),PASS,True,min_hist satisfied from the first test hour
+test-protocol,the original split-CQR test arrays used here are identical to STAGES['Locked test'] lo_c / hi_c at the primary level,PASS,True,bit-identical
+invariance,"raw and ordered P10/P50/P90, targets and split-CQR bounds of EVERY stage in STAGES are bit-identical to the snapshot taken before Section 10",PASS,True,5 stages x 5 arrays; changed: []
+invariance,locked-test P50 MAE is exactly unchanged,PASS,True,44.62674581922635 vs original 44.62674581922635
+invariance,"Q_HAT, PRED['P50'] and the saved conformal columns of PRED are unchanged and PRED P50 equals STAGES P50",PASS,True,Q_HAT = 4.0
+invariance,the P50 used in every Section 10 computation is the frozen one (all adaptive intervals were built from STAGES['P'] columns 0 and 2 only),PASS,True,bit-identical
+invariance,"every file written by Sections 1-9 keeps its name and SHA-256 (no baseline artifact modified, added or removed)",PASS,True,45 files compared; changed: []; missing: []
+invariance,all Section 10 outputs live inside the separate adaptive_conformal directory,PASS,True,23 files
+invariance,the frozen selection file was not changed after it was written,PASS,True,40685b43efde4308

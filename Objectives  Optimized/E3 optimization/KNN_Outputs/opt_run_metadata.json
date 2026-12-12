@@ -1,0 +1,213 @@
+{
+ "config": {
+  "horizon_hours": 1,
+  "seed": 42,
+  "n_jobs": -1,
+  "mount_drive": true,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "calibration_fold": 3,
+  "selection_folds": [
+   1,
+   2
+  ],
+  "mape_min_denominator": 1.0,
+  "k_grid": [
+   3,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30,
+   50
+  ],
+  "k_extension": [
+   75,
+   100,
+   150
+  ],
+  "weights_grid": [
+   "uniform",
+   "distance"
+  ],
+  "p_grid": [
+   1,
+   1.5,
+   2,
+   3
+  ],
+  "mae_tie_rel_tol": 0.005,
+  "rfe_step_frac": 0.1,
+  "rfe_min_features": 8,
+  "rfe_size_tol": 0.005,
+  "perm_repeats": 3,
+  "perm_max_query_rows": 500,
+  "perm_round_budget_s": 300,
+  "final_perm_repeats": 5,
+  "boot_block_hours": 24,
+  "boot_reps": 2000,
+  "representative_window_hours": 168
+ },
+ "packages": {
+  "sklearn": "1.6.1",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ },
+ "seed": 42,
+ "splits": [
+  {
+   "set": "fold 1 train",
+   "first": "2023-08-03 07:00:00",
+   "last": "2024-09-09 19:00:00",
+   "n": "9685"
+  },
+  {
+   "set": "fold 2 train",
+   "first": "2023-08-03 07:00:00",
+   "last": "2024-11-10 11:00:00",
+   "n": "10826"
+  },
+  {
+   "set": "fold 1 validation",
+   "first": "2024-09-09 21:00:00",
+   "last": "2024-11-10 12:00:00",
+   "n": "1141"
+  },
+  {
+   "set": "fold 2 validation",
+   "first": "2024-11-10 13:00:00",
+   "last": "2025-01-11 04:00:00",
+   "n": "1480"
+  },
+  {
+   "set": "final training block",
+   "first": "2023-08-03 07:00:00",
+   "last": "2025-01-11 03:00:00",
+   "n": "12306"
+  },
+  {
+   "set": "hold-out check block (fold-3 validation)",
+   "first": "2025-01-11 05:00:00",
+   "last": "2025-03-13 20:00:00",
+   "n": "1480"
+  },
+  {
+   "set": "locked test",
+   "first": "2025-03-13 22:00:00",
+   "last": "2025-06-30 16:00:00",
+   "n": "2611"
+  }
+ ],
+ "audit": [
+  {
+   "check": "SHA-256 of objective_2_1_selected_features_full_rows.parquet equals manifest",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "SHA-256 of objective_2_1_modeling_eligibility.csv equals manifest",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "artifacts are not synthetic demo output; horizon is 1 h",
+   "status": "PASS",
+   "detail": "False"
+  },
+  {
+   "check": "metadata and eligibility columns present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "unique, numeric predictors",
+   "status": "PASS",
+   "detail": "126 predictors"
+  },
+  {
+   "check": "no target/metadata/diagnostic/forecast-weather/unverified-calendar predictors",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "predictors == Objective 2.1 consensus RETAIN set",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "origins unique, chronological; row_id = position; timestamps identical to eligibility file",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "target_time - forecast_origin == exactly 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "no infinite predictor values",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "target NaN positions == target_observed False (target never imputed)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "partition labels valid",
+   "status": "PASS",
+   "detail": "{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+  },
+  {
+   "check": "locked test is one contiguous block after development; development targets precede it (purge)",
+   "status": "PASS",
+   "detail": "locked from 2025-03-13 22:00:00"
+  },
+  {
+   "check": "usable-development / locked-eligible rows are consistent with partitions and observed targets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "origin demand D(o) verified as an available predictor (development rows) -> valid anchor / persistence",
+   "status": "PASS",
+   "detail": "['y__lag1']"
+  },
+  {
+   "check": "final-training targets precede calibration start; calibration ends before locked test",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "selection fold 1: train targets precede validation; validation ends before calibration; train within final-train block",
+   "status": "PASS",
+   "detail": "train 9685, val 1141"
+  },
+  {
+   "check": "selection fold 2: train targets precede validation; validation ends before calibration; train within final-train block",
+   "status": "PASS",
+   "detail": "train 10826, val 1480"
+  },
+  {
+   "check": "locked-test rows lie after the calibration block and in no training/selection set",
+   "status": "PASS",
+   "detail": "2611 rows"
+  },
+  {
+   "check": "E2 diff features are causal (recomputed from demand truncated at the origin, 100 random origins)",
+   "status": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "check": "development diff features unchanged when locked-test targets become visible",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs"
+}

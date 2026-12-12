@@ -1,0 +1,16 @@
+item,value
+canonical rows,17410
+first timestamp,2023-07-06 08:00:00
+last timestamp,2025-06-30 17:00:00
+monotonic increasing,True
+duplicate timestamps in canonical index,0
+non-hourly steps,0
+"missing timestamps (explicit NaN rows, not fabricated)",1
+origins carrying a conflicting-duplicate flag (policy keep_first_flag upstream),1
+weather-imputed hours (upstream),1
+target missing (incl. last origin),2
+target_time - origin == 1 h for all rows,True
+timezone / DST,"assumed local wall-clock (Asia/Karachi, no DST) — UNVERIFIED; not testable from the saved artifacts"
+timestamp convention,UNVERIFIED (start vs end of hour); value stamped t assumed available at issuance t
+missing-timestamp rows,2024-09-24 21:00:00
+conflicting-duplicate origin rows,2024-09-24 20:00:00

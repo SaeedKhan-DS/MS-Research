@@ -1,0 +1,57 @@
+run_id,file,description,bytes,sha256
+20261203T052808,quantile_random_forest_ext.py,"extended Meinshausen QRF (forest family, split options, anchored target); inherits the baseline estimator",4236,617f31854ff19b20fea4297db5b3bc13f870f7960026c9bd6bed04b9df955ebc
+20261203T052808,E2_candidates_dropped_as_redundant.csv,candidate features removed before any model was fitted (constant / duplicate of an existing predictor),175,4e8aeb323c5246746ba79df6c4377adf1c20b13c69c7911547ac83857fc24e27
+20261203T052808,E2_candidate_feature_pool.csv,"experimental feature pool (new, causal) by group; the Objective 2.1 set stays the baseline",911,5c167f8b2eca2fd98dffe33e2e6bcc2da77386776abfdc792f27f0c5b03733f8
+20261203T052808,E0_baseline_development_cv.csv,E0: original QRF settings re-measured on the chronological tuning folds,714,fbb2d451a9a51f911d90de6eeba8759f9c78c8a16e3cda9492237d61f8665ebd
+20261203T052808,E1_optuna_trials.csv,"E1: every Optuna/TPE trial (100 trees, tuning folds 1-2, objective = pooled P50 MAE)",5927,e7a0ec67ccc49b47064edd0b2d3978ba3283de007fef066f0735bcb019260483
+20261203T052808,E1_param_importance.csv,E1: Optuna parameter importance (fANOVA) for pooled P50 MAE,267,9f5ad983d3522198e53ed89f570dceb72f3162d337a940123df86516c081633e
+20261203T052808,E1_topk_refit_comparison.csv,E1: top trials re-fitted at the final forest size vs E0 on the same folds (guardrail flag included),1292,73a4e0382edf56c2d70fb82cbe3cb8907c2399e82c3c44583d01cba0f4fad58c
+20261203T052808,E1_tree_count_sweep_runs.csv,tree-count sweep: pooled dev MAE per forest size and seed,424,c331a700868d9c24ef567fc58cfb244fbe6e7449f8b4fc0db01cbc478f4181d0
+20261203T052808,E1_tree_count_sweep_summary.csv,tree-count sweep: accuracy (MAE) vs stability (seed-to-seed difference),332,da1bddf3879d12148731d4f2ab1192a622761d3eb5026ec85dbb4f252e394b37
+20261203T052808,figures/E1_tree_count_sweep.png,tree-count sweep: accuracy and seed-to-seed stability,215131,65979163d5c6abb6bbf138d8a55511f2d2d942c1d36dbb53a9912a47b6430249
+20261203T052808,E2_feature_group_ablation.csv,E2: add-one-group ablation on the chronological tuning folds (same observations for every variant),909,a83eca5667f146a50bb6dfa74614bc692f4bdb2996978703689818b68ba9d480
+20261203T052808,E2_decision.json,E2: which candidate groups were retained and why (rule),247,3c19f883f0a2b82e0957566585862442ab8b3790a89ec8c1a8bdb1890f9e771d
+20261203T052808,E3_permutation_importance.csv,E3: permutation importance (MAE increase on tuning-fold-1 validation) vs impurity importance of the proxy forest,10588,cdd1f857fcf2ace251016df9c2d721d6d4c23f9c14de7c410c4d5a9880127af6
+20261203T052808,E3_correlated_pairs_top500.csv,"E3: most correlated feature pairs (|Spearman|), training rows",33621,f1305b69050bf4b675a232f0fc7f10fe123a7d187d52c99610d325b1376edbbb
+20261203T052808,E3_vif_top40_features.csv,"E3: variance inflation factors of the 40 most important features (median-imputed, diagnostic only)",1643,e0a960178cccddbe25aa32a6b76645545ae5944a7b7300764e904dcb692857aa
+20261203T052808,E3_feature_selection_subsets.csv,"E3: RFE / correlation-pruned subsets vs the full E2 set (QRF, tuning folds; ranking from fold 1, decision on fold 2)",1204,a2ce5a48e6de2830d3ef712fef1867282af23283367b35f2ee88e8e5afa8005c
+20261203T052808,E3_decision.json,E3: feature-selection decision and the final feature list,1333,f76769e1fc91170c4bcb88f39deec98da9e8cf3ae2ab36c7076694f493aa7e5d
+20261203T052808,E4_optuna_trials.csv,"E4: Extra-Trees quantile forest, every Optuna/TPE trial",2447,ab993fd751a6e4020b3e7446ea899fa5ee3723da24e435cd39bb6ae51700933a
+20261203T052808,E4_extra_trees_vs_qrf.csv,E4: Extra-Trees quantile forest vs the best Random-Forest QRF (same features/folds/forest size),748,242f7b7400eddbee7e131d74ddc3fe2ad188990b98167385f69342173ad2bd05
+20261203T052808,E5_residual_acf.csv,E5: out-of-fold residual autocorrelation,171,d7f7aa500c78670f5d53f8727e2ef7ed409bd010c837f674be5346a5045f066d
+20261203T052808,E5_residual_by_hour.csv,"E5: out-of-fold residual by hour (bias, t-statistic)",1991,6da57ec6305b6cb959ab62bfc0b3a771c7ebe5bec8f052e44f62e929963c3ab9
+20261203T052808,E5_residual_by_weekday.csv,E5: out-of-fold residual by weekday,610,aabed619faa707a1a062b56f54c8ca094136f1b79f877f0d4fef42195bdcc85b
+20261203T052808,E5_oof_predictions_training_block.csv,E5: chronological out-of-fold base-model predictions over the final training block,642737,38b80a822771622e2d0c2395759b0190ba368b1062ac4de8d556a2d2bda9392b
+20261203T052808,figures/E5_residual_diagnostics.png,E5: residual bias by hour/weekday and autocorrelation (out-of-fold),135973,cf49d37960a22bd8931b4e595e27e6b652a21d97ff9a18377c0b35242607be85
+20261203T052808,E5_residual_correction_dev_blocks.csv,E5: corrector vs base on later out-of-fold blocks (trained on earlier blocks only),2885,6ee3932302d59710bedd4e1ef05730b81649d0c54abf765df4a121e888c0d867
+20261203T052808,E5_decision.json,E5: residual-correction decision on development blocks,798,9d721e8ea21e92d8e2c2d4758a0e3566cc6c5e1830ac8778ab61cb08ce350934
+20261203T052808,E_development_ladder.csv,"development-fold results of E0-E4 (same validation observations; E1-E4 are selection-optimistic, see report)",1694,fa50d5364e6be518bcf825e69b8ced62fafc33f792d16d659dc580e3485e49f4
+20261203T052808,E_development_regime_mae.csv,"development MAE overall, in ramp periods (top decile of |y - persistence|) and at peak demand (top decile), same rows",196,c69927e36a2d4b2d3b11f0424410a8334d76b57fd7737a44943cce0d19d7dd31
+20261203T052808,E_development_mae_by_hour.csv,development MAE by target hour: E0 vs best base model,969,268e7ed159a97e550ced2ebe61ff04f6860619e16dba7023c44120caa1882648
+20261203T052808,E_development_mae_by_weekday.csv,development MAE by target weekday: E0 vs best base model,272,295d2592c5fbd72151ba5a683be39e8ab9116051009e43fa6853087e6948e1d6
+20261203T052808,models/best_optimized_qrf.joblib,best optimised quantile forest (QRFExt format; anchored flag and forest family inside),12391510,fc722c38e6767601b93aac5acc923dc748c06aa9404e36a85fe899bc8cc7335d
+20261203T052808,models/best_hybrid_lightgbm_residual.txt,LightGBM (L1) residual corrector trained on out-of-fold residuals,441320,eb88e73fbb47cdb6e8fbdc5e2c0c1100880da41c7a2417727e4cb3d40925dfcf
+20261203T052808,E6_calibration_block_comparison.csv,"descriptive: calibration-block metrics of the original, optimised and hybrid models (NOT used for selection; the block is used to calibrate)",835,ff0da0ad72b717c1ca85eafb36517bd5061390c62a4c4ccd0aeca973eb6631df
+20261203T052808,frozen_optimized_model_and_calibration_config.json,"frozen optimised / hybrid configuration, feature list and conformal adjustments - written BEFORE the locked test is read",4581,f6e75ffab0c8f03afe59aaceb26865d266681fc1d618bbc048565123b705a4ae
+20261203T052808,best_model_selected_features.txt,ordered predictor list of the optimised model,908,bcb40e8fba1fdff9ca6a2e7204e32b23d0c2fdcf9e09529724191fc29de47df9
+20261203T052808,FINAL_comparison_table_locked_test.csv,"locked-test comparison: Original QRF vs Optimized QRF vs Best Hybrid (point, interval and pinball metrics)",1075,955d1e05df4515fd95b1e314c195d3f79ff47345e9137ff853a98448da168798
+20261203T052808,FINAL_comparison_table.md,final comparison table (markdown),384,9eda1fbfd60913ce121570884d7436d02c171452a18774553ebeb5b550ff5099
+20261203T052808,locked_test_predictions_all_models.csv,"locked-test predictions of the three frozen candidates, raw and conformal bounds",565168,30e478da34b3b6f7f7537d47d65777abad2ff51213b214f350786e5bfa7c4f7b
+20261203T052808,FINAL_paired_block_bootstrap_mae_difference.csv,"paired moving-block bootstrap (24 h blocks, 2000 reps) of the locked-test MAE difference",500,d296b617100ff05df8a8ae9527467cdd45990569c08cef970561c01d7322185f
+20261203T052808,FINAL_mae_by_hour.csv,locked-test MAE by hour: three models,1500,83372698df6ae1cff8111a1224fb9b8c0cdf5314173c0aa2327b48abd80f313e
+20261203T052808,FINAL_mae_by_weekday.csv,locked-test MAE by weekday: three models,521,aa008d28f150717e93f338e007a50f8f5b9a0acc8a39541e1884744efdf804d2
+20261203T052808,FINAL_mae_by_month.csv,locked-test MAE by month: three models,390,4ff995aaccfe8e57cf35f7e732af0caf400e3ec5a4f1b01b9321362bc40431a8
+20261203T052808,FINAL_mae_in_error_regimes.csv,"locked-test MAE overall, in ramp periods (top decile |y - persistence|) and at peak demand (top decile)",349,3563fbfebeb7ff3d211d08d65e48c98343cf390b78a25c71041ebddc4673fea5
+20261203T052808,FINAL_conformal_coverage_by_month.csv,locked-test conformal coverage by month (conditional coverage / drift check),368,c22f9d955bde1f133e901b6007a54a039dde7591db3df85e9ac259894212a621
+20261203T052808,figures/FIG1_actual_vs_predicted.png,"actual vs P50 of original, optimised and hybrid models (full locked test and central week)",1223292,3883014eb885636ad17e1d629fc4da91dca4d6b9c72c93ad322122db39c9f73b
+20261203T052808,figures/FIG2_residual_distribution.png,"residual distribution and rolling bias, three models",310925,81d10a36df1907f8e49646354c849104a313953711c594a30f15a1fa36ad4c26
+20261203T052808,figures/FIG3_mae_by_hour_weekday.png,"MAE by hour and weekday on the locked test, three models",137450,af1133ec06cab0a1f4f6dae28578223ee559cc74ab8af525e9731b27fa19e3fc
+20261203T052808,FINAL_feature_importance_optimized_model.csv,"impurity importance (all features) and permutation importance (top-30 impurity features, calibration block, forest-mean proxy) of the optimised forest",2389,3e8c51d752e5417c5be2473cc90f5e27770aedaf20c1af29309fc1fbb37d8e94
+20261203T052808,figures/FIG4_feature_importance.png,feature importance of the optimised model (impurity and permutation),319978,8810fdd796d16abd08c66995d3bb2f55db94925877aff837e50148a3dd21eea6
+20261203T052808,figures/FIG5_prediction_intervals.png,"conformal 80 % prediction intervals, original vs best model, central week",1077076,4bc018e589849a1d2e3dda70c20fee385043bb17a96b81daaa5f3fc93158b9b2
+20261203T052808,FINAL_conformal_calibration_curve_E6_vs_original.csv,nominal vs observed conformal coverage at several levels: best model vs original,246,8d37964764043ddff25d8558bb7f618453d897e53731a9e6907bd13edb42c54f
+20261203T052808,figures/FIG6_original_vs_optimized.png,"original vs best model: paired errors, monthly MAE, development ladder, interval calibration",641344,84c36dc823687030ddd64be9e1d767a4a86563042f2870d4100ea5c105b1d166
+20261203T052808,final_research_report_optimization.md,"final research report: original vs optimised vs hybrid, decisions, diagnostics, limitations",7225,1b2a6336b714986427a7a4a520fb0352a5ee8c5d713fe4e95ad1067fd226c980
+20261203T052808,E0_to_E6_experiment_summary.csv,"E0-E6 summary: development MAE, adoption decision and (for the frozen candidates only) locked-test MAE",665,d07b3f0a1241d073b2e3b45c8c67fa5921d0e9ccdafbc88866bb1ed04811649e
+20261203T052808,validation_and_leakage_checks_all.csv,all validation / leakage / design checks of the baseline AND the optimisation study,6741,5b6b1f482902a8b1192641599bc1c6ae64e343fa86779c2837c6d15ff880a28b
+20261203T052808,run_metadata_optimization.json,"seeds, package versions, input hashes, configs, Optuna study info, frozen configuration, check summary",10689,ae6be5a887294536d37f502dddecbfd5288b21fb3bc34af9136ae6dd80e44195

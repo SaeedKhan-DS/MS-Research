@@ -1,0 +1,127 @@
+Feature,Group,MDI Rank,Permutation Rank,Permutation MAE Importance,Permutation RMSE Importance,Importance class,Stability,Interpretation
+y__lag1,Demand: immediate (lag 1-3),1,1,423.797,522.767,positive,rank 1-1; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__lag24)
+y__lag24,Demand: daily lags,3,2,20.634,24.486,positive,rank 2-2; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__lag48)
+y__pct24,Demand: derived (rolling/diff/ratio),8,3,1.4,1.515,positive,rank 3-8; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__diff24)
+rawa_temperature_2m__paper_ewmmean128,Weather,2,4,0.944,1.116,positive,rank 4-122; positive in 2/4 periods,Model relies on it; overlaps with other predictors (e.g. wx_cdd__sum24)
+y__diff24,Demand: derived (rolling/diff/ratio),9,5,0.897,0.659,positive,rank 5-9; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__pct24)
+cal_hour,Calendar / cyclical,12,6,0.809,0.726,positive,rank 6-10; positive in 4/4 periods,Model relies on it
+y__lag48,Demand: daily lags,4,7,0.432,0.417,positive,rank 7-11; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__lag72)
+y__diff1,Demand: derived (rolling/diff/ratio),10,8,0.39,0.242,positive,rank 3-8; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__pct1)
+y__pct1,Demand: derived (rolling/diff/ratio),11,9,0.33,0.134,positive,rank 4-9; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. y__diff1)
+cyc_hour_sin,Calendar / cyclical,17,10,0.254,0.258,positive,rank 10-21; positive in 3/4 periods,Model relies on it; overlaps with other predictors (e.g. wx_temperature__diff3)
+wx_temperature__lag3,Weather,18,11,0.202,0.178,positive,rank 11-15; positive in 4/4 periods,Model relies on it; overlaps with other predictors (e.g. wx_humidex__at_origin)
+y__lag168,Demand: weekly lags,20,12,0.11,0.146,uncertain (interval includes 0),rank 12-19; positive in 4/4 periods,Inconclusive
+y__levelchg12,Demand: derived (rolling/diff/ratio),23,13,0.108,0.096,positive,rank 13-92; positive in 1/4 periods,Model relies on it; overlaps with other predictors (e.g. y__slope24)
+rawa_temperature_2m__paper_lag128,Weather,30,14,0.106,0.094,positive,rank 14-126; positive in 1/4 periods,Model relies on it; overlaps with other predictors (e.g. atto_temperature_2m__paper_lag128)
+y__slope24,Demand: derived (rolling/diff/ratio),15,15,0.099,0.115,near zero,rank 7-15; positive in 3/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__lag96,Demand: daily lags,13,16,0.091,0.111,near zero,rank 16-36; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__lag72,Demand: daily lags,7,17,0.089,0.088,near zero,rank 13-17; positive in 3/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_cdd__sum24,Weather,5,18,0.083,0.083,near zero,rank 14-114; positive in 1/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+seas_profile_how_expanding,Other engineered,34,19,0.07,0.042,near zero,rank 19-40; positive in 0/4 periods,Little measurable reliance in this period
+wx_temperature__diff3,Weather,31,20,0.067,0.085,near zero,rank 17-29; positive in 2/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__momentum24,Demand: derived (rolling/diff/ratio),16,21,0.065,0.037,near zero,rank 21-53; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_temperature_2m__paper_lag128,Weather,25,22,0.055,0.024,near zero,rank 17-125; positive in 1/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__diff3,Demand: derived (rolling/diff/ratio),19,23,0.047,0.045,near zero,rank 15-25; positive in 2/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__pct168,Demand: derived (rolling/diff/ratio),24,24,0.047,0.023,near zero,rank 24-70; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+seas_fourier_annual2_cos,Calendar / cyclical,59,25,0.046,0.036,near zero,rank 25-93; positive in 0/4 periods,Little measurable reliance in this period
+y__diff168,Demand: derived (rolling/diff/ratio),67,26,0.044,0.023,near zero,rank 26-91; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_humidity__diff3,Weather x demand interaction,42,27,0.041,0.048,near zero,rank 27-76; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__slope6,Demand: derived (rolling/diff/ratio),29,28,0.04,0.027,near zero,rank 27-125; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+seas_profile_how_4w,Other engineered,26,29,0.039,0.048,near zero,rank 29-53; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+rawa_temperature_2m__paper_skew12,Weather,52,30,0.036,0.055,near zero,rank 23-42; positive in 0/4 periods,Little measurable reliance in this period
+atto_wind_speed_10m__paper_skew12,Weather,70,31,0.029,0.015,near zero,rank 31-102; positive in 0/4 periods,Little measurable reliance in this period
+atto_relative_humidity_2m__paper_skew12,Weather,75,32,0.028,0.026,near zero,rank 32-67; positive in 0/4 periods,Little measurable reliance in this period
+wx_temperature__lag12,Weather,22,33,0.024,0.026,near zero,rank 33-123; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+isla_relative_humidity_2m__paper_minmax12,Weather,98,34,0.023,0.021,near zero,rank 34-103; positive in 0/4 periods,Little measurable reliance in this period
+rawa_relative_humidity_2m__paper_minmax12,Weather,101,35,0.021,0.009,near zero,rank 30-36; positive in 0/4 periods,Little measurable reliance in this period
+y__lag336,Demand: weekly lags,37,36,0.021,0.009,near zero,rank 28-54; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+isla_temperature_2m__paper_kurt12,Weather,51,37,0.021,0.012,near zero,rank 37-110; positive in 0/4 periods,Little measurable reliance in this period
+spec336__band_daily,Other engineered,68,38,0.02,0.007,near zero,rank 38-116; positive in 0/4 periods,Little measurable reliance in this period
+rawa_wind_speed_10m__paper_lag12,Weather,83,39,0.019,0.017,near zero,rank 39-79; positive in 0/4 periods,Little measurable reliance in this period
+rawa_temperature_2m__paper_minmax12,Weather,115,40,0.019,0.011,near zero,rank 40-68; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_temperature_2m__paper_skew24,Weather,79,41,0.018,0.021,near zero,rank 41-120; positive in 0/4 periods,Little measurable reliance in this period
+rawa_temperature_2m__paper_kurt128,Weather,92,42,0.017,0.012,near zero,rank 42-119; positive in 0/4 periods,Little measurable reliance in this period
+isla_wind_speed_10m__paper_skew12,Weather,78,43,0.016,0.014,near zero,rank 43-87; positive in 0/4 periods,Little measurable reliance in this period
+atto_temperature_2m__paper_skew12,Weather,40,44,0.016,0.035,near zero,rank 20-70; positive in 0/4 periods,Little measurable reliance in this period
+spec336__total_power,Other engineered,35,45,0.015,0.009,near zero,rank 35-115; positive in 0/4 periods,Little measurable reliance in this period
+jehl_wind_speed_10m__paper_minmax128,Weather,63,46,0.015,-0.001,near zero,rank 46-86; positive in 0/4 periods,Little measurable reliance in this period
+jehl_temperature_2m__paper_kurt12,Weather,49,47,0.015,0.012,near zero,rank 47-81; positive in 0/4 periods,Little measurable reliance in this period
+chak_relative_humidity_2m__paper_std12,Weather,45,48,0.015,0.017,near zero,rank 22-48; positive in 0/4 periods,Little measurable reliance in this period
+jehl_temperature_2m__paper_skew12,Weather,39,49,0.014,0.012,near zero,rank 24-49; positive in 0/4 periods,Little measurable reliance in this period
+jehl_wind_speed_10m__paper_kurt128,Weather,80,50,0.014,0.014,near zero,rank 50-102; positive in 0/4 periods,Little measurable reliance in this period
+atto_wind_speed_10m__paper_skew128,Weather,93,51,0.012,0.005,near zero,rank 51-121; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+cyc_doy_sin,Calendar / cyclical,107,52,0.011,0.022,near zero,rank 43-110; positive in 0/4 periods,Little measurable reliance in this period
+rawa_wind_speed_10m__paper_std24,Weather,84,53,0.011,0.008,near zero,rank 53-101; positive in 0/4 periods,Little measurable reliance in this period
+wx_temperature__rstd12,Weather,28,54,0.011,0.004,near zero,rank 16-54; positive in 3/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+rawa_temperature_2m__paper_minmax24,Weather,95,55,0.011,-0.007,near zero,rank 35-55; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+jehl_wind_speed_10m__paper_kurt24,Weather,73,56,0.01,-0.001,near zero,rank 56-111; positive in 0/4 periods,Little measurable reliance in this period
+rawa_wind_speed_10m__paper_kurt12,Weather,77,57,0.009,0.004,near zero,rank 46-94; positive in 0/4 periods,Little measurable reliance in this period
+atto_temperature_2m__paper_minmax12,Weather,110,58,0.009,-0.0,near zero,rank 57-63; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_wind_speed_10m__paper_std128,Weather,89,59,0.008,-0.0,near zero,rank 55-116; positive in 0/4 periods,Little measurable reliance in this period
+chak_relative_humidity_2m__paper_p5012,Weather,55,60,0.008,0.025,near zero,rank 33-60; positive in 0/4 periods,Little measurable reliance in this period
+seas_fourier_annual3_cos,Calendar / cyclical,69,61,0.008,-0.009,near zero,rank 61-112; positive in 0/4 periods,Little measurable reliance in this period
+y__lag12,Demand: other lags,6,62,0.008,0.004,near zero,rank 12-111; positive in 2/4 periods,Little measurable reliance in this period
+chak_relative_humidity_2m__paper_minmax24,Weather,99,63,0.007,-0.001,near zero,rank 63-112; positive in 0/4 periods,Little measurable reliance in this period
+cal_is_jumuah,Calendar / cyclical,123,64,0.007,0.004,near zero,rank 64-108; positive in 0/4 periods,Little measurable reliance in this period
+isla_wind_speed_10m__paper_lag12,Weather,61,65,0.006,0.009,near zero,rank 32-83; positive in 0/4 periods,Little measurable reliance in this period
+atto_temperature_2m__paper_ewmstd12,Weather,100,66,0.006,0.001,near zero,rank 50-78; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__riqr24,Demand: derived (rolling/diff/ratio),91,67,0.006,0.009,near zero,rank 61-90; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_cdd_x_weekend,Weather,122,68,0.005,0.006,near zero,rank 68-106; positive in 0/4 periods,Little measurable reliance in this period
+cal_dow,Calendar / cyclical,114,69,0.005,-0.01,near zero,rank 39-69; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+cal_peak_any,Calendar / cyclical,120,70,0.005,0.003,near zero,rank 70-119; positive in 0/4 periods,Little measurable reliance in this period
+wx_temp_x_weekend,Weather,111,71,0.005,-0.002,near zero,rank 37-95; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+cal_peak_summer,Calendar / cyclical,119,72,0.004,0.005,near zero,rank 72-108; positive in 0/4 periods,Little measurable reliance in this period
+isla_relative_humidity_2m__paper_std128,Weather,81,73,0.004,-0.005,near zero,rank 62-108; positive in 0/4 periods,Little measurable reliance in this period
+y__paper_lag128,Demand: derived (rolling/diff/ratio),54,74,0.003,-0.003,near zero,rank 19-74; positive in 1/4 periods,Little measurable reliance in this period
+isla_wind_speed_10m__paper_kurt12,Weather,66,75,0.003,-0.01,near zero,rank 69-106; positive in 0/4 periods,Little measurable reliance in this period
+wx_humidity__rstd12,Weather x demand interaction,33,76,0.003,-0.021,near zero,rank 21-76; positive in 1/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_precipitation__rstd12,Weather,102,77,0.003,0.005,near zero,rank 77-114; positive in 0/4 periods,Little measurable reliance in this period
+cyc_dow_sin,Calendar / cyclical,116,78,0.002,-0.006,near zero,rank 56-88; positive in 0/4 periods,Little measurable reliance in this period
+rawa_relative_humidity_2m__paper_kurt12,Weather,56,79,0.002,-0.001,near zero,rank 61-121; positive in 0/4 periods,Little measurable reliance in this period
+wx_precipitation__diff3,Weather,117,80,0.002,0.001,near zero,rank 80-103; positive in 0/4 periods,Little measurable reliance in this period
+jehl_temperature_2m__paper_skew24,Weather,71,81,0.001,-0.014,near zero,rank 78-113; positive in 0/4 periods,Little measurable reliance in this period
+isla_wind_speed_10m__paper_p5012,Weather,88,82,0.001,-0.001,near zero,rank 72-126; positive in 0/4 periods,Little measurable reliance in this period
+isla_temperature_2m__paper_kurt128,Weather,62,83,0.0,0.0,near zero,rank 72-124; positive in 0/4 periods,Little measurable reliance in this period
+cal_is_weekend,Calendar / cyclical,125,84,0.0,0.001,near zero,rank 65-101; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_relative_humidity_2m__paper_std12,Weather,47,85,0.0,-0.011,near zero,rank 45-96; positive in 0/4 periods,Little measurable reliance in this period
+cal_peak_winter,Calendar / cyclical,126,86,0.0,0.0,near zero,rank 86-117; positive in 0/4 periods,Little measurable reliance in this period
+rawa_temperature_2m__paper_lag24,Weather,53,87,-0.0,-0.014,near zero,rank 33-87; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+chak_precipitation__paper_lag128,Weather,124,88,-0.0,-0.0,near zero,rank 88-107; positive in 0/4 periods,Little measurable reliance in this period
+seas_doy,Calendar / cyclical,105,89,-0.0,-0.003,near zero,rank 46-124; positive in 0/4 periods,Little measurable reliance in this period
+y__maxabsstep6,Demand: derived (rolling/diff/ratio),50,90,-0.001,-0.009,near zero,rank 28-123; positive in 0/4 periods,Little measurable reliance in this period
+y__ewm_std12,Demand: derived (rolling/diff/ratio),32,91,-0.001,-0.012,near zero,rank 24-91; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+spec336__band_semi_daily,Other engineered,90,92,-0.001,0.001,near zero,rank 59-100; positive in 0/4 periods,Little measurable reliance in this period
+wx_precipitation__lag3,Weather,121,93,-0.001,0.002,near zero,rank 93-113; positive in 0/4 periods,Little measurable reliance in this period
+jehl_temperature_2m__paper_ewmstd24,Weather,108,94,-0.002,-0.002,near zero,rank 71-94; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+chak_precipitation__paper_mean128,Weather,112,95,-0.002,-0.013,near zero,rank 48-95; positive in 0/4 periods,Little measurable reliance in this period
+jehl_relative_humidity_2m__paper_minmax24,Weather,96,96,-0.002,-0.017,near zero,rank 31-118; positive in 0/4 periods,Little measurable reliance in this period
+y__rstd24,Demand: derived (rolling/diff/ratio),65,97,-0.003,-0.004,near zero,rank 55-97; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_relative_humidity_2m__paper_std24,Weather,76,98,-0.003,-0.014,near zero,rank 63-118; positive in 0/4 periods,Little measurable reliance in this period
+atto_wind_speed_10m__paper_kurt128,Weather,85,99,-0.003,-0.011,near zero,rank 42-123; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+rawa_relative_humidity_2m__paper_std24,Weather,94,100,-0.003,-0.008,near zero,rank 59-119; positive in 0/4 periods,Little measurable reliance in this period
+jehl_relative_humidity_2m__paper_std12,Weather,43,101,-0.003,-0.009,near zero,rank 13-101; positive in 1/4 periods,Little measurable reliance in this period
+wx_humidity__diff24,Weather x demand interaction,72,102,-0.004,0.004,near zero,rank 76-122; positive in 0/4 periods,Little measurable reliance in this period
+jehl_temperature_2m__paper_ewmstd12,Weather,109,103,-0.004,-0.002,near zero,rank 58-103; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+chak_wind_speed_10m__paper_std24,Weather,86,104,-0.004,-0.003,near zero,rank 72-125; positive in 0/4 periods,Little measurable reliance in this period
+y__ewm_std24,Demand: derived (rolling/diff/ratio),48,105,-0.006,-0.012,near zero,rank 40-105; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+rawa_temperature_2m__paper_kurt12,Weather,41,106,-0.006,-0.016,near zero,rank 27-106; positive in 0/4 periods,Little measurable reliance in this period
+cyc_dow_cos,Calendar / cyclical,118,107,-0.006,-0.012,near zero,rank 81-115; positive in 0/4 periods,Little measurable reliance in this period
+atto_wind_speed_10m__paper_minmax24,Weather,87,108,-0.006,-0.0,near zero,rank 48-108; positive in 0/4 periods,Little measurable reliance in this period
+y__diff6,Demand: derived (rolling/diff/ratio),36,109,-0.006,-0.014,near zero,rank 25-124; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+jehl_temperature_2m__paper_skew128,Weather,60,110,-0.007,-0.001,near zero,rank 42-122; positive in 0/4 periods,Little measurable reliance in this period
+chak_temperature_2m__paper_kurt12,Weather,46,111,-0.007,-0.016,near zero,rank 43-111; positive in 0/4 periods,Little measurable reliance in this period
+atto_precipitation__paper_skew128,Weather,106,112,-0.008,-0.01,near zero,rank 89-112; positive in 0/4 periods,Little measurable reliance in this period
+isla_precipitation__paper_kurt128,Weather,103,113,-0.008,-0.004,near zero,rank 90-126; positive in 0/4 periods,Little measurable reliance in this period
+atto_relative_humidity_2m__paper_skew128,Weather,82,114,-0.009,-0.017,near zero,rank 79-117; positive in 0/4 periods,Little measurable reliance in this period
+seas_fourier_annual3_sin,Calendar / cyclical,104,115,-0.009,-0.009,near zero,rank 80-115; positive in 0/4 periods,Little measurable reliance in this period
+isla_precipitation__paper_kurt24,Weather,113,116,-0.012,-0.012,near zero,rank 73-116; positive in 0/4 periods,Little measurable reliance in this period
+chak_temperature_2m__paper_minmax24,Weather,57,117,-0.013,-0.02,near zero,rank 57-117; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_humidex__at_origin,Weather,27,118,-0.017,-0.037,near zero,rank 17-118; positive in 1/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+chak_relative_humidity_2m__paper_minmax128,Weather,97,119,-0.018,-0.031,near zero,rank 56-119; positive in 0/4 periods,Little measurable reliance in this period
+atto_temperature_2m__paper_minmax24,Weather,58,120,-0.019,-0.025,near zero,rank 12-120; positive in 3/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+wx_temperature__diff24,Weather,44,121,-0.021,-0.043,near zero,rank 77-121; positive in 0/4 periods,Little measurable reliance in this period
+chak_temperature_2m__paper_minmax128,Weather,64,122,-0.022,-0.054,near zero,rank 55-122; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_temperature_2m__paper_minmax128,Weather,74,123,-0.022,-0.029,near zero,rank 34-123; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+atto_temperature_2m__paper_std12,Weather,38,124,-0.025,-0.033,near zero,rank 25-124; positive in 0/4 periods,Redundant: information largely available elsewhere (not proof it is useless)
+y__diff2nd,Demand: derived (rolling/diff/ratio),21,125,-0.027,-0.028,near zero,rank 18-125; positive in 2/4 periods,Little measurable reliance in this period
+cyc_hour_cos,Calendar / cyclical,14,126,-0.031,-0.0,near zero,rank 3-126; positive in 3/4 periods,Redundant: information largely available elsewhere (not proof it is useless)

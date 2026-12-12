@@ -1,0 +1,38 @@
+run_id,file,description,bytes,sha256
+20261209T064303,02_chronological_splits.csv,chronological boundaries and row counts of every split (incl. OOF blocks),1640,05e9cb3e5ca9244531cfa6eec4bd9f5ea2f1ed425e263d3b448a4a3e651f04b9
+20261209T064303,03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261209T064303,optuna_xgboost_trials.csv,"every Optuna trial of the xgboost study (params, value, state)",23173,506aa080be06953a535240ac98194a952bce0524f16ba2ac388e4cb0bf7689e9
+20261209T064303,04_validation_by_fold.csv,tuning-fold validation scores: Prophet (fixed config) and the selected XGBoost trial,128,714c661bed08f386c4ec9a26cd9523c8740eeefb86774b0682a74cad5d88015b
+20261209T064303,oof_base_predictions.csv,chronological out-of-fold Prophet / XGBoost predictions (meta-learner training data),713613,fd17758e7658d9df396bbc4e70a01df5bc78dd9681ac40d82bad7eb1eec10bc6
+20261209T064303,oof_block_summary.csv,"OOF block boundaries, training sizes and base-model errors",913,693497f38307a66b1009aabb015f4f787a42da95e0705d06a1136169c819b02c
+20261209T064303,optuna_catboost_meta_trials.csv,"every Optuna trial of the catboost_meta study (params, value, state)",846,d0f36f315f18f801f0f82f3f4e9462b43bea4062800f69e47f93562dc974cc21
+20261209T064303,models/prophet_final.json,final univariate Prophet (prophet.serialize JSON),1897869,5cbaab9cc02050263eeed8109499088eb559d3342e4934443f569d86980cdb1e
+20261209T064303,models/xgboost_final.json,final XGBoost (native JSON); column i = features_used.json[i],5411867,678dd0033870a815575de59e6d27378083c4e1c834f471cced6ef944f08ffe47
+20261209T064303,models/catboost_meta.cbm,"CatBoost meta-learner (native .cbm); inputs [Prophet, XGBoost]",237904,3016602bcfafc37dead24bffbf39937c219dd5971298e5f2d10a1daf0bafe30f
+20261209T064303,05_holdout_calibration_block_metrics.csv,pre-test diagnostic on the untouched calibration block (descriptive; no model change),1061,fa841fd2ab387ff408116634a197394bd3b1dfa871b414fc281e1076d2d75742
+20261209T064303,frozen_config_before_test.json,"every model, parameter, boundary and conformal adjustment, frozen BEFORE the locked test is read",6188,309d734d7512be1fb4ee3c0043e4bed5d21889d1f83b679aafaf1cd849d99240
+20261209T064303,figures/fig00_model_comparison_bars.png,MAE / RMSE of every model on the common locked-test set,96761,dbbbde266b906e6634c6e53bb3fc2856bf5daa528ca0bd98ffd1ed5272e05b33
+20261209T064303,figures/fig01_test_actual_vs_hybrid.png,actual vs Pr-XGB-CB over the full locked test,467208,db8f3b9dbe7dd2a7243817d22a66ae0204757bce67922058d5a055006dc4cb3d
+20261209T064303,figures/fig02_test_actual_vs_prophet_xgboost.png,actual vs each base model over the full locked test (separate y-scales),584152,2fb7bdca3df747f099e81311f474817e0fdd0a0c1e8f9d8fe7da4c33def3973f
+20261209T064303,figures/fig03_representative_24h_all_models.png,"representative 24 h window, every model",294093,02a9c73ddbf8b68d2235d6623dc68d02d27b2127608d00ae3a69d09b86d3173d
+20261209T064303,figures/fig04_residual_distributions.png,residual distributions of the primary models,100023,0e526040a3c6409ba946cb5d108e5db13ea20857625f2cb8cf42e8842a0fe22b
+20261209T064303,feature_importance_xgboost.csv,"final XGBoost native importance (gain, total_gain, weight, cover) over the original predictors",13004,1e2049857dea7da09db7716d7b4ea5ba53552413406b009e0454677084241aba
+20261209T064303,feature_importance_catboost_meta.csv,CatBoost meta-learner importance of its two inputs (Prophet / XGBoost forecasts),97,8378c16c5f20df20f2855a849053be33f3f99c87f74e64e93bc11469e07a7941
+20261209T064303,figures/fig05_feature_importance.png,XGBoost top-20 gain share and CatBoost meta-input importance,138978,4547b9ec456ba96b662acda2caaf6fdf3bdc761e43172178a049118958ed467a
+20261209T064303,10_error_by_hour.csv,"MAE and bias by target hour, every primary/reference model",4810,0ac4094e49d596b1cda029e916575a1597fcd245a680d2ba011354cc6e20b146
+20261209T064303,10_error_by_day_of_week.csv,MAE and bias by target day of week (0=Monday),1498,8b0929c2a72fac76b36c72a7a5c793fa3354594ce2924f7bfc1ee246bdb9d2ab
+20261209T064303,10_error_by_month.csv,MAE and bias by target month (descriptive drift check),975,ec3e393ed040f4b22fbdced4856cdddabaef189d552e3d93b0fc5fab2be91b3c
+20261209T064303,10_daily_mae_rmse.csv,daily MAE / RMSE per model,21423,04b0f398898e91bc127070755658c1ee8ca3cb48b3590e0cd8219cd05990640b
+20261209T064303,figures/fig06_error_by_hour_dow_daily.png,MAE by hour and weekday; daily MAE and RMSE (log scale when Prophet is shown),504759,e5bcdb7ac4e8ce1d12a3dd7c581d5297092ff7785d91f37b924fe2197579855a
+20261209T064303,figures/fig07_error_by_month.png,MAE by target month,35080,b0e4975320edce7edc474d04f70b821456178c58d0ff86ce28368845d903ad1b
+20261209T064303,figures/fig08_worst_24h_hybrid.png,worst contiguous 24 h of the hybrid,213152,5869671c9c20ac1308d71f7c0eac6e992b52e1d8581d37495477157b238be194
+20261209T064303,10_worst_24h_period.csv,rows of the hybrid's worst 24 h window,3127,87fbabade95016a49be8a5b3505d4406dfc9f58ae1335c3d76917f7c689e0e98
+20261209T064303,10_ramp_vs_nonramp_error.csv,MAE on ramp hours (|1h change| > dev-pool 0.90-quantile) vs other hours,329,0c3d7245ee32f0536a82b973cfb20da74a0abddc743252bdfa5c4cb5d03915bc
+20261209T064303,test_predictions.csv,locked-test predictions of every model + actual (+ optional conformal bounds),530007,c299beba17b59b67cbfb2c759ff6d865ac63b95e0dd03bac619396929ff0a547
+20261209T064303,test_metrics.csv,"locked-test point metrics, every model, common and own-availability sets",3454,3a89c1eb9021e115412dab90d822aef8fb36eedc05c75f8d3c2f0792eec36f73
+20261209T064303,model_comparison.csv,"model comparison on the common set: metrics, ranks and hybrid improvement %",2225,76289b3cef771379c5c2c9f97f1dedd021524ff20b78dc00a46531e08abf9e89
+20261209T064303,test_interval_metrics_conformal_experiment.csv,OPTIONAL experiment: split-conformal interval around the hybrid,329,e4a7d3f3fa2b351d63aa01eeed538cacd6a75e8494b179fa486fd2a2100a0dcb
+20261209T064303,features_used.json,exact ordered predictor list used by XGBoost,4550,9ca396c27116ad9caa43c36eb0a635319d833cd4e1bb93d5e79c6b17dbc591ac
+20261209T064303,best_hyperparameters.json,paper-specified vs tuned vs implementation-constraint parameters,2461,88389e26197c71f51d1cc0214f0ca41b4a73995c3393f11def46c7e5a3ccecc3
+20261209T064303,01_input_validation_checks.csv,validation table incl. design and reproducibility checks,6267,259008e73f4858b0a3a450593ad6857a7681e0471c61e5c133839751d9dc38e4
+20261209T064303,reproducibility_manifest.json,"environment, seeds, inputs + hashes, fingerprints, boundaries, frozen config, check summary",14185,1baa13d3dfbcc7c7fad3989bd286aa2d2f34f8f7020d6400286e4167205faf31

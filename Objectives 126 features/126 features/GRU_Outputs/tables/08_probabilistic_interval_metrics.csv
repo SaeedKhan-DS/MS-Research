@@ -1,0 +1,3 @@
+method,n,nominal_coverage,observed_coverage,mean_width,winkler,width_over_range,frac_below,frac_above,width_over_range_definition
+uncalibrated_P10_P90,2611,0.8,0.646112600536193,175.83227042778145,354.62049748989574,0.07842652561453231,0.20030639601685177,0.1535810034469552,mean width / (max actual - min actual) over the evaluated locked-test rows (normalised prediction-interval width)
+conformal_CQR_80,2611,0.8,0.7943316736882421,234.30515028164356,333.7017082632004,0.10450720351545208,0.11489850631941785,0.0907698199923401,mean width / (max actual - min actual) over the evaluated locked-test rows (normalised prediction-interval width)

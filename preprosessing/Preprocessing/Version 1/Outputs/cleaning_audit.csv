@@ -1,0 +1,10 @@
+step,n_before,n_affected,method,rationale,n_after,affected_rows_example
+invalid timestamps,17410,0,drop rows with unparseable timestamp,cannot be placed on the time axis,17410,
+duplicate timestamps,17410,1,"identical rows dropped; 1 conflicting timestamps -> policy 'keep_first_flag' (flagged, not averaged)",duplicates investigated first; averaging could hide multi-entity or multi-measurement rows,17409,
+regularise to hourly grid,17409,1,reindex to complete grid; inserted rows are all-NaN and flagged,missing intervals made explicit; nothing interpolated,17410,
+physically invalid values,17410,0,none found,no values outside configured bounds,17410,
+weather short-gap interpolation,17410,1,"time-linear interpolation, gaps <= 3 h, flagged",weather is smooth over short spans; long gaps untouched,17410,[Timestamp('2024-09-24 21:00:00')]
+target short-gap interpolation,17410,0,NOT applied (default),short target gaps may coincide with outages/shedding; kept missing and flagged,17410,
+long gaps (> short_gap_max_h),17410,0,"left missing, flagged",no defensible fill; downstream rows needing these values are NaN,17410,
+outlier / abrupt-change candidates,17410,10,"retained, flagged (>=2 concurring diagnostics)",may be genuine operational behaviour; classification deferred to review table,17410,
+suspected load-shedding indicator,17410,196,rule: demand below hour-of-week typical level by > threshold for 1-12 consecutive hours,heuristic SUSPECTED label; unconfirmed without interruption logs,17410,"[Timestamp('2023-07-19 13:00:00'), Timestamp('2023-07-19 15:00:00'), Timestamp('2023-07-28 09:00:00'), Timestamp('2023-07-28 10:00:00'), Timestamp('2023-07-28 11:00:00')]"

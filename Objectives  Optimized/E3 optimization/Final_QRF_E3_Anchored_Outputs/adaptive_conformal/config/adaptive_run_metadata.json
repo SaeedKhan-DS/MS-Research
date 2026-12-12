@@ -1,0 +1,453 @@
+{
+ "run_id": "20261204T053258",
+ "finished": "2026-12-04 05:44:40.419051",
+ "python": "3.13.18",
+ "packages": {
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1",
+  "shap": "0.54.1"
+ },
+ "seed": 42,
+ "adaptive_config": {
+  "levels": [
+   0.8,
+   0.9
+  ],
+  "primary_level": 0.8,
+  "roll_windows": [
+   168,
+   336,
+   720
+  ],
+  "aci_gammas": [
+   0.005,
+   0.01,
+   0.025,
+   0.05
+  ],
+  "aci_ref_windows": [
+   720
+  ],
+  "burn_in": 720,
+  "min_hist": 168,
+  "alpha_min_frac": 0.1,
+  "alpha_max": 0.5,
+  "selection_tol": 0.02,
+  "tie_rel": 0.01,
+  "high_demand_quantile": 0.9,
+  "boot_blocks": [
+   168,
+   24
+  ],
+  "boot_reps": 2000,
+  "roll_report": [
+   168,
+   720
+  ],
+  "delay_sensitivity": [
+   0,
+   6,
+   24
+  ],
+  "posthoc_grid_on_test": true,
+  "calibration_levels": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "enbpi": {
+   "run": true,
+   "n_boot": 10,
+   "n_estimators": 30,
+   "windows": [
+    168,
+    336,
+    720
+   ]
+  },
+  "out_subdir": "adaptive_conformal"
+ },
+ "selection_file": "adaptive_selection_frozen.json",
+ "selection_sha256": "40685b43efde4308c5840b6d65f1f6f131d02561821f2e093ad65eb2a1fa36e7",
+ "selection": {
+  "created": "2026-12-04 05:43:01.733163",
+  "criterion": {
+   "tolerance": 0.02,
+   "tie_rel": 0.01,
+   "burn_in": 720,
+   "rule": "see Section 10.4"
+  },
+  "n_development_rows": 4101,
+  "n_scored_development_rows": 3381,
+  "levels": {
+   "0.8": {
+    "rolling": {
+     "config": "rolling_W168",
+     "params": {
+      "W": 168
+     },
+     "dev_coverage": 0.8068618751848565,
+     "dev_mean_width": 79.22182786157941,
+     "dev_winkler": 118.00029577048211,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "aci_sym": {
+     "config": "aci_sym_g0.025_W720",
+     "params": {
+      "gamma": 0.025,
+      "W": 720
+     },
+     "dev_coverage": 0.8009464655427389,
+     "dev_mean_width": 79.1254066844129,
+     "dev_winkler": 118.6078083407276,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "aci_asym": {
+     "config": "aci_asym_g0.01_W720",
+     "params": {
+      "gamma": 0.01,
+      "W": 720
+     },
+     "dev_coverage": 0.7988760721679976,
+     "dev_mean_width": 78.73025732031944,
+     "dev_winkler": 118.60899142265602,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "best": {
+     "family": "aci_sym",
+     "config": "aci_sym_g0.025_W720",
+     "params": {
+      "gamma": 0.025,
+      "W": 720
+     },
+     "dev_coverage": 0.8009464655427389,
+     "dev_mean_width": 79.1254066844129,
+     "dev_winkler": 118.6078083407276,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)",
+     "split_cqr_dev_coverage": 0.8553682342502218,
+     "split_cqr_dev_winkler": 121.0798580301686,
+     "adopt_over_split_cqr_on_development": true
+    }
+   },
+   "0.9": {
+    "rolling": {
+     "config": "rolling_W168",
+     "params": {
+      "W": 168
+     },
+     "dev_coverage": 0.9056492162082225,
+     "dev_mean_width": 103.12185743862763,
+     "dev_winkler": 146.7184265010352,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "aci_sym": {
+     "config": "aci_sym_g0.01_W720",
+     "params": {
+      "gamma": 0.01,
+      "W": 720
+     },
+     "dev_coverage": 0.8997338065661047,
+     "dev_mean_width": 102.68175096125407,
+     "dev_winkler": 146.9645075421473,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "aci_asym": {
+     "config": "aci_asym_g0.01_W720",
+     "params": {
+      "gamma": 0.01,
+      "W": 720
+     },
+     "dev_coverage": 0.8988464951197871,
+     "dev_mean_width": 103.45075421472937,
+     "dev_winkler": 148.2718130730553,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+    },
+    "best": {
+     "family": "aci_sym",
+     "config": "aci_sym_g0.01_W720",
+     "params": {
+      "gamma": 0.01,
+      "W": 720
+     },
+     "dev_coverage": 0.8997338065661047,
+     "dev_mean_width": 102.68175096125407,
+     "dev_winkler": 146.9645075421473,
+     "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)",
+     "split_cqr_dev_coverage": 0.9349304939367051,
+     "split_cqr_dev_winkler": 153.25140490979,
+     "adopt_over_split_cqr_on_development": true
+    }
+   }
+  }
+ },
+ "enbpi_selection": {
+  "0.8": {
+   "config": "enbpi_W168",
+   "W": 168,
+   "dev_coverage": 0.793918918918919,
+   "dev_mean_width": 92.444217476405,
+   "dev_winkler": 151.24919213856714
+  },
+  "0.9": {
+   "config": "enbpi_W168",
+   "W": 168,
+   "dev_coverage": 0.9033783783783784,
+   "dev_mean_width": 134.20155197340196,
+   "dev_winkler": 191.39224066209067
+  }
+ },
+ "streams": {
+  "n_development": 4101,
+  "n_test": 2611,
+  "development_first_origin": "2024-09-09 21:00:00",
+  "development_last_origin": "2025-03-13 20:00:00",
+  "test_first_origin": "2025-03-13 22:00:00",
+  "test_last_origin": "2025-06-30 16:00:00",
+  "development_stages": [
+   "Validation fold 1",
+   "Validation fold 2",
+   "Calibration"
+  ]
+ },
+ "frozen_model": {
+  "q_hat": 4.0,
+  "locked_test_p50_mae": 44.62674581922635,
+  "model_sha256": "fc722c38e6767601b93aac5acc923dc748c06aa9404e36a85fe899bc8cc7335d"
+ },
+ "baseline_file_hashes": {
+  "figures/R2_matrix.png": "849d72bbd2b267ab6602df43909fdaba3658690d16bbc4ee1d4033608ee31b95",
+  "figures/actual_vs_p50_locked_test.png": "7859592a2c679c5e4855c5891c7b7fbaf50436052501a7d35ee5ef500855ff98",
+  "figures/actual_vs_p50_scatter_and_bias.png": "ce6647f69d5984638eceb2c7c4e2acbc58fc5de9a9dca15902e7a01559ed7131",
+  "figures/coverage_diagnostics_locked_test.png": "22caef6fe6194615ff0e1ee60cd1a9fa08cbf8360afa757404317782ac258274",
+  "figures/pinball_by_stage.png": "a7998214d692cf958d2b678e00c3d98c75a5e2448fdc6daa108f3594a609acf0",
+  "figures/prediction_intervals_locked_test.png": "b530f38ad05d18c62f1848e673b844b8d1dc6202a458bf3ec26d22061acb1d63",
+  "figures/residual_analysis_locked_test.png": "734f1fb3525823165f22a772967ddc594486f59a97738fc7b209f4bc38b43f34",
+  "figures/xai_global_importance_all40.png": "286820d6be51478a79f8ff796fea1048acf83f8decff41cb9be92c910516fc5a",
+  "figures/xai_global_importance_top10_top20.png": "888c5000c35ba57cd8e62c363c91f1b0222a15eae50967d58a5c8bc8fe63f8dd",
+  "figures/xai_permutation_importance_all40.png": "c0f437f2185c312625db860da21665ffea7f137b4e187596e21049446d1cd2c8",
+  "figures/xai_permutation_importance_top20.png": "fb16bac60d98efe001e31b53b95abffa11975c885b59612a4742fb09acfbbd50",
+  "figures/xai_shap_beeswarm_P50.png": "f2c1fe98a382ba2a6e406a4b4f3ca0d8c5b8fddde9f99f48150b54c0b6d63706",
+  "figures/xai_shap_dependence_top5.png": "edc4223a66aad54120a30ef095e1f07e38832e3a25ef8e24cdb9c34ae5fb67a5",
+  "figures/xai_shap_importance_bar.png": "b870915dcecbe09a71ddd92fb86dadc83194516db74078c85c43fbfd65268a02",
+  "final_summary.md": "a3cad7175e20c696262a9d5aae167120911932e86ceb564aa3123fb7f75f1ec7",
+  "frozen_final_model_and_calibration_config.json": "ce60591d961f55786f395d46a9795aa5817514e5ddad4b084a0b38a02dd5c4fb",
+  "models/final_qrf_e3_anchored.joblib": "fc722c38e6767601b93aac5acc923dc748c06aa9404e36a85fe899bc8cc7335d",
+  "output_manifest.csv": "17114986e4e9a69b7b03c1fd5729d01f42d627db323f0806dc903a2fb1fba621",
+  "requirements_used.txt": "69181ef2f0b5c22ad295d38b59b71b31e7ff479a8a42cba35c8da8099548e56a",
+  "run_metadata.json": "cb816c35b10d924b7409729d385da931f49dde8b96a88540214d4f108b1c4533",
+  "selected_features.txt": "bcb40e8fba1fdff9ca6a2e7204e32b23d0c2fdcf9e09529724191fc29de47df9",
+  "tables/01_input_validation_checks.csv": "1e1857ee517456e636c72c1554ebefaecb15466fd0fc3382be49f81d02ceb292",
+  "tables/02_chronological_splits.csv": "db13bfce1ad13bfd8e132b4ab10a09d2d5ce66a1f22a68ee1e7f4e21cfd3799f",
+  "tables/03_row_exclusion_report.csv": "23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa",
+  "tables/04_selected_features.csv": "1a5c80d58d50e45d349c69ec3016fafa82e628a1a127f77b76b139b70f8f3b17",
+  "tables/05_calibration_report.csv": "5277d29972cd4e01d0ae24a649d914833342299e40d0f21e55f18eca274d55dd",
+  "tables/06_quantile_crossing_diagnostics.csv": "33b270b7db6dfd7e61ef716276f4105fd1414d61c2c4cef7cfc110a6f366875a",
+  "tables/07_locked_test_predictions.csv": "928c6e3e0d48aa5a019798fb3ae1f225fe85077d18dc08f50b1eb624d1d22a99",
+  "tables/08_point_forecast_metrics.csv": "02b995058d5020d5eb5ebca036d88255123aa001ed354cc3eebd8d57e670ebb5",
+  "tables/09_r2_matrix.csv": "8d3254e94c0b848a38a4dbf07748eebce8ab2e220bfb9717749296aa1bcacac9",
+  "tables/10_residual_summary.csv": "6edecf55f2688ea58ecaef1828a1746733717a9744c6c569a2d02db1602f7196",
+  "tables/11_reproduction_check_vs_original.csv": "07b5f833cf2be2917d4f4e9a287dca3f794dd45d5cbb4dd23a0f87e141458297",
+  "tables/12_probabilistic_metrics.csv": "247cb943f212ca315b936517ae3a4ee06694bfc844a37e1af1ba7a2d8339d6a9",
+  "tables/13_locked_test_probabilistic_summary.csv": "a82fd44fdc3c41776335b71dc6a30c61093f37cd2501c62a290bdf0c2ebf5630",
+  "tables/14_locked_test_block_bootstrap_ci.csv": "dbaebe209a507488708b86e30aea7b55d30f00af21b14346aa36d7e7b8d6fae9",
+  "tables/15_conformal_calibration_curve.csv": "ca4fd46e75dcd1c9ad1926016bf9fb4570f79299a392f96fe763a9511be5aef1",
+  "tables/16_coverage_by_month.csv": "b5527823452da52b8e6d58646997f63c154a93d8c379090fe016394215a217b9",
+  "tables/17_coverage_by_hour.csv": "0e63e07d3abb3a08584fb1b2ff294aa69150dc0086969bae79ae39a0d09cf3a8",
+  "tables/18_coverage_by_forecast_level.csv": "b5efd35d4f6aa2f9bbf50ddc4c4efa823604fe2af72650fbf6c47c9afa2dd7cf",
+  "tables/19_global_feature_importance_mdi.csv": "278945a3be8b312b8a14ead98bd10a1b70e3fb834a694432065ff6105a698461",
+  "tables/20_permutation_importance_calibration_block.csv": "ff15ff65bef0b55a39da069a303e6ee418de7c9ea827719c017d72a9c29f2d3e",
+  "tables/21_shap_importance.csv": "fcfe91dd10c720b7fb73ca36b57f850d6301fc13a79620591637a5603229b44f",
+  "tables/22_anchor_vs_final_mae.csv": "bfab148a68f9a6fa3e66be0659cf822c5e67f6931fb3212e77856a0c3ff615d4",
+  "tables/23_shap_group_shares.csv": "766941962fa3912480d2bc9b56f8d951567ce7a2b9a6b51d701f15c18b3c0547",
+  "tables/24_shap_dependence_direction.csv": "2742945fcfa2ec8eccefd4806a6b9266ed9df31543da9410f355faa0327775fa"
+ },
+ "inputs": {
+  "sha256": {
+   "full": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb",
+   "elig": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba",
+   "manifest": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44",
+   "decisions": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893",
+   "val21": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d",
+   "meta21": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804",
+   "handoff": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "checks": [
+  {
+   "section": "baseline",
+   "check": "baseline output files on disk match output_manifest.csv (informational)",
+   "status": "PASS",
+   "result": "44 files listed; mismatching: []"
+  },
+  {
+   "section": "algorithms",
+   "check": "synthetic unit + leakage tests passed (sign convention, gamma=0 equivalence, causality, delayed feedback, drift behaviour)",
+   "status": "PASS",
+   "result": "SYNTHETIC data only; see code"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "all rows (development stream and test) are in strictly increasing chronological order",
+   "status": "PASS",
+   "result": "2024-09-09 21:00:00 -> 2025-06-30 16:00:00"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "feedback availability: the target of every earlier row is observed no later than the origin of every later row (target_j <= origin_t for j < t)",
+   "status": "PASS",
+   "result": "1-hour-ahead targets are revealed at the next origin"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "development stream ends before the locked test begins and contains no locked-test row",
+   "status": "PASS",
+   "result": "last development target 2025-03-13 21:00:00 <= first test origin 2025-03-13 22:00:00"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "the test stream equals the original locked-test rows (positions and targets)",
+   "status": "PASS",
+   "result": "2611 rows"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "development stream targets equal Y_ARR at the stored positions",
+   "status": "PASS",
+   "result": "4101 rows"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "base quantiles are finite and ordered P10 <= P50 <= P90 on every row",
+   "status": "PASS",
+   "result": "taken from STAGES['P'] (already ordered)"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "burn-in smaller than the development stream and development evaluation segment non-empty",
+   "status": "PASS",
+   "result": "development rows 4101, scored from row 720 (3381 rows)"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "calibration block is a contiguous tail of the development stream (used for the EnbPI development segment)",
+   "status": "PASS",
+   "result": "1480 rows"
+  },
+  {
+   "section": "adaptive-design",
+   "check": "regular hourly grid across the stream (informational: windows are counted in rows)",
+   "status": "WARN",
+   "result": "4 non-hourly steps"
+  },
+  {
+   "section": "selection",
+   "check": "no candidate evaluated on development used a fallback (min_hist) interval in the scored segment",
+   "status": "PASS",
+   "result": "burn-in covers the warm-up"
+  },
+  {
+   "section": "enbpi",
+   "check": "EnbPI ensemble is trained on the frozen final-training rows only (no calibration or test row)",
+   "status": "PASS",
+   "result": "12306 rows, B=10, 30 trees each, 136 rows without an out-of-bag model dropped"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[80 %] rolling_W168: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "rolling_W168"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[80 %] aci_sym_g0.025_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "aci_sym_g0.025_W720"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[80 %] aci_asym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "aci_asym_g0.01_W720"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[90 %] rolling_W168: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "rolling_W168"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[90 %] aci_sym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "aci_sym_g0.01_W720"
+  },
+  {
+   "section": "test-protocol",
+   "check": "[90 %] aci_asym_g0.01_W720: the first N_DEV steps of the full run reproduce the development-only run exactly (state at test start = end of development)",
+   "status": "PASS",
+   "result": "aci_asym_g0.01_W720"
+  },
+  {
+   "section": "test-protocol",
+   "check": "every adaptive test interval was issued from a full history (no fallback interval in the test segment)",
+   "status": "PASS",
+   "result": "min_hist satisfied from the first test hour"
+  },
+  {
+   "section": "test-protocol",
+   "check": "the original split-CQR test arrays used here are identical to STAGES['Locked test'] lo_c / hi_c at the primary level",
+   "status": "PASS",
+   "result": "bit-identical"
+  },
+  {
+   "section": "invariance",
+   "check": "raw and ordered P10/P50/P90, targets and split-CQR bounds of EVERY stage in STAGES are bit-identical to the snapshot taken before Section 10",
+   "status": "PASS",
+   "result": "5 stages x 5 arrays; changed: []"
+  },
+  {
+   "section": "invariance",
+   "check": "locked-test P50 MAE is exactly unchanged",
+   "status": "PASS",
+   "result": "44.62674581922635 vs original 44.62674581922635"
+  },
+  {
+   "section": "invariance",
+   "check": "Q_HAT, PRED['P50'] and the saved conformal columns of PRED are unchanged and PRED P50 equals STAGES P50",
+   "status": "PASS",
+   "result": "Q_HAT = 4.0"
+  },
+  {
+   "section": "invariance",
+   "check": "the P50 used in every Section 10 computation is the frozen one (all adaptive intervals were built from STAGES['P'] columns 0 and 2 only)",
+   "status": "PASS",
+   "result": "bit-identical"
+  },
+  {
+   "section": "invariance",
+   "check": "every file written by Sections 1-9 keeps its name and SHA-256 (no baseline artifact modified, added or removed)",
+   "status": "PASS",
+   "result": "45 files compared; changed: []; missing: []"
+  },
+  {
+   "section": "invariance",
+   "check": "all Section 10 outputs live inside the separate adaptive_conformal directory",
+   "status": "PASS",
+   "result": "23 files"
+  },
+  {
+   "section": "invariance",
+   "check": "the frozen selection file was not changed after it was written",
+   "status": "PASS",
+   "result": "40685b43efde4308"
+  }
+ ],
+ "how_to_reproduce": "run the notebook top to bottom with the same Objective 2.1 artifacts and frozen E3 feature list; all adaptive procedures are deterministic given the stored STAGES arrays (EnbPI uses seed + 7 for its bootstrap)"
+}

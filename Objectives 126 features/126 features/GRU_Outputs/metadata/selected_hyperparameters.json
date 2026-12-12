@@ -1,0 +1,21 @@
+{
+ "selected_hyperparameters": {
+  "lookback_hours": 24,
+  "units": 64,
+  "layers": 1,
+  "dropout": 0.3,
+  "learning_rate": 0.001,
+  "batch_size": 256,
+  "max_epochs": 30,
+  "patience": 5,
+  "es_holdout_fraction": 0.1,
+  "clipnorm": 1.0,
+  "dense_units": 32
+ },
+ "selection_rule": "min mean pinball over P10/P50/P90 and tuning folds 1-2; ties -> (lookback, layers, units, dropout) ascending",
+ "seed": 42,
+ "tuning_folds": [
+  1,
+  2
+ ]
+}

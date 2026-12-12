@@ -1,0 +1,24 @@
+feature,family,clean_candidate,clean_match,leaky_candidate,leaky_match,n,status
+y__rstd24,demand_rolling_stats,rolling std ddof1 24h,1.0,rolling std ddof1 24h,0.008179665638229174,13937,RECONSTRUCTED
+y__riqr24,demand_rolling_stats,rolling IQR 24h,1.0,rolling IQR 24h,0.5429432446007032,13937,RECONSTRUCTED
+y__ewm_std12,demand_rolling_stats,rolling max |1h diff| 12h,7.175145296692258e-05,rolling max |1h diff| 12h,7.175145296692258e-05,13937,UNVERIFIED
+y__ewm_std24,demand_rolling_stats,rolling mean 24h,0.0,rolling mean 24h,0.0,13937,UNVERIFIED
+y__diff1,demand_changes,rolling mean of 1h diffs 1h,1.0,rolling mean of 1h diffs 1h,0.008825428714931477,13937,RECONSTRUCTED
+y__diff3,demand_changes,diff 3h,1.0,diff 3h,0.0037310755542799743,13937,RECONSTRUCTED
+y__diff6,demand_changes,diff 6h,1.0,diff 6h,0.0027983066657099806,13937,RECONSTRUCTED
+y__diff24,demand_changes,diff 24h,1.0,diff 24h,0.015641816746789123,13937,RECONSTRUCTED
+y__diff168,demand_changes,diff 168h,1.0,diff 168h,0.012413001363277606,13937,RECONSTRUCTED
+y__diff2nd,demand_changes,second difference 1h,1.0,second difference 1h,0.005309607519552271,13937,RECONSTRUCTED
+y__pct1,demand_changes,pct change 1h,1.0,rolling std ddof0 1h,0.00609887350218842,13937,RECONSTRUCTED
+y__pct24,demand_changes,pct change 24h,1.0,pct change 24h,0.0014350290593384517,13937,RECONSTRUCTED
+y__pct168,demand_changes,pct change 168h,1.0,pct change 168h,0.00021525435890076773,13937,RECONSTRUCTED
+y__slope6,demand_changes,OLS slope 6h,1.0,OLS slope 6h,0.0005740116237353806,13937,RECONSTRUCTED
+y__slope24,demand_changes,OLS slope 24h,1.0,OLS slope 24h,7.175145296692258e-05,13937,RECONSTRUCTED
+y__momentum24,demand_changes,pct change 24h,7.175145296692258e-05,rolling mean 24h,0.0,13937,UNVERIFIED
+y__levelchg12,demand_rolling_stats,rolling range 12h,0.00014350290593384516,deviation from rolling median 12h,0.0002870058118676903,13937,UNVERIFIED
+y__maxabsstep6,demand_rolling_stats,rolling max |1h diff| 6h,1.0,rolling max |1h diff| 6h,0.6860873932697137,13937,RECONSTRUCTED
+seas_profile_how_expanding,seasonal_profile,(no generic reconstruction available),,,,0,UNVERIFIED
+spec336__band_semi_daily,spectral,(no generic reconstruction available),,,,0,UNVERIFIED
+spec336__band_daily,spectral,(no generic reconstruction available),,,,0,UNVERIFIED
+spec336__total_power,spectral,(no generic reconstruction available),,,,0,UNVERIFIED
+y__paper_lag128,demand_rolling_stats,rolling min 128h,0.019157637942168328,rolling median 128h,0.0012915261534046064,13937,UNVERIFIED

@@ -1,0 +1,41 @@
+run_id,file,description,bytes,sha256
+20261206T111704,02_chronological_splits.csv,chronological boundaries and row counts of every split,939,d92d0e82007188d35f03fc1d3ccc95b8f4860c342e328a557584e7e8925850d6
+20261206T111704,03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261206T111704,04_hyperparameter_tuning_by_fold.csv,"ANN tuning grid: pinball loss per configuration, fold and quantile (original units), epochs, training time",13512,6f09d0d2b20e069ebdff0acc2cb26747b2f905497caa728da4be9927419a762c
+20261206T111704,04_hyperparameter_tuning_summary.csv,ANN tuning grid summary (mean over folds) incl. parameter counts; 'selected' marks the chosen configuration,8197,e1236f59b87aac5dc09a7103f1df00fc798e9ee4289c96bb8e97e6972afb16d5
+20261206T111704,05a_final_training_history.csv,final-configuration training history (Step A: early-stopping run),4979,1bc832777d3bee7d393583f5bccbc977ac76ba9f6803da6248143de4c143ddcc
+20261206T111704,models/ann_quantile_mlp_weights.pt,"final ANN (MLP) weights, PyTorch state_dict",102177,d5f64071686c80dc2cde629fd15998dd71220946a4e354d358672f6ce781faab
+20261206T111704,models/ann_architecture.json,ANN architecture configuration needed to rebuild the network,198,a21c99ba4023c852fb3513a9a3ade3336967fee5ebdb6bb34fa1906e70654815
+20261206T111704,models/feature_and_target_preprocessor.json,median imputer + feature scaler + target scaler (fitted on the final training block only),12303,0f46c97d038abd82069e9469fadc06f571488312a9b83b3eafffadac5551ff51
+20261206T111704,selected_features.txt,exact ordered predictor list used by the ANN (SHAP input schema),3214,8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6
+20261206T111704,frozen_model_config_pre_calibration.json,frozen ANN configuration written BEFORE any calibration/test prediction,5189,a76a7805dbc19197fb5777887f1ed0d5676a716ea8fb5f304fe02e4c0d8947b2
+20261206T111704,05_calibration_report.csv,split-conformal calibration report (ANN),880,e6230b59aefd06e610ffad8459e0abc4386e0ce6f9ccd26da960bdca4cc9f24f
+20261206T111704,frozen_model_and_calibration_config.json,frozen ANN + conformal adjustment (fixed BEFORE locked-test evaluation),5658,8255f59d6330a495b5f1f851b2980136a9253d872ef67e4e8c1e116c977a777b
+20261206T111704,06_test_predictions.csv,"locked-test predictions: actual, raw/ordered ANN quantiles, conformal bounds, baselines",566137,636d722808c5e1b32ba34e6225ad3ece869e72957aba089e2a7b179d337a80c1
+20261206T111704,06b_quantile_crossing_before_correction.csv,ANN quantile-crossing counts before monotone rearrangement,111,2460df5425db343b51504784ed63bc360541ed703e7cf97a5b74be4fe7f86a44
+20261206T111704,07a_evaluation_sample_accounting.csv,"test-sample accounting: total, evaluated, excluded, missing predictions, common sample",486,6b3990d43b81590a4f9e66a8d04381e6c73fc1780ee7f67afa4e6af9e5cb787d
+20261206T111704,07_point_metrics.csv,point-forecast metrics: ANN P50 vs baselines (common and own-availability sets),943,038c524e9e9189f4cc04e368801d1b39e981a0fca884ffd7a180049965c38d8a
+20261206T111704,08_probabilistic_interval_metrics.csv,"nominal-80% interval metrics, uncalibrated vs conformal (ANN)",565,30aba9bf3c7cc6c8d62ad4a1c1bf8f4df6d8da1b0b4fa6fdc0cd786ae4ed97e6
+20261206T111704,08_pinball_loss_and_quantile_calibration.csv,pinball loss and observed quantile frequencies for P10/P50/P90 (after ordering),251,b9819bae6d59c360fc2abce4ca7527fc850f15bb13d98899873209235bd486b4
+20261206T111704,08_conformal_calibration_curve.csv,nominal vs observed coverage for CQR intervals at several levels (locked test),429,68abdb4d4aa4ae022dfd21e47ee0b294aee00f0f094b6ddacea6b8fcafac16b9
+20261206T111704,09_model_evaluation_summary.csv,concise evaluation summary (point on common set; interval methods),1113,dc6c5d91085d293d56a6698719ad78ef27ae84e7367dbd47a538f7c8543f8459
+20261206T111704,09b_ann_vs_baseline_improvement.csv,"relative improvement (%) of ANN P50 over each baseline, common set",396,10f6dc991f45d3623df17ed86a0e4d40abe376cba13ed1bc48648115fd71a8de
+20261206T111704,10_error_by_hour.csv,ANN P50 error by target hour (descriptive),1078,3e6b06097a45070d18326e10f8bdb829ae09c87bdf50fda1867977ad3de311c5
+20261206T111704,10_error_by_day_of_week.csv,"ANN P50 error by target day of week, 0=Monday (descriptive)",317,c42b2f281ca4965461f33d33c63cb387f86740510afe8927bdbac9725136e7cc
+20261206T111704,10_coverage_and_error_by_month.csv,monthly ANN P50 MAE and conformal coverage (descriptive drift check),228,4cdd5056a863a2e9880fdaee7e061e47202d549fc0574f7033ef5096fea508f3
+20261206T111704,10_residual_statistics.csv,ANN P50 residual summary statistics,213,335dde3b67de820ea84ee7f4a2a438e9832d295ebae786b7a14d9072e58d983f
+20261206T111704,10_worst_24h_period.csv,rows of the worst 24 h window,2987,4204bc07594565e743361e4cbf700a5ff93029bab90b0e8bf1c1aa5be708f5e5
+20261206T111704,figures/fig1_actual_vs_p50_scatter.png,actual vs ANN P50 scatter,365658,35746199850f28eba2aee581d9d75baa30cdba504d68df992791cdbf87a0d266
+20261206T111704,figures/fig2_quantile_curves_168h.png,"ANN P10/P50/P90 curves, representative 168 h",518071,458b7343dc099cdde01e889685a205800d33894154929b1ab64bc53af967417d
+20261206T111704,figures/fig3_calibrated_interval_168h.png,"ANN calibrated interval, representative 168 h",524232,8110f5252aea19c77b6b7fe77914af7211dcf8aa07f4572193dd624e60046678
+20261206T111704,figures/fig4_actual_vs_p50_168h.png,actual vs P50 over 168 h,324457,f7ec6349f6901616acba6caec85a369d4a3d926fbf4ff6d791724c76f7d2b9d3
+20261206T111704,figures/fig5_error_analysis.png,"residual distribution, residuals over time, MAE by hour and weekday",326788,59b42b2391e1a32bf69faf40cd515742bd18d39f0905b65d22d20b313c7a00e6
+20261206T111704,figures/fig6_worst_24h.png,worst contiguous 24-hour test period,368233,ac9835e6c36fb073f1e0d1c1d5b576ea2d7dcf8518cd7cf53920a26b31eeb4cd
+20261206T111704,figures/fig7_interval_calibration.png,nominal vs observed coverage; quantile reliability,240287,a5c53c27f2eea1eac7d7ec8c05b0d6d9b2b8cfba77aef64ecb27a3059ce0c1fa
+20261206T111704,figures/fig8_interval_diagnostics.png,interval width vs error; below/above miss frequency,458081,52b74b749399aca31d6e0fce746a1f813a6cc4623add448c5c63e27b9af7d9d0
+20261206T111704,figures/fig9_ann_vs_baselines.png,ANN P50 vs persistence / seasonal-naive baselines,176184,1959d36d0590fce36f42f24f1ea70b1945524f41c315a7432e788e64603fd3a0
+20261206T111704,figures/fig10_training_curves.png,training and early-stopping curves of the final configuration,133454,0e3e4b3e355916adf244bbe0fac72899fad27610b2963b032cabf09779ab58eb
+20261206T111704,ann_inference_example.py,stand-alone reload/inference example for the frozen ANN,1582,5642843a98f42e2b4c2b7d8953a5f0061bbfebd55d548fee92b0abf0bd955471
+20261206T111704,final_report.md,concise final report generated from this run's measured results,5260,23768d18654bfd85072ce3fbb2eb16c8da0327c6cdecf885fbc883243dcd912a
+20261206T111704,01_input_validation_checks.csv,validation table incl. design and reproducibility checks,6269,523385e2aafd19bd4153e953c6d3b97d23385a303c25aa8507b126071f76a16b
+20261206T111704,run_metadata.json,"seeds, package versions, input paths and hashes, config, boundaries, check summary",11121,1627b5ef36c0423b88a99b3bd4091d1d324e52116ad718b485e7e01aa2a817c7

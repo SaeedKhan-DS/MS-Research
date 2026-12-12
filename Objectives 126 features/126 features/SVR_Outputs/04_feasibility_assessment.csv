@@ -1,0 +1,19 @@
+item,value
+n_training_rows (final-training block),12306
+n_predictors,126
+tuning_fold_training_rows,"{1: 9685, 2: 10826}"
+grid_size_exact_rbf,27
+fits_in_tuning (grid x folds),54
+full_Gram_matrix_GB (not allocated by libsvm; scaling indicator only),1.21
+training_matrix_MB (float64),12.4
+estimated_peak_memory_exact_GB (data copies + libsvm cache x workers),2.04
+estimated_memory_nystroem_GB (n x n_components feature matrix + data),0.22
+probe_power_law_exponent,1.67
+projected_single_final_fit_minutes (incl. safety factor),0.2
+"projected_tuning_minutes (incl. safety factor, parallel workers)",4.7
+projected_total_minutes_exact,4.9
+exact_budget_minutes,180
+extra_kernels,"{'linear': 'projected 10.9 min vs budget 60 min -> evaluated', 'poly': 'projected 0.8 min vs budget 60 min -> evaluated'}"
+DECISION,exact
+decision_reason,svr_mode='auto': projected exact RBF SVR time 4.9 min (safety factor 2.0) vs budget 180 min
+model_label_used_in_all_outputs,SVR RBF

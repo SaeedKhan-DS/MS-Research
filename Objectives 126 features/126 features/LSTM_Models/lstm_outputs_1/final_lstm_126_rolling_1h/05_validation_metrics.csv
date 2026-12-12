@@ -1,0 +1,18 @@
+scope,metric,value
+validation (optimistic: used for tuning and early stopping),n,2459.0
+validation (optimistic: used for tuning and early stopping),MAE,48.2095732662479
+validation (optimistic: used for tuning and early stopping),RMSE,62.30789210157101
+validation (optimistic: used for tuning and early stopping),WAPE_pct,3.963995899879141
+validation (optimistic: used for tuning and early stopping),MAPE_pct,4.13117388211727
+validation (optimistic: used for tuning and early stopping),sMAPE_pct,4.078109298697277
+validation (optimistic: used for tuning and early stopping),pinball_P10,11.638628579241256
+validation (optimistic: used for tuning and early stopping),pinball_P50,24.10478663312395
+validation (optimistic: used for tuning and early stopping),pinball_P90,11.553187360255812
+validation (optimistic: used for tuning and early stopping),empirical_coverage,0.8003253355022367
+validation (optimistic: used for tuning and early stopping),nominal_coverage,0.8
+validation (optimistic: used for tuning and early stopping),mean_width,157.47343121858813
+validation (optimistic: used for tuning and early stopping),median_width,151.1736795274063
+validation (optimistic: used for tuning and early stopping),interval_score,231.91815939497067
+validation (optimistic: used for tuning and early stopping),crossing_frequency,0.10532736884912566
+validation (optimistic: used for tuning and early stopping),crossing_P10_gt_P50,53.0
+validation (optimistic: used for tuning and early stopping),crossing_P50_gt_P90,206.0

@@ -1,0 +1,5 @@
+max_features,lag1_mdi,top3,calibration_MAE_of_forest_mean
+sqrt,0.13024314641858875,"y__lag1 0.13, y__lag24 0.10, y__lag48 0.09",41.19791402924144
+0.33,0.38546342586848326,"y__lag1 0.39, y__lag24 0.16, rawa_temperature_2m__paper_ewmmean128 0.15",33.50091819052606
+0.7,0.7135189082230873,"y__lag1 0.71, rawa_temperature_2m__paper_ewmmean128 0.15, y__lag24 0.10",32.91234613082009
+1.0,0.9707604815063309,"y__lag1 0.97, y__lag24 0.02, y__pct1 0.00",33.61337547021469

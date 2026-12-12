@@ -1,0 +1,5 @@
+stage,n_train,n_query,n_features,distance_evaluations,approx_gflop,full_distance_matrix_GB,train_matrix_MB
+tuning fold 1 (train -> validation),9685,1141,126,11050585,4.17712113,0.08840468,9.76248
+tuning fold 2 (train -> validation),10826,1480,126,16022480,6.05649744,0.12817984,10.912608
+final model -> calibration block,12306,1480,126,18212880,6.88446864,0.14570304,12.404448
+final model -> locked test (row count only),12306,2611,126,32130966,12.145505148,0.257047728,12.404448

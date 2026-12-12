@@ -1,0 +1,64 @@
+section,check,status,critical,result
+provenance,"required artifacts present (full-row parquet, eligibility CSV, manifest)",PASS,True,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs
+provenance,SHA-256 of objective_2_1_selected_features_full_rows.parquet equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,SHA-256 of objective_2_1_modeling_eligibility.csv equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,manifest row counts equal loaded row counts,PASS,True,"full 17410, elig 17410"
+provenance,artifacts are not synthetic demo output,PASS,True,synthetic flag = False
+provenance,Objective 2.1 validation summary contains no FAIL,PASS,True,"{'PASS': 32, 'INFO': 2, 'NOT_PERFORMED': 1}"
+provenance,Objective 2.1 horizon is 1 h,PASS,True,1
+schema,full-row file has the documented metadata columns,PASS,True,[]
+schema,eligibility manifest has the documented columns,PASS,True,[]
+schema,feature column names are unique,PASS,True,0
+schema,at least one predictor,PASS,True,126 Objective 2.1 predictors
+schema,all predictors are numeric/boolean,PASS,True,[]
+schema,no target / metadata / diagnostic / forecast-weather / unverified-calendar columns among predictors,PASS,True,[]
+schema,predictors == Objective 2.1 consensus RETAIN set,PASS,True,126 vs 126; sym.diff 0
+alignment,forecast origins unique and strictly chronological,PASS,True,2023-07-06 08:00:00 -> 2025-06-30 17:00:00
+alignment,row_id unique and equals canonical position,PASS,True,
+alignment,full-row and eligibility timestamps identical row by row,PASS,True,
+alignment,target_time - forecast_origin == exactly 1 hour for every row,PASS,True,['0 days 01:00:00']
+alignment,regular hourly origin grid,PASS,False,0 non-hourly steps (informational)
+alignment,no duplicate rows (ignoring row_id),PASS,True,0
+values,no infinite predictor values,PASS,True,0
+values,audit_n_missing_selected_features equals recomputed missing count,PASS,True,
+values,target has no infinities; NaN positions equal eligibility target_observed==False (target never imputed),PASS,True,2 missing targets
+partitions,partition labels are the documented set,PASS,True,"{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+partitions,locked test is one contiguous block after all development origins,PASS,True,locked from 2025-03-13 22:00:00
+partitions,all development TARGET times precede the locked test start (purge verified),PASS,True,last dev target 2025-03-13 21:00:00
+partitions,usable-development rows are development rows with observed target,PASS,True,
+partitions,locked-test-eligible rows are locked-test rows with observed target,PASS,True,
+target definition,origin demand verified as an available predictor (development rows only) -> valid anchor,PASS,True,matching predictor(s): ['y__lag1']
+target definition,target equals Objective 1 demand at origin + 1 h (equality only; all rows),PASS,True,0 mismatches in 17410 rows; source 01_analysis_ready_dataset.parquet
+design,calibration and final-training rows are disjoint usable development rows,PASS,True,"train 12306, calibration 1480"
+design,every final-training TARGET time precedes the calibration start (no label overlap),PASS,True,last train target 2025-01-11 04:00:00 < 2025-01-11 05:00:00
+design,calibration block ends before the locked test start (targets included),PASS,True,2025-03-13 20:00:00 / last target 2025-03-13 21:00:00 < 2025-03-13 22:00:00
+design,calibration block large enough for the conformal rank,PASS,True,"n=1480, k=1185"
+design,validation fold 1: train targets precede validation; validation ends before calibration; train within final-train block,PASS,True,"train 9685 (<= 2024-09-09 20:00:00), val 1141 (2024-09-09 21:00:00 -> 2024-11-10 12:00:00)"
+design,validation fold 2: train targets precede validation; validation ends before calibration; train within final-train block,PASS,True,"train 10826 (<= 2024-11-10 12:00:00), val 1480 (2024-11-10 13:00:00 -> 2025-01-11 04:00:00)"
+design,locked test rows lie after calibration block and are not in any training/validation set,PASS,True,2611 eligible test rows from 2025-03-13 22:00:00
+features,feature list in best_model_selected_features.txt is identical (content and order) to best_model_selected_features.txt,PASS,True,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/best_model_selected_features.txt
+features,feature list in E3_decision.json is identical (content and order) to best_model_selected_features.txt,PASS,True,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/E3_decision.json
+features,feature list in frozen_optimized_model_and_calibration_config.json is identical (content and order) to best_model_selected_features.txt,PASS,True,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/frozen_optimized_model_and_calibration_config.json
+features,exactly 40 unique selected features,PASS,True,40 features
+features,every selected feature is an Objective 2.1 predictor or an E2 'diff' feature,PASS,True,[]
+features,"E2 diff features are causal: recomputed from demand truncated at the forecast origin, identical for 120 random origins",PASS,True,0 mismatches []
+features,locked-test targets are masked while development features are built,PASS,True,masked from 2025-03-13 22:00:00
+frozen-config,frozen JSON parameter 'anchored' equals the configuration used here,PASS,True,JSON True vs here True
+frozen-config,frozen JSON parameter 'forest' equals the configuration used here,PASS,True,JSON 'rf' vs here 'rf'
+frozen-config,frozen JSON parameter 'bootstrap' equals the configuration used here,PASS,True,JSON False vs here False
+frozen-config,frozen JSON parameter 'max_depth' equals the configuration used here,PASS,True,JSON None vs here None
+frozen-config,frozen JSON parameter 'min_samples_split' equals the configuration used here,PASS,True,JSON 8 vs here 8
+frozen-config,frozen JSON parameter 'min_samples_leaf' equals the configuration used here,PASS,True,JSON 3 vs here 3
+frozen-config,frozen JSON parameter 'criterion' equals the configuration used here,PASS,True,JSON 'friedman_mse' vs here 'friedman_mse'
+frozen-config,frozen JSON max_features equals the configuration used here,PASS,True,JSON 0.37551111824366074 vs here 0.37551111824366074
+frozen-config,frozen JSON n_estimators / seed / selection source / feature count,PASS,True,"n_estimators 100, seed 42, source E3, n_features 40"
+calibration,quantile crossing before ordering is zero on the calibration block (expected by QRF construction),PASS,False,"{'lower_gt_median': 0, 'median_gt_upper': 0, 'any': 0, 'max_violation': 0.0}"
+reproducibility,saved model reloads and reproduces the calibration quantiles (max abs diff <= 1e-08),PASS,True,max abs diff 0.000e+00
+reproducibility,QRF leaf weights sum to 1 for every calibration row (tolerance 1e-9),PASS,True,max |sum(w) - 1| = 4.441e-16
+reproducibility,this refit reproduces the originally saved best_optimized_qrf.joblib on the calibration block (max abs diff <= 1e-8),PASS,False,"max abs diff 0.000e+00; original sklearn 1.6.1, here 1.6.1; same feature order: True"
+reproducibility,q_hat equals the conformal adjustment stored in the frozen configuration,PASS,False,here 4.0 vs frozen 4.0
+locked-test,development features are identical whether or not locked-test targets are visible (no backward leakage into development),PASS,True,recomputed with the full demand history
+locked-test,origin demand equals the anchor predictor 'y__lag1' on the locked-test rows (info),PASS,False,100.00 % of rows
+reproducibility,all metrics match the experimental notebook's saved E3-anchored results (tolerance 1e-3),PASS,False,14/14 match
+xai,SHAP additivity: sum of SHAP values + base value = residual-QRF quantile (max abs error < 1e-6),PASS,True,max abs error 5.68e-14
+xai,final P50 = mean background anchor + base + anchor contribution + sum of feature SHAP values (max abs error < 1e-6),PASS,True,max abs error 1.14e-13

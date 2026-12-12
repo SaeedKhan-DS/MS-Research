@@ -1,0 +1,8 @@
+{
+ "enabled": true,
+ "q_hat": 89.25495665935364,
+ "n_calibration": 1480,
+ "rank_k": 1185,
+ "finite": true,
+ "note": "optional extension; frozen before locked-test evaluation"
+}

@@ -1,0 +1,26 @@
+file,description,bytes,sha256
+tables/dev_selection_grid_level80.csv,development-only evaluation of every candidate at nominal 80 % (selection basis),6065,d81b09bf3d4cf8c80c94932cf936d3ea99be3a7a238852610609b6c864365d56
+tables/dev_selection_grid_level90.csv,development-only evaluation of every candidate at nominal 90 % (selection basis),6098,ae9bd888dc461619654e6ccaf747d0a09682e7e8f82ac0a22ba5964a68f66a2c
+config/adaptive_selection_frozen.json,"development-selected adaptive configuration, written BEFORE any locked-test interval is produced",3350,40685b43efde4308c5840b6d65f1f6f131d02561821f2e093ad65eb2a1fa36e7
+tables/dev_enbpi_grid_level80.csv,"EnbPI window candidates on the calibration block, nominal 80 %",1122,fe480b0897a36b5b218eae43e458e78dc0dcc3c0eb029ce20824e976d18b8f9d
+tables/dev_enbpi_grid_level90.csv,"EnbPI window candidates on the calibration block, nominal 90 %",1153,fb4b5e122463ef2ddcd9e76cb1bf28e6b83555b99739678f430fc3cb5f486452
+config/enbpi_selection_frozen.json,"EnbPI window chosen on the calibration block, written before the locked test is evaluated",330,92b5f49c7aaf27a6d01e0b3b7c06288b12a14b593dfc9c90728fd1be3368822b
+tables/test_metrics_full.csv,"all locked-test metrics per level and strategy (coverage, widths, Winkler, tail misses, stability, adaptation, high-demand, clip counts)",9295,8b01912728ce8839f78ce33877f6d8e61272ae131776b93227f73a6ac0228ca9
+tables/comparison_table.csv,headline comparison table (both nominal levels),3596,73f1757debdf8b52e66266b25a2f3e206505bf817b35c5d6ef1a537b378e06f4
+tables/test_group_coverage.csv,"coverage and mean width by month, hour, weekday, forecast-level quartile and demand regime",36952,dd8fb085b71ad5cf12127c475187b047e6e32fbb56944d05b4080be5f38f33d4
+tables/test_block_bootstrap_ci.csv,moving-block bootstrap CIs and paired differences vs split CQR,17232,71e79209209a0c01a00d8955b12607a0ce46a27a7fc7d7728e2d5357636be199
+tables/posthoc_test_grid_NOT_FOR_SELECTION.csv,post-hoc: every candidate on the locked test (robustness view only; selection was frozen on development data),4825,67f440d88cf27657ea2bfe363a00e37b21228aff9dbfdbeb2201881ee80be646
+tables/feedback_delay_sensitivity.csv,selected adaptive strategy under delayed feedback (post-hoc sensitivity),974,70d9feefa7182f84e22d924e9d9c67a4be40d357bb7f943a36a1601374548923
+tables/calibration_curve_split_vs_best_adaptive.csv,observed locked-test coverage vs nominal level: split CQR and the strategy selected at the primary level (same hyper-parameters at every level),461,a005cf2ffc164013528cbbc631657667d15c991e3227534a08cca9d1cbbf35b1
+predictions/locked_test_adaptive_intervals_level80.csv,"locked-test adaptive interval bounds, states and original quantiles, nominal 80 %",662985,d55f2f4484969fef5c50dfae2e196c84277e6941c799444ca0fb8a3a41c4bb8e
+predictions/locked_test_adaptive_intervals_level90.csv,"locked-test adaptive interval bounds, states and original quantiles, nominal 90 %",668050,d0022a34d04fc3d8c497e8eb9f3738ed239a386f649de25b6469ccf24cef6f57
+predictions/calibration_history_level80.csv,conformity-score stream and adaptive state of the selected strategy over development + test (primary level),733146,d8b8d62d59866f1694eb17e0ac82306cae09766c7b81873858670e7bc94276ad
+figures/adaptive_01_actual_vs_intervals.png,actual vs interval: central week and full test for split CQR and the selected adaptive strategy,2113103,90831d5e3e15c957bdc5360147fa7157f3be8f5ae8b605e7962f7e5cfc957e9a
+figures/adaptive_02_rolling_coverage_and_width.png,rolling 168 h / 720 h coverage and interval width per strategy,864263,421602f358d6ef9da07066f1d24c2e192ea065ab2cb61c3c3264b296e3227401
+figures/adaptive_03_calibration_plot.png,coverage calibration plot and width per nominal level,260474,c6584b4fe9f504838f320b8148e1b81c11ed0172d683a1df7dbe0d4206794b94
+figures/adaptive_04_tail_misses.png,lower and upper tail miss diagnostics,568896,6c6e71fc630744b35b58128c0cea8ccc8762f5dfc10a2348f7791291a72a7970
+figures/adaptive_05_adaptation_trajectories.png,ACI alpha trajectories and conformal offsets over the test,1210696,5e15588eb3a8a7b9d813676fc099635a3e9769b8186e1aa27b4117b22442da9d
+figures/adaptive_06_coverage_vs_width.png,"coverage versus width trade-off, development candidates and locked-test strategies",240583,9381e0d6fc4f9cc9dc892de43bfe68b32ed0d0ffde774bfc80203e00c3e3c5f8
+adaptive_conformal_summary.md,data-driven summary of the adaptive conformal results,3705,9edabf7d307912a59eb09d488dc489c59573c861f9f1f546548b603a39ad3abf
+tables/adaptive_validation_checks.csv,"all Section 10 input-validation, leakage and invariance checks",4514,2810b7fa00122b8461e42899b09e83aabaa2289dba77ad41e782fcc74550b52d
+config/adaptive_run_metadata.json,"reproducibility metadata for Section 10: config, selection, streams, hashes, all checks",17734,ef8446bde9954c59cd8de94a01c4c3c649bd42d7f26fc4e19ce0d1e248eae3de

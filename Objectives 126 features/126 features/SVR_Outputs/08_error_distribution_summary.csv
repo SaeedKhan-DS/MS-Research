@@ -1,0 +1,16 @@
+statistic,value
+n,2611.0
+mean_residual_bias (actual - forecast),-13.49617965102261
+median_residual,-17.832225615652078
+std_residual,121.31448777569365
+skewness,0.42011887481581295
+excess_kurtosis,1.8564915831685136
+residual_p01,-300.9450639100901
+residual_p05,-204.63827770598823
+residual_p25,-84.53115752531778
+residual_p75,48.571561878153716
+residual_p95,201.55664195258237
+residual_p99,322.80546069435525
+largest_under_forecast,662.6050535805398
+largest_over_forecast,-502.89742607753374
+share_over_forecast (resid<0),0.5775564917656071

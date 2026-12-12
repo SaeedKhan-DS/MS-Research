@@ -1,0 +1,457 @@
+{
+ "run_id": "20261210T101618",
+ "started": "2026-12-10T10:16:18",
+ "finished": "2026-12-10T10:53:48",
+ "python": "3.13.18",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "packages": {
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1"
+ },
+ "cpu_count": 2,
+ "config": {
+  "horizon_hours": 1,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "obj1_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs",
+   "Outputs",
+   "."
+  ],
+  "lgbm_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs",
+   "Lightgbm_Outputs",
+   "."
+  ],
+  "lgbm_predictions_file": "06_test_predictions.csv",
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/KNN_Outputs",
+  "mount_drive": true,
+  "seed": 42,
+  "calibration_fold": 3,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "min_calibration_rows": 300,
+  "mape_min_denominator": 1.0,
+  "allow_persistence_by_convention": false,
+  "reload_tolerance": 1e-08,
+  "k_grid": [
+   3,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30,
+   50
+  ],
+  "k_extension": [
+   75,
+   100,
+   150
+  ],
+  "extend_k_if_best_at_upper_edge": true,
+  "weights_grid": [
+   "uniform",
+   "distance"
+  ],
+  "p_grid": [
+   1,
+   1.5,
+   2,
+   3
+  ],
+  "leaf_size_grid": [
+   15,
+   30,
+   60
+  ],
+  "algorithms": [
+   "auto",
+   "kd_tree",
+   "ball_tree",
+   "brute"
+  ],
+  "algo_time_cap_seconds": 300,
+  "algo_equal_tol": 1e-06,
+  "mae_tie_rel_tol": 0.005,
+  "knn_n_jobs": -1,
+  "perm_repeats": 5,
+  "perm_min_repeats": 3,
+  "perm_time_budget_s": 1800,
+  "run_family_ablation": true,
+  "bootstrap_block_hours": 24,
+  "n_boot": 2000,
+  "representative_window_hours": 168,
+  "worst_window_hours": 24,
+  "run_conformal_extension": true,
+  "nominal_coverage": 0.8,
+  "conformal_levels": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ]
+ },
+ "family_rules": [
+  [
+   "weather",
+   {
+    "prefix": [
+     "temp",
+     "humid",
+     "precip",
+     "irradi",
+     "pressure",
+     "visib",
+     "radiat",
+     "weather",
+     "dewpoint",
+     "apparent"
+    ],
+    "exact": [
+     "rh",
+     "wind",
+     "windspeed",
+     "wspd",
+     "rain",
+     "cloud",
+     "clouds",
+     "solar",
+     "ghi",
+     "dew",
+     "wx",
+     "hdd",
+     "cdd",
+     "t2m",
+     "feels"
+    ]
+   }
+  ],
+  [
+   "historical_load",
+   {
+    "prefix": [
+     "demand",
+     "load",
+     "lag",
+     "roll",
+     "ewm",
+     "diff",
+     "ramp",
+     "trend",
+     "same"
+    ],
+    "exact": [
+     "mv",
+     "ma",
+     "min",
+     "max",
+     "mean",
+     "std",
+     "lastweek",
+     "persist"
+    ]
+   }
+  ],
+  [
+   "calendar_time",
+   {
+    "prefix": [
+     "hour",
+     "dow",
+     "day",
+     "week",
+     "month",
+     "season",
+     "weekend",
+     "quarter",
+     "year",
+     "doy",
+     "sin",
+     "cos",
+     "minute",
+     "holiday"
+    ],
+    "exact": []
+   }
+  ]
+ ],
+ "seed": 42,
+ "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+ "input_files": {
+  "full": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_full_rows.parquet",
+   "sha256": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb"
+  },
+  "elig": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_modeling_eligibility.csv",
+   "sha256": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba"
+  },
+  "manifest": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_output_manifest.csv",
+   "sha256": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44"
+  },
+  "subset": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset.parquet",
+   "sha256": "7076d32a41e1c3e9fee8973a2e9b08f54ec2409c2a9f223b65372c943c18a9c8"
+  },
+  "excluded": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset_excluded_rows.csv",
+   "sha256": "1e9bec85b332b1456d366632cb1ba9449ee2e172a5bbd2eae6936febb2a06508"
+  },
+  "decisions": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/level4_consensus_decisions.csv",
+   "sha256": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893"
+  },
+  "val21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_validation_summary.csv",
+   "sha256": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d"
+  },
+  "meta21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_reproducibility_metadata.json",
+   "sha256": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804"
+  },
+  "handoff": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_handoff_instructions.md",
+   "sha256": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "lightgbm_files": {
+  "06_test_predictions.csv": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs/06_test_predictions.csv",
+   "sha256": "4cf51e2b0e5d60b16f3032b9db2ca8e8aea64ebe9679b2bf1f816f6875882541"
+  },
+  "selected_features.txt": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs/selected_features.txt",
+   "sha256": "8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6"
+  },
+  "frozen_model_and_calibration_config.json": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs/frozen_model_and_calibration_config.json",
+   "sha256": "e9887a6209c01ecbcb08a80306051b56d029683465dcf02de0ff206dfbb39c1e"
+  }
+ },
+ "lightgbm_comparison_status": "aligned: all timestamps matched",
+ "lightgbm_alignment": {
+  "n_knn_rows": 2611,
+  "n_lgbm_rows": 2611,
+  "n_matched_timestamps": 2611,
+  "origins_identical": true,
+  "max_abs_actual_difference": 0.0,
+  "same_row_order": true
+ },
+ "objective1_check_source": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/01_analysis_ready_dataset.parquet",
+ "persistence_features": [
+  "y__lag1"
+ ],
+ "persistence_eligible": true,
+ "locked_test_start": "2025-03-13 22:00:00",
+ "n_predictors": 126,
+ "best_hyperparameters": {
+  "n_neighbors": 30,
+  "weights": "distance",
+  "p": 1.0,
+  "metric": "minkowski",
+  "algorithm": "brute",
+  "leaf_size": 30
+ },
+ "grid_extended": false,
+ "neighbour_search": {
+  "algorithm": "brute",
+  "leaf_size": 30
+ },
+ "data_profile": {
+  "n_train_final": 12306,
+  "n_features": 126,
+  "samples_per_feature": 97.66666666666667,
+  "n_constant_features": 0,
+  "n_all_missing_features": 0,
+  "n_binary_features": 5,
+  "n_feature_pairs_abs_corr_gt_095": 10,
+  "rows_with_any_missing_in_train": 0,
+  "cells_missing_in_train": 0,
+  "sklearn_working_memory_MiB": 1024
+ },
+ "frozen": {
+  "selected_features": [
+   "y__lag1",
+   "y__lag12",
+   "y__lag24",
+   "y__lag48",
+   "y__lag72",
+   "y__lag96",
+   "y__lag168",
+   "y__lag336",
+   "y__rstd24",
+   "y__riqr24",
+   "y__ewm_std12",
+   "y__ewm_std24",
+   "y__diff1",
+   "y__diff3",
+   "y__diff6",
+   "y__diff24",
+   "y__diff168",
+   "y__diff2nd",
+   "y__pct1",
+   "y__pct24",
+   "y__pct168",
+   "y__slope6",
+   "y__slope24",
+   "y__momentum24",
+   "y__levelchg12",
+   "y__maxabsstep6",
+   "wx_temperature__lag3",
+   "wx_temperature__lag12",
+   "wx_temperature__diff3",
+   "wx_temperature__diff24",
+   "wx_temperature__rstd12",
+   "wx_humidity__diff3",
+   "wx_humidity__diff24",
+   "wx_humidity__rstd12",
+   "wx_precipitation__lag3",
+   "wx_precipitation__diff3",
+   "wx_precipitation__rstd12",
+   "wx_cdd__sum24",
+   "wx_temp_x_weekend",
+   "wx_humidex__at_origin",
+   "cyc_hour_sin",
+   "cyc_hour_cos",
+   "cyc_dow_sin",
+   "cyc_dow_cos",
+   "cyc_doy_sin",
+   "seas_doy",
+   "seas_fourier_annual2_cos",
+   "seas_fourier_annual3_sin",
+   "seas_fourier_annual3_cos",
+   "seas_profile_how_expanding",
+   "seas_profile_how_4w",
+   "spec336__band_semi_daily",
+   "spec336__band_daily",
+   "spec336__total_power",
+   "cal_hour",
+   "cal_dow",
+   "cal_is_weekend",
+   "cal_is_jumuah",
+   "cal_peak_winter",
+   "cal_peak_summer",
+   "cal_peak_any",
+   "wx_cdd_x_weekend",
+   "y__paper_lag128",
+   "atto_temperature_2m__paper_std12",
+   "atto_temperature_2m__paper_ewmstd12",
+   "atto_temperature_2m__paper_minmax12",
+   "atto_temperature_2m__paper_skew12",
+   "atto_temperature_2m__paper_minmax24",
+   "atto_temperature_2m__paper_skew24",
+   "atto_temperature_2m__paper_lag128",
+   "atto_temperature_2m__paper_minmax128",
+   "atto_relative_humidity_2m__paper_std12",
+   "atto_relative_humidity_2m__paper_skew12",
+   "atto_relative_humidity_2m__paper_std24",
+   "atto_relative_humidity_2m__paper_skew128",
+   "atto_precipitation__paper_skew128",
+   "atto_wind_speed_10m__paper_skew12",
+   "atto_wind_speed_10m__paper_minmax24",
+   "atto_wind_speed_10m__paper_std128",
+   "atto_wind_speed_10m__paper_skew128",
+   "atto_wind_speed_10m__paper_kurt128",
+   "chak_temperature_2m__paper_kurt12",
+   "chak_temperature_2m__paper_minmax24",
+   "chak_temperature_2m__paper_minmax128",
+   "chak_relative_humidity_2m__paper_std12",
+   "chak_relative_humidity_2m__paper_p5012",
+   "chak_relative_humidity_2m__paper_minmax24",
+   "chak_relative_humidity_2m__paper_minmax128",
+   "chak_precipitation__paper_lag128",
+   "chak_precipitation__paper_mean128",
+   "chak_wind_speed_10m__paper_std24",
+   "isla_temperature_2m__paper_kurt12",
+   "isla_temperature_2m__paper_kurt128",
+   "isla_relative_humidity_2m__paper_minmax12",
+   "isla_relative_humidity_2m__paper_std128",
+   "isla_precipitation__paper_kurt24",
+   "isla_precipitation__paper_kurt128",
+   "isla_wind_speed_10m__paper_lag12",
+   "isla_wind_speed_10m__paper_skew12",
+   "isla_wind_speed_10m__paper_kurt12",
+   "isla_wind_speed_10m__paper_p5012",
+   "jehl_temperature_2m__paper_ewmstd12",
+   "jehl_temperature_2m__paper_skew12",
+   "jehl_temperature_2m__paper_kurt12",
+   "jehl_temperature_2m__paper_ewmstd24",
+   "jehl_temperature_2m__paper_skew24",
+   "jehl_temperature_2m__paper_skew128",
+   "jehl_relative_humidity_2m__paper_std12",
+   "jehl_relative_humidity_2m__paper_minmax24",
+   "jehl_wind_speed_10m__paper_kurt24",
+   "jehl_wind_speed_10m__paper_minmax128",
+   "jehl_wind_speed_10m__paper_kurt128",
+   "rawa_temperature_2m__paper_minmax12",
+   "rawa_temperature_2m__paper_skew12",
+   "rawa_temperature_2m__paper_kurt12",
+   "rawa_temperature_2m__paper_lag24",
+   "rawa_temperature_2m__paper_minmax24",
+   "rawa_temperature_2m__paper_lag128",
+   "rawa_temperature_2m__paper_ewmmean128",
+   "rawa_temperature_2m__paper_kurt128",
+   "rawa_relative_humidity_2m__paper_minmax12",
+   "rawa_relative_humidity_2m__paper_kurt12",
+   "rawa_relative_humidity_2m__paper_std24",
+   "rawa_wind_speed_10m__paper_lag12",
+   "rawa_wind_speed_10m__paper_kurt12",
+   "rawa_wind_speed_10m__paper_std24"
+  ],
+  "n_features": 126,
+  "best_params": {
+   "n_neighbors": 30,
+   "weights": "distance",
+   "p": 1.0,
+   "metric": "minkowski",
+   "algorithm": "brute",
+   "leaf_size": 30
+  },
+  "seed": 42,
+  "final_train_first_origin": "2023-08-03 07:00:00",
+  "final_train_last_origin": "2025-01-11 03:00:00",
+  "calibration_first_origin": "2025-01-11 05:00:00",
+  "calibration_last_origin": "2025-03-13 20:00:00",
+  "n_train": 12306,
+  "n_calibration": 1480,
+  "model_file": "models/knn_pipeline.joblib",
+  "model_sha256": "77e75715e34ad35979f73c2e6f9a1419fc8a5eb50f5905d5483e7d3d9989b0e6",
+  "sklearn_version": "1.6.1",
+  "joblib_version": "1.6.0",
+  "imputer_strategy": "median",
+  "scaler": "StandardScaler (fit on final-training rows)",
+  "fit_seconds": 0.19730692300004193
+ },
+ "conformal": {
+  "enabled": true,
+  "q_hat": 89.25495665935364,
+  "n_calibration": 1480,
+  "rank_k": 1185,
+  "finite": true
+ },
+ "memory": {
+  "training_matrix_MB": 12.404448,
+  "saved_pipeline_MB": 9.508895,
+  "n_train": 12306,
+  "n_features": 126,
+  "algorithm": "brute",
+  "leaf_size": 30,
+  "cpu_count": 2
+ },
+ "checks_summary": {
+  "PASS": 52
+ }
+}

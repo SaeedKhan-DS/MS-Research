@@ -1,0 +1,10 @@
+feature,test,clean_match,leaky_variant_match,n
+y__lag1,lag1 = demand(origin-0h),1.0,0.00609887350218842,13937
+y__lag12,lag12 = demand(origin-11h),1.0,0.00609887350218842,13937
+y__lag24,lag24 = demand(origin-23h),0.9998564970940662,0.00609887350218842,13937
+y__lag48,lag48 = demand(origin-47h),0.9981344622228601,0.00609887350218842,13937
+y__lag72,lag72 = demand(origin-71h),0.9965559302575877,0.00609887350218842,13937
+y__lag96,lag96 = demand(origin-95h),0.9965559302575877,0.00609887350218842,13937
+y__lag168,lag168 = demand(origin-167h),0.9965559302575877,0.005955370596254574,13937
+y__lag336,lag336 = demand(origin-335h),0.9965559302575877,0.0061706249551553415,13937
+seas_profile_how_4w,mean demand at the target hour-of-week over the previous 4 weeks (reconstruction attempt),0.9999282485470331,,13937

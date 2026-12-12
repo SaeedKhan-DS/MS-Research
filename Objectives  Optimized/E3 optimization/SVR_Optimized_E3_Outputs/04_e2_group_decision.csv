@@ -1,0 +1,2 @@
+group,n_added,mae_fold1_before,mae_fold2_before,mae_fold1_after,mae_fold2_after,mean_before,mean_after,rule,adopted
+diff,7,22.5102840064965,22.2921840751709,20.419685138455435,21.773181843824275,22.4012340408337,21.096433491139855,MAE lower on every tuning fold,True

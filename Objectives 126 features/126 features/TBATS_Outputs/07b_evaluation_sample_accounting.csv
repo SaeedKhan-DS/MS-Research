@@ -1,0 +1,5 @@
+model,n_locked_test_rows,n_predictions_available,n_missing_predictions,n_in_common_sample,n_dropped_from_common_by_this_model,common_sample_first_target,common_sample_last_target
+TBATS,2611,2611,0,2611,0,2025-03-13 23:00:00,2025-06-30 17:00:00
+persistence,2611,2611,0,2611,0,2025-03-13 23:00:00,2025-06-30 17:00:00
+seasonal_naive_24,2611,2611,0,2611,0,2025-03-13 23:00:00,2025-06-30 17:00:00
+seasonal_naive_168,2611,2611,0,2611,0,2025-03-13 23:00:00,2025-06-30 17:00:00

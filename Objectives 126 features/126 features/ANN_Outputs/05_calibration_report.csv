@@ -1,0 +1,19 @@
+item,value
+calibration_period_first_origin,2025-01-11 05:00:00
+calibration_period_last_origin,2025-03-13 20:00:00
+n_calibration,1480
+nominal_coverage,0.8
+alpha,0.19999999999999996
+nonconformity_score,"s = max(P10 - y, y - P90)  (CQR, symmetric adjustment)"
+rank_k,ceil((n+1)(1-alpha)) = 1185
+conformal_adjustment_q_hat,6.518045248767521
+calibrated_interval,"[P10 - q_hat, P90 + q_hat]"
+"calibration_coverage_uncalibrated (in-sample, descriptive)",0.7418918918918919
+calibration_coverage_after_adjustment (>= nominal by construction),0.8006756756756757
+quantile_crossing_on_calibration_before_correction,"{'lower_gt_median': 0, 'median_gt_upper': 0, 'any': 0}"
+quantile_crossing_on_calibration_pct_rows,0.0
+q_hat_level_0.5,-21.40501078272655
+q_hat_level_0.6,-13.221486110501473
+q_hat_level_0.7,-5.4018823227254416
+q_hat_level_0.8,6.518045248767521
+q_hat_level_0.9,30.3471737407433

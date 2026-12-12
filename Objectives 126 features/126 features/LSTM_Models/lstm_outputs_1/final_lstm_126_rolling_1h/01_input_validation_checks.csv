@@ -1,0 +1,106 @@
+section,check,status,critical,result
+feature inventory,file column count equals the stated 131 (= predictors + 5 metadata columns),PASS,False,131 columns = 126 predictors + 5 metadata
+feature inventory,predictor count equals CONFIG['expected_n_predictors'] (126),PASS,True,126 predictors
+feature inventory,no candidate-pool (704-feature) file was opened; no fallback,PASS,True,"['objective_2_1_selected_features_full_rows.parquet', 'objective_2_1_modeling_eligibility.csv', 'objective_2_1_output_manifest.csv', 'level4_consensus_decisions.csv', 'objective_2_1_validation_summary.csv']"
+provenance,SHA-256 of objective_2_1_selected_features_full_rows.parquet equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,SHA-256 of objective_2_1_modeling_eligibility.csv equals the Objective 2.1 manifest value,PASS,True,in manifest
+provenance,artifacts are not synthetic demo output,PASS,True,False
+provenance,Objective 2.1 validation summary contains no FAIL,PASS,True,"{'PASS': 32, 'INFO': 2, 'NOT_PERFORMED': 1}"
+provenance,Objective 2.1 horizon is 1 h,PASS,True,1
+schema,selected-feature file has the documented metadata columns,PASS,True,[]
+schema,eligibility manifest has the documented columns,PASS,True,[]
+schema,column names are unique,PASS,True,0
+schema,predictors are numeric/boolean,PASS,True,[]
+schema,no target / metadata / diagnostic / forecast-weather / unverified-calendar names among predictors,PASS,True,[]
+schema,no forward-looking names (lead/future/next/ahead/fwd) among predictors,PASS,False,[]
+schema,predictor names contain no [ ] or < (name rule inherited from the XGBoost notebook; harmless for the LSTM),PASS,True,
+schema,predictors == Objective 2.1 consensus RETAIN set,PASS,True,126 vs 126
+alignment,forecast origins unique and strictly chronological (no duplicate timestamps),PASS,True,2023-07-06 08:00:00 -> 2025-06-30 17:00:00
+alignment,target times unique and strictly chronological,PASS,True,2023-07-06 09:00:00 -> 2025-06-30 18:00:00
+alignment,row_id unique and equals canonical position,PASS,True,
+alignment,selected-feature and eligibility timestamps identical row by row,PASS,True,
+alignment,target_time - forecast_origin == exactly 1 hour for every row (horizon fixed at 1 h; no 'one row = one hour' assumption),PASS,True,['0 days 01:00:00']
+alignment,"regular hourly origin grid (gaps are excluded upstream, never interpolated here)",PASS,False,0 non-hourly steps (informational)
+alignment,timestamps are timezone-naive; hour-beginning/ending and local-time (DST) semantics are NOT documented in the artifacts,UNVERIFIED,False,tz=None; duplicates=0
+values,no infinite predictor values,PASS,True,0
+values,target has no infinities; NaN positions equal target_observed==False (target never imputed),PASS,True,2 missing targets
+partitions,partition labels are the documented set,PASS,True,"{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+partitions,Objective 2.1 locked block is contiguous and after all development origins,PASS,True,locked from 2025-03-13 22:00:00
+partitions,eligible rows all have an observed target,PASS,True,16398
+target definition,demand at the forecast origin is verified as an available predictor (development rows only),PASS,False,matching predictor(s): ['y__lag1']
+target definition,independent target check against the Objective 1 analysis-ready table,NOT_PERFORMED,False,deliberately NOT performed: that table also holds the 704-feature pool and is not opened in this notebook
+target definition,physical unit of demand (MV vs MW) is not documented in the supplied artifacts; all errors are in SOURCE units,UNVERIFIED,False,unit not verified; no rescaling applied
+split,blocks are chronological and non-overlapping,PASS,True,2024-12-07 15:00:00 < 2024-12-07 17:00:00; 2025-03-20 04:00:00 < 2025-03-20 06:00:00
+split,every TRAIN target time precedes the first validation origin; every VALIDATION target time precedes the first test origin,PASS,True,2024-12-07 16:00:00 / 2025-03-20 05:00:00
+split,no row is in two blocks,PASS,True,
+split,test block lies entirely inside the Objective 2.1 locked (never-used) period,PASS,False,share of test rows in the 2.1 locked set = 1.000
+audit,no constant predictor in the training block (kept anyway if present; never dropped to reduce the count),PASS,False,[]
+audit,no predictor equals the target or later demand (training rows),PASS,True,{}
+audit,no lag / rolling predictor matches the LEAKY alignment (window or lag reaching the target hour),PASS,True,[]
+audit,lag / rolling predictors reproduce the as-of-origin definition (>= 99.9 % of finite pairs),WARN,False,"3/8 reproduced; not reproduced: ['y__lag48', 'y__lag72', 'y__lag96', 'y__lag168', 'y__lag336']"
+audit,seas_profile_how_4w: formula reconstructed from past demand only,PASS,False,match 0.9999 (mean demand at the target hour-of-week over the previous 4 weeks (reconstruction attempt)); if < 0.99 the exact definition is unknown and the predictor is documented as NOT parity-tested
+audit,point-in-time rebuild of lag predictors from history truncated at the origin,WARN,False,3 mismatches in 2400 comparisons over 300 sampled origins
+audit (ramp / volatility / dispersion predictors),no ramp / volatility / dispersion predictor matches the LEAKY alignment (window or difference reaching the target hour),PASS,True,[]
+audit (ramp / volatility / dispersion predictors),demand-derived predictors outside the Section 3 parity audit that reproduce as-of-origin definitions (14/23),UNVERIFIED,False,"UNVERIFIED (no standard definition reproduces them; alignment not independently proven): ['y__ewm_std12', 'y__ewm_std24', 'y__momentum24', 'y__levelchg12', 'seas_profile_how_expanding', 'spec336__band_semi_daily', 'spec336__band_daily', 'spec336__total_power', 'y__paper_lag128']"
+sequence,scaled input matrix is finite (no NaN / inf can reach the network),PASS,True,"(17410, 126) float32"
+sequence,target is finite on every train / validation / test row,PASS,True,eligible rows have an observed target
+sequence,no meta / target column is an LSTM input,PASS,True,126 inputs
+leakage audit (global),every TRAIN target time precedes the first validation origin; every VALIDATION target time precedes the first test origin,PASS,True,2024-12-07 16:00:00 < 2024-12-07 17:00:00; 2025-03-20 05:00:00 < 2025-03-20 06:00:00
+leakage audit (global),target timestamps are disjoint across train / validation / test (no training target from the validation or test period),PASS,True,
+leakage audit (global),preprocessing statistics were fitted on training rows only (last fitted origin lies inside the training block),PASS,True,"11478 rows, last origin 2024-12-07 15:00:00"
+leakage audit (global),scaler / imputation statistics unchanged when every feature after the last training origin is corrupted,PASS,True,validation / test rows do not influence any fitted statistic
+leakage audit (global),target scaler uses training targets only and the inverse transform is exact,PASS,True,"mean 1565.414, SD 520.624"
+leakage audit (global),no centered / forward-looking window in predictor names,PASS,False,name screen only; definitions are verified in Sections 3 and 3b
+leakage audit (global),sequence length is an input-history length: the target is always demand at origin + 1 h (horizon fixed),PASS,True,"candidate input lengths [6, 12, 24, 48] h"
+sequence audit pre-training (L=6),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=6),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=6),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=6),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=6),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=6),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=6),validation: every sample has a full 6-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=6),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=6),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=6),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=6),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=6),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=6),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=12),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=12),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=12),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=12),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=12),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=12),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=12),validation: every sample has a full 12-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=12),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=12),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=12),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=12),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=12),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=12),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=24),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=24),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=24),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=24),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=24),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=24),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=24),validation: every sample has a full 24-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=24),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=24),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=24),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=24),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=24),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=24),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=48),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=48),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=48),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=48),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=48),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=48),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=48),validation: every sample has a full 48-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=48),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=48),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=48),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=48),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=48),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=48),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40

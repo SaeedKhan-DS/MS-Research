@@ -1,0 +1,2 @@
+timestamp,n_rows,next_hour_missing,prev_hour_missing,demand_values,temp_values,prev_hour_demand,next_obs_demand,suggested_interpretation,confidence,reasoning
+2024-09-24 20:00:00,2,True,False,"[2312.0, 2312.0]","[27.22, 27.51]",2287.0,2328.0,unresolved,low,adjacent hour missing but the value pattern does not clearly support re-assignment

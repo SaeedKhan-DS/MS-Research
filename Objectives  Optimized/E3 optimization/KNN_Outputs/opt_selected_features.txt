@@ -1,0 +1,9 @@
+y__ewm_std12
+y__pct1
+y__pct24
+y__slope24
+cyc_hour_sin
+cal_peak_any
+jehl_temperature_2m__paper_kurt12
+opt_yday_ramp
+opt_week_ramp

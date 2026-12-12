@@ -1,0 +1,3 @@
+method,n,nominal_coverage,observed_coverage,mean_width,winkler,width_over_range,frac_below,frac_above,width_over_range_definition
+KNN split-conformal (symmetric),2611,0.8,0.4392952891612409,178.50991331870725,762.2254004165709,0.07962083555696131,0.3864419762543087,0.1742627345844504,mean width / (max actual - min actual) over the evaluated locked-test rows
+LightGBM CQR (context only),2611,0.8,0.7491382612026044,142.3773495961305,252.45455140802343,0.0635046162337781,0.16315587897357334,0.08770585982382229,mean width / (max actual - min actual) over the evaluated locked-test rows

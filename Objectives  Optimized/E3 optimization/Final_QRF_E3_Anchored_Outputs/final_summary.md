@@ -1,0 +1,7 @@
+**Final model.** Optimized QRF (E3, anchored): 40 predictors (3 E2 difference features), 100 trees, min_samples_leaf=3, min_samples_split=8, max_features=0.375511, bootstrap=False, seed 42; trained on 12306 rows, calibrated on 1480, tested once on 2611 locked-test rows.
+
+**Point forecasting (P50).** Locked test: R² = 0.9810 (increment R² = 0.2664), MAE = 44.63, RMSE = 65.52, WAPE = 2.72 %, MAPE = 2.90 %, bias = +2.01. For reference: pooled validation folds MAE = 19.98 (R² 0.9911), calibration block MAE = 29.57. MAE rises from the validation folds to the calibration block to the locked test, which points to seasonal drift and/or selection optimism in the development blocks rather than a stable accuracy level.
+
+**Probabilistic forecasting.** Locked test: mean pinball loss = 15.272 (P10 12.124, P50 22.313, P90 11.378); raw P10–P90 coverage = 73.7 %, conformal coverage = 76.4 % (nominal 80 %), mean width 115.7 → 123.7, Winkler 235.0 → 232.9, q̂ = 4.00. Locked-test conformal coverage is 76.37 % against a nominal 80 % (difference -3.63 percentage points; 95 % block-bootstrap interval 74.3-78.3 %). The nominal level is NOT achieved on the locked test (the interval is too narrow).
+
+**Most important explanatory features.** `opt_yday_ramp` (20.69), `opt_week_ramp` (15.79), `y__pct1` (5.72), `y__diff1` (4.54), `y__slope24` (3.51). (mean |SHAP|, demand units).

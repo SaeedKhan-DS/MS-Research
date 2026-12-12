@@ -1,0 +1,38 @@
+{
+ "base_source": "E3",
+ "residual_structure_found": true,
+ "results": {
+  "E5a hour-of-week bias": {
+   "rel_gain": -0.02486947135900399,
+   "blocks_better": 0,
+   "n_blocks": 3,
+   "pinball_ok": true,
+   "adopted": false
+  },
+  "E5b LightGBM(L1) residual": {
+   "rel_gain": 0.0006109289752539248,
+   "blocks_better": 1,
+   "n_blocks": 3,
+   "pinball_ok": true,
+   "adopted": false
+  }
+ },
+ "chosen_corrector": "E5b LightGBM(L1) residual",
+ "adopted": false,
+ "lightgbm_params": {
+  "objective": "l1",
+  "n_estimators": 300,
+  "learning_rate": 0.03,
+  "num_leaves": 15,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 5.0,
+  "random_state": 42,
+  "n_jobs": -1,
+  "deterministic": true,
+  "force_row_wise": true,
+  "verbose": -1
+ }
+}

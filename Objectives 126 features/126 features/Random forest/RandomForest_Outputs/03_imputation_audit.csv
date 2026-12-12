@@ -1,0 +1,8 @@
+block,n_rows,rows_with_missing,cells_to_impute,features_with_missing,features_entirely_missing
+fold 1 train,9685,0,0,0,0
+fold 1 validation,1141,0,0,0,0
+fold 2 train,10826,0,0,0,0
+fold 2 validation,1480,0,0,0,0
+final training,12306,0,0,0,0
+calibration,1480,0,0,0,0
+locked test,2611,0,0,0,0

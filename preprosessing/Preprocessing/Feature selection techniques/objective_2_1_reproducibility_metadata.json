@@ -1,0 +1,517 @@
+{
+ "run_id": "20261024T052614",
+ "started": "2026-10-24T05:26:14",
+ "finished": "2026-10-24T06:05:03",
+ "forecast_horizon_hours": 1,
+ "target_definition": "y(t+1h) per Objective-1 timestamp convention (UNVERIFIED start/end-of-hour)",
+ "synthetic_objective1_artifacts": false,
+ "versions": {
+  "python": "3.13.16",
+  "os": "Linux-6.6.122+-x86_64-with-glibc2.39",
+  "pandas": "2.2.3",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "catboost": "1.2.10",
+  "pyarrow": "23.0.1"
+ },
+ "seed": 42,
+ "config": {
+  "forecast_horizon_hours": 1,
+  "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs",
+  "extra_search_dirs": [
+   "Outputs",
+   "outputs",
+   "."
+  ],
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+  "allow_synthetic_demo_artifacts": false,
+  "target_source_col": "Demand(MV)",
+  "historical_reference": {
+   "rows": 17410,
+   "features": 704,
+   "row_eligibility": 0.942
+  },
+  "locked_test_frac": 0.15,
+  "n_folds": 3,
+  "fold_test_frac": 0.1,
+  "inner_val_frac": 0.2,
+  "min_val_rows": 300,
+  "seed": 42,
+  "near_constant_share": 0.995,
+  "corr_threshold": 0.98,
+  "target_copy_corr": 0.999999,
+  "categorical_code_features": [
+   "cal_hour",
+   "cal_dow",
+   "seas_month",
+   "seas_season_code"
+  ],
+  "weekend_days": [
+   5,
+   6
+  ],
+  "truncation_cuts": 5,
+  "ablation_enet": {
+   "l1_ratios": [
+    0.2,
+    0.6,
+    1.0
+   ],
+   "n_alphas": 20,
+   "alpha_min_ratio": 0.001
+  },
+  "family_effect_threshold": 0.005,
+  "run_catboost_ablation": false,
+  "catboost_ablation_iterations": 250,
+  "enet": {
+   "l1_ratios": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    0.95,
+    1.0
+   ],
+   "n_alphas": 30,
+   "alpha_min_ratio": 0.0001,
+   "max_iter": 5000,
+   "tol": 0.0001
+  },
+  "catboost": {
+   "iterations": 800,
+   "learning_rate": 0.05,
+   "depth": 6,
+   "l2_leaf_reg": 3.0,
+   "early_stopping_rounds": 60,
+   "thread_count": -1
+  },
+  "perm_repeats": 3,
+  "perm_group_corr": 0.95,
+  "consensus": {
+   "enet_strong_freq": 0.6666666666666666,
+   "enet_weak_freq": 0.3333333333333333,
+   "cb_top_strong": 0.1,
+   "cb_top_weak": 0.25,
+   "perm_noise_mult": 2.0,
+   "strong_points": 4,
+   "complementary_points": 2
+  },
+  "conditional_conditions_verified": false
+ },
+ "source_files": {
+  "matrix": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/02_forecasting_feature_matrix.parquet",
+   "sha256": "0ff2724435fd1ab77381b9c5d79d92a8229ff8068f4be7eae95b19b833727c7c",
+   "bytes": 47904985,
+   "shape": [
+    17410,
+    704
+   ]
+  },
+  "target": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/03_target_aligned_table.parquet",
+   "sha256": "6c36eb38d10d16da4e3d44096356ccc811b8dcc957575ba3401f814357044329",
+   "bytes": 517050,
+   "shape": [
+    17410,
+    7
+   ]
+  },
+  "analysis": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/01_analysis_ready_dataset.parquet",
+   "sha256": "2adc64732ecca20aae97797781bcd42414aad28ac3504252054c570270a1ffaa",
+   "bytes": 1427349,
+   "shape": [
+    17410,
+    33
+   ]
+  },
+  "dictionary": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/04_feature_dictionary.csv",
+   "sha256": "f4dde7caa4af87ce6bf1cd3475c98524d513bae995a292f172529c4d26eea31b",
+   "bytes": 322191,
+   "shape": [
+    797,
+    19
+   ]
+  },
+  "audit": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/05_feature_availability_leakage_audit.csv",
+   "sha256": "d2a86f03a48c1b0089d3f9e3af9e2a9934ada95e21d75bbe5175e5c3ea3e9ff1",
+   "bytes": 361852,
+   "shape": [
+    1412,
+    15
+   ]
+  },
+  "d0": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/09b_regularised_raw_copy_D0_with_flags.parquet",
+   "sha256": "2a526060182429b617807c354f3c0969bc5a6add02b3baff598b0f0a6d2d28bc",
+   "bytes": 1385929,
+   "shape": [
+    17410,
+    24
+   ]
+  },
+  "conditional": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/02b_conditional_features_not_in_matrix.parquet",
+   "sha256": "e521c72ec2db31d176bc72b7decf85ba49731d0d81779ebe31d5cb544f23ca90",
+   "bytes": 328771,
+   "shape": [
+    17410,
+    14
+   ]
+  },
+  "cleaning": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/06_data_quality_cleaning_audit.csv",
+   "sha256": "45420bd46fd53a9246495d4066bed50dbeb22b26da9c890f5eac097df3ee6b02",
+   "bytes": 1777,
+   "shape": [
+    9,
+    7
+   ]
+  },
+  "reduction": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/08_feature_reduction_audit.csv",
+   "sha256": "6c4c4cf9eae8408fb0d2174fafab2a973ac4ec7461f68a28bfbc43bab2fb0cd1",
+   "bytes": 61721,
+   "shape": [
+    246,
+    6
+   ]
+  },
+  "rowavail": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/08b_row_availability_summary.csv",
+   "sha256": "84907797bacdb83c5bd0e3c7b1ea513a2396b6eac6883b2813371d836d4622cd",
+   "bytes": 213,
+   "shape": [
+    4,
+    3
+   ]
+  },
+  "dup_evidence": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/06c_duplicate_timestamp_evidence.csv",
+   "sha256": "10174dbb8b94ec75f277e66b7c1844eb6a5e7af8c4dc6385623a3abe7e8d659f",
+   "bytes": 339,
+   "shape": [
+    1,
+    11
+   ]
+  },
+  "calendar": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/07_calendar_validation_report.csv",
+   "sha256": "5be66ca6894b81be507b785ad85525578fdedddf88cb3d5bb9898ea5a8e20e9e",
+   "bytes": 3384,
+   "shape": [
+    18,
+    9
+   ]
+  },
+  "folds_v1": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/16_recommended_expanding_window_folds.csv",
+   "sha256": "14781ac9164d543ffc21fc191c71d9246ee6328d3732acc61fd4ff2c672439b6",
+   "bytes": 357,
+   "shape": [
+    3,
+    8
+   ]
+  },
+  "report": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/10_FINAL_READINESS_REPORT.md",
+   "sha256": "51e1b290c168aad520a856837a02a569416ded92f9d36a85c4a35d2be7ce5f26",
+   "bytes": 3295,
+   "shape": null
+  },
+  "manifest": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/00_output_manifest.csv",
+   "sha256": "478b7272401ff10aa6c5377ad86f01e7feb9d3a3020ed8e75ea245ad6ef16982",
+   "bytes": 4006,
+   "shape": [
+    24,
+    6
+   ]
+  }
+ },
+ "locked_test_start": "2025-03-13 22:00:00",
+ "partition_counts": {
+  "development": 14797,
+  "locked_test": 2612,
+  "purge_target_in_locked_period": 1
+ },
+ "folds": [
+  {
+   "fold": "1",
+   "train_start": "2023-08-03 07:00:00",
+   "train_end": "2024-09-09 19:00:00",
+   "train_last_target_time": "2024-09-09 20:00:00",
+   "val_block_start": "2024-09-09 21:00:00",
+   "val_block_end": "2024-11-10 12:00:00",
+   "n_train": "9685",
+   "n_val": "1141",
+   "gap_hours_between_last_train_target_and_val_start": "1.0",
+   "val_share_of_block_usable": "0.7709459459459459"
+  },
+  {
+   "fold": "2",
+   "train_start": "2023-08-03 07:00:00",
+   "train_end": "2024-11-10 11:00:00",
+   "train_last_target_time": "2024-11-10 12:00:00",
+   "val_block_start": "2024-11-10 13:00:00",
+   "val_block_end": "2025-01-11 04:00:00",
+   "n_train": "10826",
+   "n_val": "1480",
+   "gap_hours_between_last_train_target_and_val_start": "1.0",
+   "val_share_of_block_usable": "1.0"
+  },
+  {
+   "fold": "3",
+   "train_start": "2023-08-03 07:00:00",
+   "train_end": "2025-01-11 03:00:00",
+   "train_last_target_time": "2025-01-11 04:00:00",
+   "val_block_start": "2025-01-11 05:00:00",
+   "val_block_end": "2025-03-13 20:00:00",
+   "n_train": "12306",
+   "n_val": "1480",
+   "gap_hours_between_last_train_target_and_val_start": "1.0",
+   "val_share_of_block_usable": "1.0"
+  }
+ ],
+ "elasticnet_final": {
+  "alpha": 0.00035310086819070327,
+  "l1_ratio": 1.0
+ },
+ "catboost_final": {
+  "iterations": 579,
+  "learning_rate": 0.05,
+  "depth": 6,
+  "l2_leaf_reg": 3.0,
+  "early_stopping_rounds": 60,
+  "thread_count": -1
+ },
+ "mape_policy": "|y| < 1.0 excluded",
+ "selection_rules": {
+  "enet_strong_freq": 0.6666666666666666,
+  "enet_weak_freq": 0.3333333333333333,
+  "cb_top_strong": 0.1,
+  "cb_top_weak": 0.25,
+  "perm_noise_mult": 2.0,
+  "strong_points": 4,
+  "complementary_points": 2
+ },
+ "n_clean_candidates": 704,
+ "n_selected": 126,
+ "checks": [
+  {
+   "section": "provenance",
+   "check": "matrix index is a sorted, unique DatetimeIndex",
+   "result": "PASS",
+   "detail": "2023-07-06 08:00:00 \u2192 2025-06-30 17:00:00"
+  },
+  {
+   "section": "provenance",
+   "check": "matrix timestamps are a regular hourly grid (gaps appear as explicit rows, none hidden)",
+   "result": "PASS",
+   "detail": "steps != 1h: 0"
+  },
+  {
+   "section": "provenance",
+   "check": "target table has the same canonical timestamps in the same order as the matrix",
+   "result": "PASS",
+   "detail": "17410 vs 17410 rows"
+  },
+  {
+   "section": "provenance",
+   "check": "analysis-ready has the same canonical timestamps in the same order as the matrix",
+   "result": "PASS",
+   "detail": "17410 vs 17410 rows"
+  },
+  {
+   "section": "provenance",
+   "check": "regularised raw copy D0 spans the same timestamps",
+   "result": "PASS",
+   "detail": "17410 rows"
+  },
+  {
+   "section": "provenance",
+   "check": "no duplicate timestamps in any canonical artifact",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "provenance",
+   "check": "target source column 'Demand(MV)' exists in the analysis-ready dataset (name kept unchanged)",
+   "result": "PASS",
+   "detail": "['Demand(MV)', 'atto_temperature_2m', 'atto_relative_humidity_2m', 'atto_precipitation', 'atto_wind_speed_10m', 'chak_temperature_2m']"
+  },
+  {
+   "section": "provenance",
+   "check": "target table has forecast_origin / target_time / target",
+   "result": "PASS",
+   "detail": "['forecast_origin', 'target_time', 'target', 'target_missing', 'row_status_core_predictors', 'origin_is_inserted_missing_hour', 'target_hour_in_long_gap']"
+  },
+  {
+   "section": "provenance",
+   "check": "forecast_origin column of the target table equals its index",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "provenance",
+   "check": "matrix column names are unique",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "provenance",
+   "check": "matrix columns are numeric",
+   "result": "PASS",
+   "detail": "{'float32': 704}"
+  },
+  {
+   "section": "provenance",
+   "check": "matrix columns == features flagged in_final_matrix in the dictionary",
+   "result": "PASS",
+   "detail": "matrix-only: []; dictionary-only: []"
+  },
+  {
+   "section": "provenance",
+   "check": "every matrix column has a leakage-audit status",
+   "result": "PASS",
+   "detail": "missing: []"
+  },
+  {
+   "section": "informational",
+   "check": "rows vs earlier reported run",
+   "result": "INFO",
+   "detail": "now 17,410 vs reported 17,410"
+  },
+  {
+   "section": "informational",
+   "check": "matrix features vs earlier reported run",
+   "result": "INFO",
+   "detail": "now 704 vs reported 704"
+  },
+  {
+   "section": "horizon",
+   "check": "target_time - forecast_origin == 1 hour for every row (target table)",
+   "result": "PASS",
+   "detail": "distinct differences: ['0 days 01:00:00']"
+  },
+  {
+   "section": "horizon",
+   "check": "artifacts are not a 24-hour build (no origin-relative `y__olag*` features, no `_24h` outputs)",
+   "result": "PASS",
+   "detail": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/02_forecasting_feature_matrix.parquet"
+  },
+  {
+   "section": "horizon",
+   "check": "Objective-1 readiness report states horizon h = 1 h",
+   "result": "PASS",
+   "detail": "report text"
+  },
+  {
+   "section": "horizon",
+   "check": "target equals the source demand at origin + 1 h (looked up by timestamp, NaN positions identical)",
+   "result": "PASS",
+   "detail": "rows compared: 17,410; mismatches: 0"
+  },
+  {
+   "section": "leakage",
+   "check": "independent re-computation: no verifiable feature depends on future observations or disagrees with the stored matrix",
+   "result": "PASS",
+   "detail": "failed: []"
+  },
+  {
+   "section": "leakage",
+   "check": "no matrix column has a missing registry record",
+   "result": "PASS",
+   "detail": "unknown: []"
+  },
+  {
+   "section": "level1",
+   "check": "no target copy or target-named column among predictors",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "section": "level1",
+   "check": "no infinite values in the matrix",
+   "result": "PASS",
+   "detail": "0"
+  },
+  {
+   "section": "design",
+   "check": "no training target overlaps any validation block; locked test untouched",
+   "result": "PASS",
+   "detail": "locked test starts 2025-03-13 22:00:00; last development target 2025-03-13 21:00:00"
+  },
+  {
+   "section": "design",
+   "check": "no training target overlaps any validation block; locked test untouched",
+   "result": "PASS",
+   "detail": "locked test starts 2025-03-13 22:00:00; last development target 2025-03-13 21:00:00"
+  },
+  {
+   "section": "benchmark",
+   "check": "benchmarks use only observations at or before the forecast origin and are timestamp-aligned",
+   "result": "PASS",
+   "detail": "persistence: t; sn24: t-23h; sn168: t-167h"
+  },
+  {
+   "section": "final",
+   "check": "selected features are a subset of the clean candidate set, which is a subset of the source matrix",
+   "result": "PASS",
+   "detail": "126 \u2282 704 \u2282 704"
+  },
+  {
+   "section": "final",
+   "check": "no duplicate selected columns",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "final",
+   "check": "every selected feature is SAFE (no CONDITIONAL / UNSAFE / UNKNOWN) and not failed by independent re-computation",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "final",
+   "check": "no target, target copy or target-derived diagnostic among selected predictors",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "final",
+   "check": "selected features are not derived from realised future weather (wxfc_*)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "final",
+   "check": "no selected feature has an unknown or missing registry record",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "section": "sensitivity",
+   "check": "conditional-feature sensitivity experiment",
+   "result": "NOT_PERFORMED",
+   "detail": "conditions (holiday / Ramadan-Eid validation) not verified; conditional features were never used"
+  },
+  {
+   "section": "export",
+   "check": "full-row dataset: row count, timestamps, target values and NaN positions identical to the source after re-opening",
+   "result": "PASS",
+   "detail": "17,410 rows \u00d7 131 columns (126 selected features)"
+  },
+  {
+   "section": "export",
+   "check": "source artifacts and in-memory source frames unchanged at the end of the run (hash re-check)",
+   "result": "PASS",
+   "detail": "15 files / 3 frames"
+  }
+ ]
+}

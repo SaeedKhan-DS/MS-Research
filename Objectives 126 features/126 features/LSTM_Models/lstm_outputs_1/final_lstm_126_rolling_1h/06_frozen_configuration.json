@@ -1,0 +1,64 @@
+{
+ "freeze_sha256": "bab9dd03478b1875b48ef9a3e277217896f89b50c4b237c85d004d0f81e385ee",
+ "model_id": "lstm_quantile_126feat_rolling1h_20261027T114408",
+ "n_features": 126,
+ "selected_sequence_length_h": {
+  "P10": 12,
+  "P50": 12,
+  "P90": 48
+ },
+ "weights_sha256": {
+  "P10": "0d2875c42a74434bd1057d60d80ebe5890d0e9b7f539e606d37afd77f4423bce",
+  "P50": "3227feff8d54f8bb0efecc7118f4688180b02b85df08fc3ca21dc56e94830a38",
+  "P90": "8088270409000d668dbd00647a888a2c9396632a95693cbb51784be3b0e236f3"
+ },
+ "tuning_config": {
+  "n_trials": {
+   "P50": 14,
+   "P10": 6,
+   "P90": 6
+  },
+  "max_minutes": {
+   "P50": 60,
+   "P10": 25,
+   "P90": 25
+  },
+  "seq_lengths": [
+   6,
+   12,
+   24,
+   48
+  ],
+  "units": [
+   32,
+   64,
+   128
+  ],
+  "n_layers": [
+   1,
+   2
+  ],
+  "dropout": [
+   0.0,
+   0.4
+  ],
+  "lr": [
+   0.0003,
+   0.003
+  ],
+  "batch_sizes": [
+   64,
+   128,
+   256
+  ],
+  "dense": [
+   0,
+   32
+  ],
+  "max_epochs": 60,
+  "patience": 6,
+  "pruner_startup_trials": 4,
+  "pruner_warmup_epochs": 4,
+  "n_val_windows": 4
+ }
+}

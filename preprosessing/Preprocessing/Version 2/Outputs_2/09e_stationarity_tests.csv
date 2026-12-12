@@ -1,0 +1,21 @@
+series,test,regression,statistic,p_value,lags,reject_H0
+level,ADF,constant,-2.8262659309558527,0.05461871079740537,48,False
+level,KPSS,constant,1.3388079243803517,0.01,76,True
+level,ADF,constant+trend,-2.764440250031707,0.2103114191663391,48,False
+level,KPSS,constant+trend,1.1363022660495994,0.01,76,True
+log level,ADF,constant,-2.5984491909116207,0.09331821193940393,48,False
+log level,KPSS,constant,1.2988559919552416,0.01,75,True
+log level,ADF,constant+trend,-2.5356695525419504,0.310364184098806,48,False
+log level,KPSS,constant+trend,1.1539840076022416,0.01,75,True
+diff(1),ADF,constant,-20.840423338066334,0.0,48,True
+diff(1),KPSS,constant,0.15243032640940737,0.1,289,False
+diff(1),ADF,constant+trend,-20.850910596261635,0.0,48,True
+diff(1),KPSS,constant+trend,0.061936983046755205,0.1,289,False
+seasonal diff(24),ADF,constant,-17.80114682683553,3.217588480416609e-30,48,True
+seasonal diff(24),KPSS,constant,0.09514075987581297,0.1,70,False
+seasonal diff(24),ADF,constant+trend,-17.817001490771148,0.0,48,True
+seasonal diff(24),KPSS,constant+trend,0.0367888333852152,0.1,70,False
+seasonal diff(168),ADF,constant,-9.554568899096196,2.5190214738122e-16,48,True
+seasonal diff(168),KPSS,constant,0.46256781419526116,0.05018628698480124,74,False
+seasonal diff(168),ADF,constant+trend,-9.639338787879298,1.3759397070233829e-14,48,True
+seasonal diff(168),KPSS,constant+trend,0.18168028111959758,0.022869894580150905,74,True

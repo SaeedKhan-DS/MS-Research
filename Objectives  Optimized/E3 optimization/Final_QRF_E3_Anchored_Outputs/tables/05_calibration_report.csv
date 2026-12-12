@@ -1,0 +1,17 @@
+item,value
+calibration_first_origin,2025-01-11 05:00:00
+calibration_last_origin,2025-03-13 20:00:00
+n_calibration,1480
+nominal_coverage,0.8
+alpha,0.19999999999999996
+nonconformity_score,"s = max(P10 - y, y - P90)  (CQR, symmetric adjustment)"
+rank_k,ceil((n+1)(1-alpha)) = 1185
+q_hat,4.0
+calibrated_interval,"[P10 - q_hat, P90 + q_hat]"
+calibration_coverage_raw (descriptive),0.7635135135135135
+calibration_coverage_conformal (>= nominal by construction),0.8067567567567567
+q_hat_level_0.5,-15.0
+q_hat_level_0.6,-10.0
+q_hat_level_0.7,-5.0
+q_hat_level_0.8,4.0
+q_hat_level_0.9,20.0

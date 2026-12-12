@@ -1,0 +1,25 @@
+run_started,file,description,rows,columns,created
+2026-10-22 09:58:28,01b_data_dictionary.csv,"data dictionary: dtype, missing, meaning/units (inferred, unverified)",638.0,9.0,2026-10-22 10:08:11
+2026-10-22 09:58:28,06b_exploratory_anomaly_review_report.csv,EXPLORATORY abrupt-change candidates (cause unknown); not confirmed events; not predictors,67.0,17.0,2026-10-22 10:11:38
+2026-10-22 09:58:28,12_legacy_column_alignment_audit.csv,how each pre-engineered column in the supplied file was built; leakage status,615.0,9.0,2026-10-22 10:14:34
+2026-10-22 09:58:28,07_calendar_validation_report.csv,"dates where the dataset Holiday flag, python-holidays and the sourced Eid windows disagree (originals retained)",18.0,9.0,2026-10-22 10:15:31
+2026-10-22 09:58:28,07b_calendar_events_used.csv,"Ramadan/Eid events table used for features (source, announcement date, verification status)",6.0,10.0,2026-10-22 10:15:31
+2026-10-22 09:58:28,13c_peak_hypothesis_vs_empirical.csv,configured peak-hour hypotheses vs observed hourly profile (diagnostic only),4.0,8.0,2026-10-22 10:15:50
+2026-10-22 09:58:28,14_exploratory_findings_and_limits.csv,what the data can and cannot say about abrupt drops / shedding,7.0,3.0,2026-10-22 10:15:54
+2026-10-22 09:58:28,08_feature_reduction_audit.csv,every removed exact-duplicate/constant feature with its retained representative; flagged near-constant and highly correlated features,246.0,6.0,2026-10-22 10:16:41
+2026-10-22 09:58:28,08b_row_availability_summary.csv,"why rows lack target or core predictors (warm-up, gaps, undefined statistics)",4.0,3.0,2026-10-22 10:17:32
+2026-10-22 09:58:28,16_recommended_expanding_window_folds.csv,suggested chronological expanding-window folds (definitions only),3.0,8.0,2026-10-22 10:17:32
+2026-10-22 09:58:28,04_feature_dictionary.csv,"all registered features (retained and excluded): category, formula, source, window, status, exclusion reason",797.0,19.0,2026-10-22 10:17:55
+2026-10-22 09:58:28,05_feature_availability_leakage_audit.csv,availability/leakage audit incl. legacy file columns; status SAFE/CONDITIONAL/DIAGNOSTIC_ONLY/UNSAFE,1412.0,15.0,2026-10-22 10:17:55
+2026-10-22 09:58:28,01_analysis_ready_dataset.parquet,analysis-ready regular hourly data; original target in target_raw; flags retained (incl. exploratory abrupt_drop_candidate),17410.0,33.0,2026-10-22 10:17:55
+2026-10-22 09:58:28,02_forecasting_feature_matrix.parquet,FINAL predictor matrix (predictors only; index = forecast origin; NaN kept),17410.0,704.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,03_target_aligned_table.parquet,"target y(t+h) with forecast_origin and target_time, plus row-availability status; NOT among predictors",17410.0,7.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,02b_conditional_features_not_in_matrix.parquet,"CONDITIONAL/diagnostic features kept OUT of the matrix (e.g. target-time weather, unvalidated calendar)",17410.0,14.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,09_diagnostic_only_dataset.parquet,"Track-1 diagnostics (MSTL components, bridged copy, anomaly scores) — never predictors",17410.0,8.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,09b_regularised_raw_copy_D0_with_flags.parquet,regular hourly grid of the raw columns with inserted-row and duplicate flags (no value changes),17410.0,24.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,09c_timestamp_gaps.csv,missing-timestamp intervals,1.0,3.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,09d_acf_notable_lags.csv,ACF/PACF at notable lags (diagnostic),12.0,7.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,09e_stationarity_tests.csv,ADF/KPSS results (diagnostic),20.0,7.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,06c_duplicate_timestamp_evidence.csv,evidence for conflicting duplicate timestamps (not proof),1.0,11.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,06_data_quality_cleaning_audit.csv,every cleaning/treatment decision with affected row counts (final version),9.0,7.0,2026-10-22 10:17:57
+2026-10-22 09:58:28,10_FINAL_READINESS_REPORT.md,final data-readiness report,,,2026-10-22 10:18:04

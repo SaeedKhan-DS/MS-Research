@@ -1,0 +1,4 @@
+candidate,reason
+opt_lag12,duplicate of existing predictor y__lag12
+opt_d1,duplicate of existing predictor y__diff1
+opt_weekend,duplicate of existing predictor cal_is_weekend

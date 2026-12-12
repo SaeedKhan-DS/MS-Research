@@ -1,0 +1,177 @@
+{
+ "stages": {
+  "E0": {
+   "components": 5,
+   "exogenous_features": 0,
+   "cfg": {
+    "periods": [
+     24,
+     168
+    ],
+    "use_box_cox": true,
+    "use_trend": true,
+    "use_damped_trend": true,
+    "use_arma_errors": true
+   },
+   "window": 2016,
+   "lam": 0.0,
+   "q_hat": 60.28194956900529,
+   "cv": {
+    "MAE_fold1": 40.40699160641495,
+    "MAE_fold2": 66.62746511613508,
+    "MAE_mean": 53.517228361275016
+   },
+   "fit_segment": [
+    "2024-10-22 22:00:00",
+    "2025-01-11 04:00:00"
+   ],
+   "harmonics": [
+    10,
+    1
+   ],
+   "aic": 28382.646043918015
+  },
+  "E1": {
+   "components": 5,
+   "exogenous_features": 0,
+   "cfg": {
+    "periods": [
+     24,
+     168
+    ],
+    "use_box_cox": true,
+    "use_trend": true,
+    "use_damped_trend": true,
+    "use_arma_errors": true
+   },
+   "window": 3024,
+   "lam": 0.0,
+   "q_hat": 60.28194956900529,
+   "cv": {
+    "MAE_fold1": 39.00596284994746,
+    "MAE_fold2": 66.25559631786189,
+    "MAE_mean": 52.63077958390467
+   },
+   "fit_segment": [
+    "2024-10-22 22:00:00",
+    "2025-01-11 04:00:00"
+   ],
+   "harmonics": [
+    10,
+    1
+   ],
+   "aic": 28382.646043918015
+  },
+  "E2": {
+   "components": 5,
+   "exogenous_features": 0,
+   "cfg": {
+    "periods": [
+     24,
+     168
+    ],
+    "use_box_cox": true,
+    "use_trend": true,
+    "use_damped_trend": true,
+    "use_arma_errors": true
+   },
+   "window": 3024,
+   "lam": 0.75,
+   "q_hat": 72.60230668728263,
+   "cv": {
+    "MAE_fold1": 36.09845885542777,
+    "MAE_fold2": 46.945411966453904,
+    "MAE_mean": 41.52193541094084
+   },
+   "fit_segment": [
+    "2024-10-22 22:00:00",
+    "2025-01-11 04:00:00"
+   ],
+   "harmonics": [
+    10,
+    1
+   ],
+   "aic": 28382.646043918015
+  },
+  "E3": {
+   "components": 4,
+   "exogenous_features": 0,
+   "cfg": {
+    "periods": [
+     24,
+     168
+    ],
+    "use_box_cox": true,
+    "use_trend": true,
+    "use_damped_trend": true,
+    "use_arma_errors": false
+   },
+   "window": 3024,
+   "lam": 0.75,
+   "q_hat": 72.60230668728263,
+   "cv": {
+    "MAE_fold1": 36.09845885542777,
+    "MAE_fold2": 46.945411966453904,
+    "MAE_mean": 41.52193541094084
+   },
+   "fit_segment": [
+    "2024-10-22 22:00:00",
+    "2025-01-11 04:00:00"
+   ],
+   "harmonics": [
+    10,
+    1
+   ],
+   "aic": 28382.646043918015
+  }
+ },
+ "config": {
+  "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/TBATS_Optimized_Outputs",
+  "comparison_files": {
+   "LightGBM_E3": [
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/Lightgbm_Optimized_Outputs/test_predictions.csv"
+   ],
+   "PrXGBCB_E3": [
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/PrXGBCB_Hybrid_Optimized_Outputs/test_predictions.csv"
+   ],
+   "QRF_E3": [
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv",
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv"
+   ]
+  },
+  "seed": 42,
+  "nominal_coverage": 0.8,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "calibration_fold": 3,
+  "base_cfg": {
+   "periods": [
+    24,
+    168
+   ],
+   "use_box_cox": true,
+   "use_trend": true,
+   "use_damped_trend": true,
+   "use_arma_errors": true
+  },
+  "base_window": 2016,
+  "min_fit_hours": 504,
+  "windows": [
+   1008,
+   2016,
+   3024
+  ],
+  "lambdas": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "max_rounds": 2,
+  "tie_tolerance": 0.0025
+ }
+}

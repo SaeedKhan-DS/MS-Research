@@ -1,0 +1,8 @@
+finding,evidence_class,evidence
+Abrupt-drop candidate hours exist,descriptive,196 hours flagged by a statistical rule (demand below the typical hour-of-week level by >20% for 1–12 h); cause UNKNOWN
+Time-of-day concentration of candidates,descriptive,peak hour 12; peak share 2.20% vs mean 1.13%
+Candidate share on Holiday-flag vs other days,descriptive,14.58% vs 0.74% (overlapping effects; no causal reading)
+Are the candidates load shedding?,CANNOT BE DETERMINED,"no interruption records; drops are equally consistent with real demand changes, operational events, outages or recording problems"
+Do missing timestamps indicate outages?,CANNOT BE DETERMINED,0% of candidate drops lie within ±3 h of a missing timestamp (co-occurrence only)
+Unconstrained demand vs delivered load,CANNOT BE DETERMINED,definition of 'Demand(MV)' is UNVERIFIED (unconstrained demand vs delivered/drawn load is not known)
+Needed to analyse shedding,required data,"timestamped interruption/curtailment logs (feeder or grid station, MW curtailed, start/end, cause) and ideally delivered-vs-demanded load; then set CONFIG['operational_cols'] and operational_known_at_origin"

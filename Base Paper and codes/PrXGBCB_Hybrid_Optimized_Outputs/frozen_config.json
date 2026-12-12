@@ -1,0 +1,248 @@
+{
+ "stages": {
+  "E0": {
+   "n_features": 126,
+   "anchored": false,
+   "meta_anchored": false,
+   "xgb_params": {
+    "n_estimators": 965,
+    "learning_rate": 0.025499563469782698,
+    "max_depth": 6,
+    "min_child_weight": 2.61865644471494,
+    "subsample": 0.812595880555661,
+    "colsample_bytree": 0.7940335484802736,
+    "gamma": 0.27931473670869644,
+    "reg_lambda": 2.801951008831375,
+    "reg_alpha": 2.616714025375317
+   },
+   "meta_params": {
+    "iterations": 711,
+    "depth": 4,
+    "learning_rate": 0.2526878207508456
+   },
+   "cv": {
+    "MAE_fold1": 22.919249150964067,
+    "MAE_fold2": 22.725361674540753,
+    "MAE_mean": 22.82230541275241,
+    "hybrid_fold1": 27.275625834217692,
+    "hybrid_fold2": 26.12245422143878,
+    "hybrid_mean": 26.699040027828236
+   }
+  },
+  "E1": {
+   "n_features": 126,
+   "anchored": false,
+   "meta_anchored": false,
+   "xgb_params": {
+    "n_estimators": 1100,
+    "learning_rate": 0.013282096506329718,
+    "max_depth": 7,
+    "min_child_weight": 58.99287691405558,
+    "subsample": 0.5113586558153111,
+    "colsample_bytree": 0.8094949844913171,
+    "gamma": 6.87582844653331,
+    "reg_lambda": 3.88499232786953,
+    "reg_alpha": 5.941539458417893
+   },
+   "meta_params": {
+    "iterations": 859,
+    "depth": 3,
+    "learning_rate": 0.024184297794028524
+   },
+   "cv": {
+    "MAE_fold1": 22.816512379491673,
+    "MAE_fold2": 22.375954581595757,
+    "MAE_mean": 22.596233480543717,
+    "hybrid_fold1": 24.153649268399274,
+    "hybrid_fold2": 23.78684358074345,
+    "hybrid_mean": 23.970246424571364
+   }
+  },
+  "E2": {
+   "n_features": 133,
+   "anchored": false,
+   "meta_anchored": false,
+   "xgb_params": {
+    "n_estimators": 1100,
+    "learning_rate": 0.013282096506329718,
+    "max_depth": 7,
+    "min_child_weight": 58.99287691405558,
+    "subsample": 0.5113586558153111,
+    "colsample_bytree": 0.8094949844913171,
+    "gamma": 6.87582844653331,
+    "reg_lambda": 3.88499232786953,
+    "reg_alpha": 5.941539458417893
+   },
+   "meta_params": {
+    "iterations": 709,
+    "depth": 4,
+    "learning_rate": 0.24365064473644446
+   },
+   "cv": {
+    "MAE_fold1": 20.707104855937775,
+    "MAE_fold2": 21.506463623046876,
+    "MAE_mean": 21.106784239492328,
+    "hybrid_fold1": 22.01671493171125,
+    "hybrid_fold2": 22.5879999213406,
+    "hybrid_mean": 22.302357426525923
+   }
+  },
+  "E3": {
+   "n_features": 55,
+   "anchored": false,
+   "meta_anchored": false,
+   "xgb_params": {
+    "n_estimators": 1100,
+    "learning_rate": 0.013282096506329718,
+    "max_depth": 7,
+    "min_child_weight": 58.99287691405558,
+    "subsample": 0.5113586558153111,
+    "colsample_bytree": 0.8094949844913171,
+    "gamma": 6.87582844653331,
+    "reg_lambda": 3.88499232786953,
+    "reg_alpha": 5.941539458417893
+   },
+   "meta_params": {
+    "iterations": 942,
+    "depth": 5,
+    "learning_rate": 0.04608512986292116
+   },
+   "cv": {
+    "MAE_fold1": 19.658989093055023,
+    "MAE_fold2": 21.143413151921454,
+    "MAE_mean": 20.40120112248824,
+    "hybrid_fold1": 21.631072647430802,
+    "hybrid_fold2": 22.438320576394094,
+    "hybrid_mean": 22.034696611912448
+   }
+  }
+ },
+ "E2_diff_adopted": true,
+ "final_features": [
+  "y__lag1",
+  "y__lag24",
+  "rawa_temperature_2m__paper_ewmmean128",
+  "opt_week_ramp",
+  "y__pct24",
+  "opt_yday_ramp",
+  "y__diff24",
+  "y__lag48",
+  "y__diff1",
+  "y__pct1",
+  "wx_cdd__sum24",
+  "y__momentum24",
+  "cyc_hour_cos",
+  "y__lag168",
+  "y__pct168",
+  "cal_hour",
+  "seas_profile_how_expanding",
+  "atto_temperature_2m__paper_minmax24",
+  "seas_profile_how_4w",
+  "y__lag72",
+  "seas_fourier_annual3_cos",
+  "wx_temperature__lag12",
+  "cyc_hour_sin",
+  "y__ewm_std12",
+  "wx_temperature__lag3",
+  "y__diff3",
+  "rawa_relative_humidity_2m__paper_minmax12",
+  "wx_temp_x_weekend",
+  "jehl_relative_humidity_2m__paper_std12",
+  "y__lag12",
+  "seas_fourier_annual2_cos",
+  "cal_dow",
+  "cyc_dow_sin",
+  "atto_temperature_2m__paper_minmax128",
+  "opt_d1",
+  "atto_relative_humidity_2m__paper_std12",
+  "wx_humidity__rstd12",
+  "y__diff2nd",
+  "isla_temperature_2m__paper_kurt12",
+  "atto_temperature_2m__paper_skew12",
+  "rawa_temperature_2m__paper_skew12",
+  "wx_temperature__diff3",
+  "jehl_temperature_2m__paper_skew24",
+  "opt_d2",
+  "y__lag336",
+  "wx_temperature__rstd12",
+  "chak_relative_humidity_2m__paper_std12",
+  "isla_wind_speed_10m__paper_lag12",
+  "wx_temperature__diff24",
+  "y__riqr24",
+  "jehl_relative_humidity_2m__paper_minmax24",
+  "rawa_temperature_2m__paper_minmax24",
+  "rawa_temperature_2m__paper_lag128",
+  "y__lag96",
+  "chak_temperature_2m__paper_minmax24"
+ ],
+ "q_hat": 48.132993478454864,
+ "config": {
+  "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/PrXGBCB_Hybrid_Optimized_Outputs",
+  "comparison_files": {
+   "LightGBM_E3": [
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Optimized_Outputs/test_predictions.csv"
+   ],
+   "QRF_E3": [
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv",
+    "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv"
+   ]
+  },
+  "seed": 42,
+  "n_jobs": 2,
+  "nominal_coverage": 0.8,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "calibration_fold": 3,
+  "prophet_params": {
+   "changepoint_prior_scale": 0.05,
+   "seasonality_prior_scale": 10.0,
+   "uncertainty_samples": 0
+  },
+  "oof_folds": 6,
+  "oof_fold_days": 45,
+  "base_xgb": {
+   "n_estimators": 965,
+   "learning_rate": 0.025499563469782698,
+   "max_depth": 6,
+   "min_child_weight": 2.61865644471494,
+   "subsample": 0.812595880555661,
+   "colsample_bytree": 0.7940335484802736,
+   "gamma": 0.27931473670869644,
+   "reg_lambda": 2.801951008831375,
+   "reg_alpha": 2.616714025375317
+  },
+  "base_meta": {
+   "iterations": 711,
+   "depth": 4,
+   "learning_rate": 0.2526878207508456
+  },
+  "optuna_trials": 60,
+  "meta_trials": 30,
+  "rfe_sizes": [
+   110,
+   95,
+   80,
+   70,
+   60,
+   55,
+   50,
+   45,
+   40,
+   35,
+   30,
+   25,
+   20
+  ],
+  "perm_repeats": 3,
+  "tie_tolerance": 0.0025
+ },
+ "versions": {
+  "xgboost": "3.4.1",
+  "optuna": "5.1.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ }
+}

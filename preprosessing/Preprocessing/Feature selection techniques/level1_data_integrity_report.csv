@@ -1,0 +1,25 @@
+section,check,result,detail
+provenance,"matrix index is a sorted, unique DatetimeIndex",PASS,2023-07-06 08:00:00 → 2025-06-30 17:00:00
+provenance,"matrix timestamps are a regular hourly grid (gaps appear as explicit rows, none hidden)",PASS,steps != 1h: 0
+provenance,target table has the same canonical timestamps in the same order as the matrix,PASS,17410 vs 17410 rows
+provenance,analysis-ready has the same canonical timestamps in the same order as the matrix,PASS,17410 vs 17410 rows
+provenance,regularised raw copy D0 spans the same timestamps,PASS,17410 rows
+provenance,no duplicate timestamps in any canonical artifact,PASS,
+provenance,target source column 'Demand(MV)' exists in the analysis-ready dataset (name kept unchanged),PASS,"['Demand(MV)', 'atto_temperature_2m', 'atto_relative_humidity_2m', 'atto_precipitation', 'atto_wind_speed_10m', 'chak_temperature_2m']"
+provenance,target table has forecast_origin / target_time / target,PASS,"['forecast_origin', 'target_time', 'target', 'target_missing', 'row_status_core_predictors', 'origin_is_inserted_missing_hour', 'target_hour_in_long_gap']"
+provenance,forecast_origin column of the target table equals its index,PASS,
+provenance,matrix column names are unique,PASS,
+provenance,matrix columns are numeric,PASS,{'float32': 704}
+provenance,matrix columns == features flagged in_final_matrix in the dictionary,PASS,matrix-only: []; dictionary-only: []
+provenance,every matrix column has a leakage-audit status,PASS,missing: []
+informational,rows vs earlier reported run,INFO,"now 17,410 vs reported 17,410"
+informational,matrix features vs earlier reported run,INFO,now 704 vs reported 704
+horizon,target_time - forecast_origin == 1 hour for every row (target table),PASS,distinct differences: ['0 days 01:00:00']
+horizon,"artifacts are not a 24-hour build (no origin-relative `y__olag*` features, no `_24h` outputs)",PASS,/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/02_forecasting_feature_matrix.parquet
+horizon,Objective-1 readiness report states horizon h = 1 h,PASS,report text
+horizon,"target equals the source demand at origin + 1 h (looked up by timestamp, NaN positions identical)",PASS,"rows compared: 17,410; mismatches: 0"
+leakage,independent re-computation: no verifiable feature depends on future observations or disagrees with the stored matrix,PASS,failed: []
+leakage,no matrix column has a missing registry record,PASS,unknown: []
+level1,no target copy or target-named column among predictors,PASS,[]
+level1,no infinite values in the matrix,PASS,0
+level1,summary,INFO,exact-duplicate groups 0; constants 0; near-constant 1; correlated groups 34; upstream imputed hours 1

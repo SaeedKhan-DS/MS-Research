@@ -1,0 +1,5 @@
+row_status,n_rows,share
+eligible,16399,0.94192992533027
+history_warmup,671,0.038541068351522115
+predictors_missing_after_gap_or_undefined_statistic,338,0.019414129810453762
+target_missing,2,0.00011487650775416428

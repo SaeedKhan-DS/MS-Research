@@ -1,0 +1,4 @@
+model_a,model_b,mean_MAE_difference_a_minus_b,ci95_low,ci95_high,b_better_with_95pct
+Original QRF (E0),"Optimized QRF (E3, anchored)",3.2863972937571813,1.8365348535427044,4.770376771849864,True
+Original QRF (E0),Best Hybrid (E5b LightGBM(L1) residual; NOT adopted by dev rule),3.309462855511503,1.84606929620402,4.832092044094498,True
+"Optimized QRF (E3, anchored)",Best Hybrid (E5b LightGBM(L1) residual; NOT adopted by dev rule),0.023065561754321517,-0.38439222438700094,0.48803025952524554,False

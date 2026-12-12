@@ -1,0 +1,263 @@
+{
+ "started": "2026-12-11 17:10:05.681741",
+ "finished": "2026-12-11 18:47:25.896466",
+ "python": "3.13.18",
+ "packages": {
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "optuna": "5.1.0",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1"
+ },
+ "seed": 42,
+ "config": {
+  "horizon_hours": 1,
+  "seed": 42,
+  "n_jobs": 2,
+  "mount_drive": true,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/SVR_Optimized_E3_Outputs",
+  "calibration_fold": 3,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "reference_split_sizes": {
+   "train": 12306,
+   "holdout": 1480,
+   "test": 2611
+  },
+  "baseline_hp": {
+   "C": 1.0,
+   "epsilon": 0.01,
+   "gamma_mult": 1.0,
+   "anchored": false
+  },
+  "svr": {
+   "tol_rel": 0.001,
+   "cache_mb": 1000,
+   "max_iter": 2000000
+  },
+  "e0": {
+   "n_trials": 40,
+   "C": [
+    0.1,
+    100.0
+   ],
+   "epsilon": [
+    0.002,
+    0.3
+   ],
+   "gamma_mult": [
+    0.05,
+    20.0
+   ]
+  },
+  "e2": {
+   "groups": [
+    "diff"
+   ]
+  },
+  "e3": {
+   "step_frac": 0.2,
+   "min_features": 12,
+   "perm_repeats": 3,
+   "perm_max_rows": 600,
+   "size_grid": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    60,
+    75,
+    100
+   ],
+   "selection_tol": 0.005
+  },
+  "mape_min_denominator": 1.0,
+  "representative_window_hours": 168
+ },
+ "input_hashes": {
+  "full": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb",
+  "elig": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba",
+  "manifest": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44",
+  "decisions": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893",
+  "meta21": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804",
+  "handoff": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+ },
+ "anchor": "y__lag1",
+ "hyperparameters": {
+  "C": 22.88353562056766,
+  "epsilon": 0.0025142875139875617,
+  "gamma_mult": 0.06062490001898236,
+  "anchored": true
+ },
+ "stages": {
+  "Baseline": {
+   "stage": "Baseline",
+   "label": "Baseline (QRF E0)",
+   "n_features": 126,
+   "hp": {
+    "C": 1.0,
+    "epsilon": 0.01,
+    "gamma_mult": 1.0,
+    "anchored": false
+   },
+   "fold_mae": [
+    45.513501845807646,
+    44.64389649993873
+   ],
+   "mae_dev": 45.078699172873186,
+   "mae_fold1": 45.513501845807646,
+   "mae_fold2": 44.64389649993873,
+   "features_file": null
+  },
+  "E0": {
+   "stage": "E0",
+   "label": "E0 optimization (QRF E1)",
+   "n_features": 126,
+   "hp": {
+    "C": 22.88353562056766,
+    "epsilon": 0.0025142875139875617,
+    "gamma_mult": 0.06062490001898236,
+    "anchored": true
+   },
+   "fold_mae": [
+    22.5102840064965,
+    22.2921840751709
+   ],
+   "mae_dev": 22.4012340408337,
+   "mae_fold1": 22.5102840064965,
+   "mae_fold2": 22.2921840751709,
+   "features_file": null
+  },
+  "E2": {
+   "stage": "E2",
+   "label": "E2 (+ causal diff features)",
+   "n_features": 133,
+   "hp": {
+    "C": 22.88353562056766,
+    "epsilon": 0.0025142875139875617,
+    "gamma_mult": 0.06062490001898236,
+    "anchored": true
+   },
+   "fold_mae": [
+    20.419685138455435,
+    21.773181843824275
+   ],
+   "mae_dev": 21.096433491139855,
+   "mae_fold1": 20.419685138455435,
+   "mae_fold2": 21.773181843824275,
+   "features_file": null
+  },
+  "E3": {
+   "stage": "E3",
+   "label": "E3 (RFE-30)",
+   "n_features": 30,
+   "hp": {
+    "C": 22.88353562056766,
+    "epsilon": 0.0025142875139875617,
+    "gamma_mult": 0.06062490001898236,
+    "anchored": true
+   },
+   "fold_mae": [
+    19.43458844837084,
+    20.071459553177252
+   ],
+   "mae_dev": 19.753024000774047,
+   "mae_fold1": 19.43458844837084,
+   "mae_fold2": 20.071459553177252,
+   "features_file": "selected_features.txt"
+  }
+ },
+ "selected_features": [
+  "y__lag1",
+  "y__lag96",
+  "y__rstd24",
+  "y__ewm_std24",
+  "y__diff1",
+  "y__diff3",
+  "y__pct1",
+  "y__pct24",
+  "y__slope6",
+  "y__slope24",
+  "y__levelchg12",
+  "wx_temperature__lag3",
+  "wx_temperature__lag12",
+  "wx_temperature__diff3",
+  "wx_temperature__rstd12",
+  "wx_cdd__sum24",
+  "wx_humidex__at_origin",
+  "cyc_hour_cos",
+  "cal_hour",
+  "cal_is_weekend",
+  "cal_peak_winter",
+  "cal_peak_any",
+  "atto_temperature_2m__paper_std12",
+  "atto_temperature_2m__paper_minmax12",
+  "atto_temperature_2m__paper_minmax24",
+  "atto_temperature_2m__paper_minmax128",
+  "jehl_relative_humidity_2m__paper_std12",
+  "opt_d1",
+  "opt_yday_ramp",
+  "opt_week_ramp"
+ ],
+ "frozen": {
+  "model_sha256": "d886ffd5d426754694b8ed8e05d6d58a22f2ed78ea9ee4d4343c2b9e7e0faaa7",
+  "features": [
+   "y__lag1",
+   "y__lag96",
+   "y__rstd24",
+   "y__ewm_std24",
+   "y__diff1",
+   "y__diff3",
+   "y__pct1",
+   "y__pct24",
+   "y__slope6",
+   "y__slope24",
+   "y__levelchg12",
+   "wx_temperature__lag3",
+   "wx_temperature__lag12",
+   "wx_temperature__diff3",
+   "wx_temperature__rstd12",
+   "wx_cdd__sum24",
+   "wx_humidex__at_origin",
+   "cyc_hour_cos",
+   "cal_hour",
+   "cal_is_weekend",
+   "cal_peak_winter",
+   "cal_peak_any",
+   "atto_temperature_2m__paper_std12",
+   "atto_temperature_2m__paper_minmax12",
+   "atto_temperature_2m__paper_minmax24",
+   "atto_temperature_2m__paper_minmax128",
+   "jehl_relative_humidity_2m__paper_std12",
+   "opt_d1",
+   "opt_yday_ramp",
+   "opt_week_ramp"
+  ],
+  "hyperparameters": {
+   "C": 22.88353562056766,
+   "epsilon": 0.0025142875139875617,
+   "gamma_mult": 0.06062490001898236,
+   "anchored": true
+  },
+  "anchor_feature": "y__lag1",
+  "n_train": 12306,
+  "n_support": 12234,
+  "n_convergence_warnings": 0,
+  "frozen_at": "2026-12-11 18:44:58.108204"
+ }
+}

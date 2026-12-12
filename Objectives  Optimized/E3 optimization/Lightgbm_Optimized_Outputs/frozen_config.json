@@ -1,0 +1,177 @@
+{
+ "stages": {
+  "E0": {
+   "n_features": 126,
+   "anchored": false,
+   "params": {
+    "learning_rate": 0.05,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "num_leaves": 15,
+    "n_estimators": 600
+   },
+   "cv": {
+    "MAE_fold1": 25.36275332882856,
+    "MAE_fold2": 23.070102958524544,
+    "MAE_mean": 24.216428143676552,
+    "pinball_mean": 8.150084885862022
+   }
+  },
+  "E1": {
+   "n_features": 126,
+   "anchored": false,
+   "params": {
+    "num_leaves": 30,
+    "n_estimators": 1000,
+    "learning_rate": 0.0332782615520447,
+    "min_child_samples": 99,
+    "subsample": 0.7485244422056317,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7474900448147501,
+    "reg_lambda": 4.820142006327153,
+    "reg_alpha": 0.001145185039924147
+   },
+   "cv": {
+    "MAE_fold1": 23.159076842649906,
+    "MAE_fold2": 23.40561266863865,
+    "MAE_mean": 23.282344755644278,
+    "pinball_mean": 7.946386851619239
+   }
+  },
+  "E2": {
+   "n_features": 133,
+   "anchored": false,
+   "params": {
+    "num_leaves": 30,
+    "n_estimators": 1000,
+    "learning_rate": 0.0332782615520447,
+    "min_child_samples": 99,
+    "subsample": 0.7485244422056317,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7474900448147501,
+    "reg_lambda": 4.820142006327153,
+    "reg_alpha": 0.001145185039924147
+   },
+   "cv": {
+    "MAE_fold1": 22.99483424772459,
+    "MAE_fold2": 22.652785664511878,
+    "MAE_mean": 22.823809956118232,
+    "pinball_mean": 7.610806429893115
+   }
+  },
+  "E3": {
+   "n_features": 20,
+   "anchored": false,
+   "params": {
+    "num_leaves": 30,
+    "n_estimators": 1000,
+    "learning_rate": 0.0332782615520447,
+    "min_child_samples": 99,
+    "subsample": 0.7485244422056317,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7474900448147501,
+    "reg_lambda": 4.820142006327153,
+    "reg_alpha": 0.001145185039924147
+   },
+   "cv": {
+    "MAE_fold1": 21.074371279583268,
+    "MAE_fold2": 21.55741818641014,
+    "MAE_mean": 21.315894732996703,
+    "pinball_mean": 7.240051748203101
+   }
+  }
+ },
+ "E2_diff_adopted": true,
+ "final_features": [
+  "y__lag1",
+  "y__lag24",
+  "opt_week_ramp",
+  "rawa_temperature_2m__paper_ewmmean128",
+  "opt_yday_ramp",
+  "y__diff1",
+  "y__pct1",
+  "y__pct24",
+  "wx_cdd__sum24",
+  "y__lag48",
+  "cyc_hour_cos",
+  "atto_temperature_2m__paper_minmax24",
+  "y__diff24",
+  "wx_temperature__lag3",
+  "cyc_hour_sin",
+  "y__diff3",
+  "cal_hour",
+  "cal_dow",
+  "y__lag168",
+  "jehl_relative_humidity_2m__paper_std12"
+ ],
+ "q_hat": 16.481957678317258,
+ "config": {
+  "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.0/Lightgbm_Optimized_Outputs",
+  "qrf_prediction_files": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv",
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Final_QRF_E3_Anchored_Outputs/07_locked_test_predictions.csv"
+  ],
+  "seed": 42,
+  "n_jobs": 1,
+  "nominal_coverage": 0.8,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "calibration_fold": 3,
+  "base_params": {
+   "learning_rate": 0.05,
+   "min_child_samples": 40,
+   "subsample": 0.8,
+   "subsample_freq": 1,
+   "colsample_bytree": 0.7,
+   "reg_lambda": 1.0
+  },
+  "base_grid": [
+   {
+    "num_leaves": 15,
+    "n_estimators": 300
+   },
+   {
+    "num_leaves": 15,
+    "n_estimators": 600
+   },
+   {
+    "num_leaves": 31,
+    "n_estimators": 300
+   },
+   {
+    "num_leaves": 31,
+    "n_estimators": 600
+   }
+  ],
+  "optuna_trials": 60,
+  "rfe_sizes": [
+   110,
+   95,
+   80,
+   70,
+   60,
+   55,
+   50,
+   45,
+   40,
+   35,
+   30,
+   25,
+   20
+  ],
+  "perm_repeats": 3,
+  "tie_tolerance": 0.0025
+ },
+ "versions": {
+  "lightgbm": "4.6.0",
+  "optuna": "5.1.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ }
+}

@@ -1,0 +1,13 @@
+y__lag12
+y__diff6
+y__diff2nd
+y__pct1
+y__slope24
+y__momentum24
+wx_temperature__lag12
+wx_humidity__diff3
+cal_peak_any
+chak_temperature_2m__paper_minmax24
+rawa_temperature_2m__paper_minmax12
+opt_yday_ramp
+opt_week_ramp

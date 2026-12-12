@@ -1,0 +1,65 @@
+item,status,evidence
+Forecast horizon,VERIFIED,target_time - forecast_origin == 1 h on every row
+Target definition,VERIFIED,target = D(target_time); fraction of rows where target equals D(origin) exactly: 0.0064
+y__lag1 is previous observed demand D(t),VERIFIED,matches D(origin): 1.0000; matches target: 0.0064
+y__lag12,VERIFIED,D(end-11h); ends at origin
+y__lag24,VERIFIED,D(end-23h); ends at origin
+y__lag48,VERIFIED,D(end-47h); ends at origin
+y__lag72,VERIFIED,D(end-71h); ends at origin
+y__lag96,VERIFIED,D(end-95h); ends at origin
+y__lag168,VERIFIED,D(end-167h); ends at origin
+y__lag336,VERIFIED,D(end-335h); ends at origin
+y__rstd24,VERIFIED,rolling std 24h min_periods=24; ends at origin
+y__riqr24,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__ewm_std12,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__ewm_std24,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__diff1,VERIFIED,D(end)-D(end-1h); ends at origin
+y__diff3,VERIFIED,D(end)-D(end-3h); ends at origin
+y__diff6,VERIFIED,D(end)-D(end-6h); ends at origin
+y__diff24,VERIFIED,D(end)-D(end-24h); ends at origin
+y__diff168,VERIFIED,D(end)-D(end-168h); ends at origin
+y__diff2nd,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__pct1,VERIFIED,D(end)/D(end-1h)-1; ends at origin
+y__pct24,VERIFIED,D(end)/D(end-24h)-1; ends at origin
+y__pct168,VERIFIED,D(end)/D(end-168h)-1; ends at origin
+y__slope6,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__slope24,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__momentum24,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__levelchg12,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__maxabsstep6,NOT VERIFIABLE,no candidate formula reproduced it; inspect the upstream construction code
+y__paper_lag128,VERIFIED,D(end-127h); ends at origin
+wx_temperature__lag3,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_temperature__lag12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_temperature__diff3,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_temperature__diff24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_temperature__rstd12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_humidity__diff3,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_humidity__diff24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_humidity__rstd12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_precipitation__lag3,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_precipitation__diff3,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_precipitation__rstd12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_cdd__sum24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_temp_x_weekend,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_humidex__at_origin,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+wx_cdd_x_weekend,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_minmax12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_skew12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_kurt12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_lag24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_minmax24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_lag128,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_temperature_2m__paper_ewmmean128,VERIFIED,"ewm span=128 adjust=False of rawa_temperature_2m, ending at origin"
+rawa_temperature_2m__paper_kurt128,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_relative_humidity_2m__paper_minmax12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_relative_humidity_2m__paper_kurt12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_relative_humidity_2m__paper_std24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_wind_speed_10m__paper_lag12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_wind_speed_10m__paper_kurt12,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+rawa_wind_speed_10m__paper_std24,NOT VERIFIABLE,weather timing cannot be reconstructed from the available files
+Imputer fitted on final-training rows only,VERIFIED,stored medians vs training-block medians
+Train < calibration < locked test,VERIFIED,chronological boundaries
+Feature selection excluded the locked test,NOT VERIFIABLE,stated by Objective 2.1 artefacts; the selection code is not re-executed here
+Calibration block reused,POSSIBLE CONCERN,it was a validation block during feature selection (possible optimistic calibration residuals)
+Timestamp convention,POSSIBLE CONCERN,"if timestamp t labels the START of an averaging hour, D(t) is not complete at origin t and the real lead time is shorter than 1 h"
+Observed (not forecast) weather,POSSIBLE CONCERN,operational accuracy needs the weather values actually available at the origin

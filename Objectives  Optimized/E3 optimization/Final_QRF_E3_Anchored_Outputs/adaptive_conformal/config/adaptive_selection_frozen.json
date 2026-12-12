@@ -1,0 +1,111 @@
+{
+ "created": "2026-12-04 05:43:01.733163",
+ "criterion": {
+  "tolerance": 0.02,
+  "tie_rel": 0.01,
+  "burn_in": 720,
+  "rule": "see Section 10.4"
+ },
+ "n_development_rows": 4101,
+ "n_scored_development_rows": 3381,
+ "levels": {
+  "0.8": {
+   "rolling": {
+    "config": "rolling_W168",
+    "params": {
+     "W": 168
+    },
+    "dev_coverage": 0.8068618751848565,
+    "dev_mean_width": 79.22182786157941,
+    "dev_winkler": 118.00029577048211,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "aci_sym": {
+    "config": "aci_sym_g0.025_W720",
+    "params": {
+     "gamma": 0.025,
+     "W": 720
+    },
+    "dev_coverage": 0.8009464655427389,
+    "dev_mean_width": 79.1254066844129,
+    "dev_winkler": 118.6078083407276,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "aci_asym": {
+    "config": "aci_asym_g0.01_W720",
+    "params": {
+     "gamma": 0.01,
+     "W": 720
+    },
+    "dev_coverage": 0.7988760721679976,
+    "dev_mean_width": 78.73025732031944,
+    "dev_winkler": 118.60899142265602,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "best": {
+    "family": "aci_sym",
+    "config": "aci_sym_g0.025_W720",
+    "params": {
+     "gamma": 0.025,
+     "W": 720
+    },
+    "dev_coverage": 0.8009464655427389,
+    "dev_mean_width": 79.1254066844129,
+    "dev_winkler": 118.6078083407276,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)",
+    "split_cqr_dev_coverage": 0.8553682342502218,
+    "split_cqr_dev_winkler": 121.0798580301686,
+    "adopt_over_split_cqr_on_development": true
+   }
+  },
+  "0.9": {
+   "rolling": {
+    "config": "rolling_W168",
+    "params": {
+     "W": 168
+    },
+    "dev_coverage": 0.9056492162082225,
+    "dev_mean_width": 103.12185743862763,
+    "dev_winkler": 146.7184265010352,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "aci_sym": {
+    "config": "aci_sym_g0.01_W720",
+    "params": {
+     "gamma": 0.01,
+     "W": 720
+    },
+    "dev_coverage": 0.8997338065661047,
+    "dev_mean_width": 102.68175096125407,
+    "dev_winkler": 146.9645075421473,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "aci_asym": {
+    "config": "aci_asym_g0.01_W720",
+    "params": {
+     "gamma": 0.01,
+     "W": 720
+    },
+    "dev_coverage": 0.8988464951197871,
+    "dev_mean_width": 103.45075421472937,
+    "dev_winkler": 148.2718130730553,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)"
+   },
+   "best": {
+    "family": "aci_sym",
+    "config": "aci_sym_g0.01_W720",
+    "params": {
+     "gamma": 0.01,
+     "W": 720
+    },
+    "dev_coverage": 0.8997338065661047,
+    "dev_mean_width": 102.68175096125407,
+    "dev_winkler": 146.9645075421473,
+    "rule": "eligible (|coverage - nominal| <= tol) -> lowest Winkler (ties within 1 % -> smaller rolling-168 SD)",
+    "split_cqr_dev_coverage": 0.9349304939367051,
+    "split_cqr_dev_winkler": 153.25140490979,
+    "adopt_over_split_cqr_on_development": true
+   }
+  }
+ }
+}

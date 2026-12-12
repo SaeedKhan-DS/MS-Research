@@ -1,0 +1,41 @@
+# Trained model binaries and checkpoints (large generated artifacts)
+models/
+checkpoints/
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.joblib
+*.sav
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+.ipynb_checkpoints/*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Large temporary outputs (optional - uncomment to exclude)
+# *.csv
+# *.ipynb

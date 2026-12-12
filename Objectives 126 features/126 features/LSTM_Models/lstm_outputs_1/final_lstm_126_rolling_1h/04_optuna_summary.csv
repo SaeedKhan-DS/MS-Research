@@ -1,0 +1,4 @@
+quantile,n_trials_requested,n_complete,n_pruned,n_failed,best_trial,best_value,objective
+P50,14,5,9,0,1,49.212908063614194,mean validation-window MAE
+P10,6,5,1,0,1,11.731633795060134,mean validation-window pinball (tau=0.1)
+P90,6,5,1,0,5,11.817571076419876,mean validation-window pinball (tau=0.9)

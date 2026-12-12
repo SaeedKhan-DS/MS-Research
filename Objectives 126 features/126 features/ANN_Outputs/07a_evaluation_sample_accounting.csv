@@ -1,0 +1,13 @@
+item,value
+total_locked_test_partition_rows,2612.0
+eligible_test_rows (evaluated population),2611.0
+excluded_test_rows (not eligible per Objective 2.1),1.0
+evaluated_observations_ANN,2611.0
+missing_ANN_predictions,0.0
+missing_ANN_interval_bounds,0.0
+common_evaluation_sample (ANN + all baselines available),2611.0
+missing_persistence_predictions,0.0
+missing_seasonal_naive_24_predictions,0.0
+missing_seasonal_naive_168_predictions,0.0
+mape_min_denominator,1.0
+mape_excluded_ANN_P50,0.0

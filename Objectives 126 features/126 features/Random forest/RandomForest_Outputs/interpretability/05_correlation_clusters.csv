@@ -1,0 +1,105 @@
+cluster,n,members
+y__pct24 (+1),2,"y__diff24, y__pct24"
+y__pct168 (+1),2,"y__diff168, y__pct168"
+wx_temp_x_weekend (+1),2,"wx_temp_x_weekend, cal_is_weekend"
+cal_dow (+0),1,cal_dow
+cyc_dow_sin (+0),1,cyc_dow_sin
+wx_cdd_x_weekend (+0),1,wx_cdd_x_weekend
+cyc_dow_cos (+0),1,cyc_dow_cos
+cal_is_jumuah (+0),1,cal_is_jumuah
+cyc_doy_sin (+0),1,cyc_doy_sin
+seas_doy (+0),1,seas_doy
+seas_profile_how_expanding (+0),1,seas_profile_how_expanding
+chak_wind_speed_10m__paper_std24 (+0),1,chak_wind_speed_10m__paper_std24
+rawa_wind_speed_10m__paper_std24 (+0),1,rawa_wind_speed_10m__paper_std24
+isla_wind_speed_10m__paper_lag12 (+0),1,isla_wind_speed_10m__paper_lag12
+rawa_wind_speed_10m__paper_lag12 (+0),1,rawa_wind_speed_10m__paper_lag12
+isla_wind_speed_10m__paper_p5012 (+0),1,isla_wind_speed_10m__paper_p5012
+isla_temperature_2m__paper_kurt128 (+0),1,isla_temperature_2m__paper_kurt128
+rawa_temperature_2m__paper_kurt128 (+0),1,rawa_temperature_2m__paper_kurt128
+atto_relative_humidity_2m__paper_skew128 (+0),1,atto_relative_humidity_2m__paper_skew128
+seas_fourier_annual3_cos (+0),1,seas_fourier_annual3_cos
+atto_wind_speed_10m__paper_kurt128 (+1),2,"atto_wind_speed_10m__paper_skew128, atto_wind_speed_10m__paper_kurt128"
+atto_precipitation__paper_skew128 (+0),1,atto_precipitation__paper_skew128
+isla_precipitation__paper_kurt128 (+0),1,isla_precipitation__paper_kurt128
+y__ewm_std12 (+1),2,"y__ewm_std12, y__ewm_std24"
+y__rstd24 (+1),2,"y__rstd24, y__riqr24"
+seas_fourier_annual2_cos (+0),1,seas_fourier_annual2_cos
+spec336__total_power (+0),1,spec336__total_power
+y__maxabsstep6 (+0),1,y__maxabsstep6
+atto_relative_humidity_2m__paper_std24 (+0),1,atto_relative_humidity_2m__paper_std24
+rawa_relative_humidity_2m__paper_std24 (+0),1,rawa_relative_humidity_2m__paper_std24
+y__lag1 (+4),5,"y__lag1, y__lag24, y__lag48, y__lag72, y__lag96"
+y__lag168 (+2),3,"y__lag168, y__lag336, seas_profile_how_4w"
+y__lag12 (+0),1,y__lag12
+y__paper_lag128 (+0),1,y__paper_lag128
+wx_humidex__at_origin (+1),2,"wx_humidex__at_origin, rawa_temperature_2m__paper_lag24"
+rawa_temperature_2m__paper_ewmmean128 (+1),2,"wx_cdd__sum24, rawa_temperature_2m__paper_ewmmean128"
+wx_temperature__lag3 (+0),1,wx_temperature__lag3
+atto_temperature_2m__paper_lag128 (+1),2,"atto_temperature_2m__paper_lag128, rawa_temperature_2m__paper_lag128"
+wx_temperature__lag12 (+0),1,wx_temperature__lag12
+spec336__band_semi_daily (+0),1,spec336__band_semi_daily
+spec336__band_daily (+0),1,spec336__band_daily
+jehl_temperature_2m__paper_skew24 (+0),1,jehl_temperature_2m__paper_skew24
+jehl_temperature_2m__paper_skew128 (+0),1,jehl_temperature_2m__paper_skew128
+isla_relative_humidity_2m__paper_std128 (+0),1,isla_relative_humidity_2m__paper_std128
+wx_precipitation__rstd12 (+0),1,wx_precipitation__rstd12
+isla_precipitation__paper_kurt24 (+0),1,isla_precipitation__paper_kurt24
+wx_precipitation__lag3 (+0),1,wx_precipitation__lag3
+atto_wind_speed_10m__paper_std128 (+0),1,atto_wind_speed_10m__paper_std128
+chak_precipitation__paper_mean128 (+0),1,chak_precipitation__paper_mean128
+jehl_wind_speed_10m__paper_kurt128 (+0),1,jehl_wind_speed_10m__paper_kurt128
+atto_temperature_2m__paper_skew24 (+0),1,atto_temperature_2m__paper_skew24
+cal_peak_summer (+0),1,cal_peak_summer
+jehl_wind_speed_10m__paper_kurt24 (+0),1,jehl_wind_speed_10m__paper_kurt24
+seas_fourier_annual3_sin (+0),1,seas_fourier_annual3_sin
+jehl_wind_speed_10m__paper_minmax128 (+0),1,jehl_wind_speed_10m__paper_minmax128
+chak_precipitation__paper_lag128 (+0),1,chak_precipitation__paper_lag128
+wx_temperature__diff24 (+0),1,wx_temperature__diff24
+wx_humidity__diff24 (+0),1,wx_humidity__diff24
+y__slope24 (+1),2,"y__slope24, y__levelchg12"
+y__diff1 (+1),2,"y__diff1, y__pct1"
+y__slope6 (+1),2,"y__diff6, y__slope6"
+y__diff3 (+0),1,y__diff3
+y__momentum24 (+0),1,y__momentum24
+y__diff2nd (+0),1,y__diff2nd
+wx_humidity__rstd12 (+0),1,wx_humidity__rstd12
+chak_relative_humidity_2m__paper_std12 (+0),1,chak_relative_humidity_2m__paper_std12
+jehl_relative_humidity_2m__paper_std12 (+0),1,jehl_relative_humidity_2m__paper_std12
+wx_temperature__rstd12 (+0),1,wx_temperature__rstd12
+atto_temperature_2m__paper_std12 (+0),1,atto_temperature_2m__paper_std12
+atto_temperature_2m__paper_ewmstd12 (+0),1,atto_temperature_2m__paper_ewmstd12
+atto_relative_humidity_2m__paper_std12 (+0),1,atto_relative_humidity_2m__paper_std12
+jehl_temperature_2m__paper_ewmstd24 (+1),2,"jehl_temperature_2m__paper_ewmstd12, jehl_temperature_2m__paper_ewmstd24"
+chak_relative_humidity_2m__paper_p5012 (+0),1,chak_relative_humidity_2m__paper_p5012
+cal_hour (+0),1,cal_hour
+cal_peak_any (+0),1,cal_peak_any
+chak_temperature_2m__paper_kurt12 (+0),1,chak_temperature_2m__paper_kurt12
+rawa_temperature_2m__paper_kurt12 (+0),1,rawa_temperature_2m__paper_kurt12
+jehl_temperature_2m__paper_kurt12 (+0),1,jehl_temperature_2m__paper_kurt12
+isla_temperature_2m__paper_kurt12 (+0),1,isla_temperature_2m__paper_kurt12
+rawa_relative_humidity_2m__paper_kurt12 (+0),1,rawa_relative_humidity_2m__paper_kurt12
+jehl_temperature_2m__paper_skew12 (+0),1,jehl_temperature_2m__paper_skew12
+rawa_temperature_2m__paper_skew12 (+0),1,rawa_temperature_2m__paper_skew12
+atto_temperature_2m__paper_skew12 (+0),1,atto_temperature_2m__paper_skew12
+atto_relative_humidity_2m__paper_skew12 (+0),1,atto_relative_humidity_2m__paper_skew12
+chak_relative_humidity_2m__paper_minmax24 (+0),1,chak_relative_humidity_2m__paper_minmax24
+chak_relative_humidity_2m__paper_minmax128 (+0),1,chak_relative_humidity_2m__paper_minmax128
+atto_temperature_2m__paper_minmax24 (+1),2,"atto_temperature_2m__paper_minmax24, atto_temperature_2m__paper_minmax128"
+chak_temperature_2m__paper_minmax24 (+1),2,"chak_temperature_2m__paper_minmax24, chak_temperature_2m__paper_minmax128"
+rawa_temperature_2m__paper_minmax24 (+0),1,rawa_temperature_2m__paper_minmax24
+jehl_relative_humidity_2m__paper_minmax24 (+0),1,jehl_relative_humidity_2m__paper_minmax24
+cyc_hour_cos (+0),1,cyc_hour_cos
+rawa_temperature_2m__paper_minmax12 (+0),1,rawa_temperature_2m__paper_minmax12
+rawa_relative_humidity_2m__paper_minmax12 (+0),1,rawa_relative_humidity_2m__paper_minmax12
+atto_temperature_2m__paper_minmax12 (+0),1,atto_temperature_2m__paper_minmax12
+wx_temperature__diff3 (+1),2,"wx_temperature__diff3, wx_humidity__diff3"
+cyc_hour_sin (+0),1,cyc_hour_sin
+isla_relative_humidity_2m__paper_minmax12 (+0),1,isla_relative_humidity_2m__paper_minmax12
+cal_peak_winter (+0),1,cal_peak_winter
+atto_wind_speed_10m__paper_minmax24 (+0),1,atto_wind_speed_10m__paper_minmax24
+isla_wind_speed_10m__paper_kurt12 (+0),1,isla_wind_speed_10m__paper_kurt12
+rawa_wind_speed_10m__paper_kurt12 (+0),1,rawa_wind_speed_10m__paper_kurt12
+isla_wind_speed_10m__paper_skew12 (+0),1,isla_wind_speed_10m__paper_skew12
+atto_wind_speed_10m__paper_skew12 (+0),1,atto_wind_speed_10m__paper_skew12
+wx_precipitation__diff3 (+0),1,wx_precipitation__diff3

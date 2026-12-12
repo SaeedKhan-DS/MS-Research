@@ -1,0 +1,159 @@
+{
+  "stationarity": [
+    {
+      "series": "level",
+      "regression": "constant",
+      "ADF_rejects_unit_root": false,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "non-stationary / unit root (both agree)"
+    },
+    {
+      "series": "level",
+      "regression": "constant+trend",
+      "ADF_rejects_unit_root": false,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "non-stationary / unit root (both agree)"
+    },
+    {
+      "series": "log level",
+      "regression": "constant",
+      "ADF_rejects_unit_root": false,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "non-stationary / unit root (both agree)"
+    },
+    {
+      "series": "log level",
+      "regression": "constant+trend",
+      "ADF_rejects_unit_root": false,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "non-stationary / unit root (both agree)"
+    },
+    {
+      "series": "diff(1)",
+      "regression": "constant",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": false,
+      "joint_reading": "stationary (both agree)"
+    },
+    {
+      "series": "diff(1)",
+      "regression": "constant+trend",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": false,
+      "joint_reading": "stationary (both agree)"
+    },
+    {
+      "series": "seasonal diff(24)",
+      "regression": "constant",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": false,
+      "joint_reading": "stationary (both agree)"
+    },
+    {
+      "series": "seasonal diff(24)",
+      "regression": "constant+trend",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": false,
+      "joint_reading": "stationary (both agree)"
+    },
+    {
+      "series": "seasonal diff(168)",
+      "regression": "constant",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "CONFLICT: ADF rejects unit root but KPSS rejects stationarity -> trend/seasonality/structural break; difference- or break-stationary"
+    },
+    {
+      "series": "seasonal diff(168)",
+      "regression": "constant+trend",
+      "ADF_rejects_unit_root": true,
+      "KPSS_rejects_stationarity": true,
+      "joint_reading": "CONFLICT: ADF rejects unit root but KPSS rejects stationarity -> trend/seasonality/structural break; difference- or break-stationary"
+    }
+  ],
+  "decomposition": {
+    "level_amplitude_corr": 0.4268684102164813,
+    "strength_daily": 0.6475953826245991,
+    "strength_weekly": 0.2973128413448346
+  },
+  "acf_peaks": {
+    "24": 0.9561932135341322,
+    "48": 0.9322530365366771,
+    "72": 0.9132712380946987,
+    "96": 0.9016934176711677,
+    "120": 0.8947760880806602,
+    "144": 0.8956226147606463
+  },
+  "spectral_peaks": [
+    {
+      "period_h": 4380.0,
+      "period_days": 182.5,
+      "power_density": 508549785.059,
+      "relative_power_pct_of_max": 100.0,
+      "nearest_named_cycle": "~365 d"
+    },
+    {
+      "period_h": 24.066,
+      "period_days": 1.003,
+      "power_density": 60504129.278,
+      "relative_power_pct_of_max": 11.897,
+      "nearest_named_cycle": "24 h (daily)"
+    },
+    {
+      "period_h": 12.016,
+      "period_days": 0.501,
+      "power_density": 14747836.19,
+      "relative_power_pct_of_max": 2.9,
+      "nearest_named_cycle": "12 h"
+    },
+    {
+      "period_h": 11.984,
+      "period_days": 0.499,
+      "power_density": 14117129.5,
+      "relative_power_pct_of_max": 2.776,
+      "nearest_named_cycle": "12 h"
+    },
+    {
+      "period_h": 973.333,
+      "period_days": 40.556,
+      "power_density": 10463502.097,
+      "relative_power_pct_of_max": 2.058,
+      "nearest_named_cycle": "168 h (weekly)"
+    },
+    {
+      "period_h": 168.462,
+      "period_days": 7.019,
+      "power_density": 6716238.826,
+      "relative_power_pct_of_max": 1.321,
+      "nearest_named_cycle": "168 h (weekly)"
+    },
+    {
+      "period_h": 312.857,
+      "period_days": 13.036,
+      "power_density": 4479766.2,
+      "relative_power_pct_of_max": 0.881,
+      "nearest_named_cycle": "168 h (weekly)"
+    },
+    {
+      "period_h": 730.0,
+      "period_days": 30.417,
+      "power_density": 2680146.807,
+      "relative_power_pct_of_max": 0.527,
+      "nearest_named_cycle": "168 h (weekly)"
+    },
+    {
+      "period_h": 438.0,
+      "period_days": 18.25,
+      "power_density": 2458561.596,
+      "relative_power_pct_of_max": 0.483,
+      "nearest_named_cycle": "168 h (weekly)"
+    },
+    {
+      "period_h": 224.615,
+      "period_days": 9.359,
+      "power_density": 2346726.255,
+      "relative_power_pct_of_max": 0.461,
+      "nearest_named_cycle": "168 h (weekly)"
+    }
+  ]
+}

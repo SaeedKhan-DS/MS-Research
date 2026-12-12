@@ -1,0 +1,9 @@
+family,n_candidate_features,single_family_MAE_mean,leave_out_effect_rel_mean,leave_out_effects_by_fold,leave_out_label,add_to_baseline_effect_rel_mean,add_effects_by_fold,add_to_baseline_label,primary_label
+calendar,11,355.8449207330007,0.00551192633270164,+0.0147;-0.0002;+0.0020,weak_or_mixed,,,,weak_or_mixed
+seasonal,10,140.37176183315748,0.006509209409068233,+0.0161;+0.0028;+0.0005,weak_or_mixed,0.00448256125977977,-0.0051;+0.0133;+0.0052,unstable,weak_or_mixed
+cyclical,8,230.28134222506756,0.00020798774275028288,+0.0003;+0.0002;+0.0001,negligible_contribution,0.0009204191952489164,-0.0017;+0.0061;-0.0016,weak_or_mixed,negligible_contribution
+autoregressive,20,27.47891934467252,0.21903884466650117,+0.2540;+0.2397;+0.1634,robust_improvement,,,,robust_improvement
+smoothing,23,103.70144903705848,0.003951695360176339,+0.0049;+0.0060;+0.0010,weak_or_mixed,0.014227510419296277,+0.0068;+0.0236;+0.0123,robust_improvement,weak_or_mixed
+trend_inertia,15,230.0462154862362,0.09283815933242928,+0.1039;+0.1238;+0.0508,robust_improvement,0.08370479968442109,+0.0739;+0.1373;+0.0399,robust_improvement,robust_improvement
+meteorological,611,133.1505575051849,-0.008893939530462537,-0.0141;-0.0146;+0.0021,weak_or_mixed,-0.021832596889382327,-0.0469;+0.0089;-0.0275,unstable,weak_or_mixed
+frequency_domain,6,211.03722032997783,0.0017857240561313964,+0.0037;+0.0018;-0.0002,negligible_contribution,0.0007552138113330204,+0.0019;+0.0021;-0.0017,negligible_contribution,negligible_contribution

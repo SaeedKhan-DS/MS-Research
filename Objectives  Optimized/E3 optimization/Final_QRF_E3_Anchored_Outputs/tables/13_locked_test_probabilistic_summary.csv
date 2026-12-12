@@ -1,0 +1,14 @@
+item,value
+Pinball loss P10,12.123962721945613
+Pinball loss P50,22.313372909613175
+Pinball loss P90,11.37758202451168
+Mean pinball loss,15.271639218690156
+Raw P10-P90 coverage,0.7368824205285331
+Conformal coverage,0.763692072003064
+Nominal coverage,0.8
+Mean width - raw,115.69475296821142
+Mean width - conformal,123.69475296821142
+Winkler - raw,235.015447464573
+Winkler - conformal,232.88561215243203
+q_hat (conformal adjustment),4.0
+Quantile crossings before ordering (rows),0.0

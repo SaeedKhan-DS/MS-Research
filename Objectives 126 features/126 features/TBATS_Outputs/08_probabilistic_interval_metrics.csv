@@ -1,0 +1,5 @@
+model,method,evaluation_set,q_hat,n,nominal_coverage,observed_coverage,mean_width,winkler,width_over_range,frac_below,frac_above,width_over_range_definition
+TBATS,conformal_abs_residual_80,common,60.28194956900529,2611,0.8,0.49138261202604366,120.5638991380106,500.71617337755583,0.0537751557261421,0.22903102259670624,0.2795863653772501,mean width / (max actual - min actual) over all locked-test rows
+TBATS,conformal_abs_residual_80,own_available,60.28194956900529,2611,0.8,0.49138261202604366,120.5638991380106,500.71617337755583,0.0537751557261421,0.22903102259670624,0.2795863653772501,mean width / (max actual - min actual) over all locked-test rows
+TBATS,native_gaussian_80 (reference),common,,2611,0.8,0.4856376867100728,125.04247556211206,478.5163123832382,0.05577273664679396,0.2313289927230946,0.2830333205668326,mean width / (max actual - min actual) over all locked-test rows
+TBATS,native_gaussian_80 (reference),own_available,,2611,0.8,0.4856376867100728,125.04247556211206,478.5163123832382,0.05577273664679396,0.2313289927230946,0.2830333205668326,mean width / (max actual - min actual) over all locked-test rows

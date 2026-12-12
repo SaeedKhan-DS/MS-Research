@@ -1,0 +1,27 @@
+{
+ "model_label": "SVR RBF",
+ "mode": "exact",
+ "mode_reason": "svr_mode='auto': projected exact RBF SVR time 4.9 min (safety factor 2.0) vs budget 180 min",
+ "selected_spec": {
+  "family": "exact",
+  "kernel": "rbf",
+  "C": 1,
+  "epsilon": 0.01,
+  "gamma": "scale",
+  "degree": null,
+  "coef0": null,
+  "n_components": null
+ },
+ "hyperparameter_scale": "target_std",
+ "target_scale_sigma": 510.5491537684089,
+ "C_target_units": 510.5491537684089,
+ "epsilon_target_units": 5.105491537684089,
+ "gamma_resolved": 0.007936507936507936,
+ "tuning_metric": "MAE",
+ "tuning_folds": [
+  1,
+  2
+ ],
+ "mean_tuning_metric": 45.078699175665285,
+ "seed": 42
+}

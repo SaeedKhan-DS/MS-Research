@@ -1,0 +1,395 @@
+{
+ "run_id": "20261203T052808",
+ "started": "2026-12-03T05:28:08",
+ "finished": "2026-12-03T08:39:12",
+ "python": "3.13.18",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "packages": {
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1",
+  "optuna": "5.1.0",
+  "lightgbm": "4.6.0"
+ },
+ "seed": 42,
+ "optimisation_config": {
+  "out_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs",
+  "seed": 42,
+  "optuna_storage_dir": "/content",
+  "dev_n_estimators": 100,
+  "e1_n_trials": 40,
+  "e1_timeout_min": 75,
+  "e1_startup_trials": 8,
+  "top_k_refit": 3,
+  "final_n_estimators": 300,
+  "guardrail_pinball_tol": 0.03,
+  "run_tree_sweep": true,
+  "sweep_n_estimators": [
+   100,
+   300,
+   600
+  ],
+  "sweep_seeds": [
+   42,
+   43
+  ],
+  "accept_rel_improvement": 0.005,
+  "rfe_sizes": [
+   100,
+   80,
+   60,
+   40,
+   30,
+   20,
+   12
+  ],
+  "proxy_trees": 100,
+  "perm_repeats": 3,
+  "corr_prune_threshold": 0.995,
+  "rfe_step_frac": 0.2,
+  "e4_n_trials": 16,
+  "e4_timeout_min": 30,
+  "oof_warm_frac": 0.4,
+  "oof_blocks": 4,
+  "resid_min_rel_improvement": 0.01,
+  "boot_block_hours": 24,
+  "boot_reps": 2000
+ },
+ "baseline_config": {
+  "horizon_hours": 1,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "obj1_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs",
+   "Outputs",
+   "."
+  ],
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Outputs",
+  "mount_drive": true,
+  "seed": 42,
+  "n_jobs": -1,
+  "quantiles": {
+   "P10": 0.1,
+   "P50": 0.5,
+   "P90": 0.9
+  },
+  "nominal_coverage": 0.8,
+  "conformal_levels": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "calibration_fold": 3,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "min_calibration_rows": 300,
+  "fixed_params": {
+   "n_estimators": 300,
+   "bootstrap": true,
+   "max_depth": null
+  },
+  "grid": [
+   {
+    "min_samples_leaf": 5,
+    "max_features": 0.33
+   },
+   {
+    "min_samples_leaf": 5,
+    "max_features": 0.7
+   },
+   {
+    "min_samples_leaf": 20,
+    "max_features": 0.33
+   },
+   {
+    "min_samples_leaf": 20,
+    "max_features": 0.7
+   }
+  ],
+  "mape_min_denominator": 1.0,
+  "allow_persistence_by_convention": false,
+  "reload_tolerance": 1e-08,
+  "representative_window_hours": 168,
+  "worst_window_hours": 24
+ },
+ "input_files": {
+  "full": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_full_rows.parquet",
+   "sha256": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb"
+  },
+  "elig": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_modeling_eligibility.csv",
+   "sha256": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba"
+  },
+  "manifest": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_output_manifest.csv",
+   "sha256": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44"
+  },
+  "subset": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset.parquet",
+   "sha256": "7076d32a41e1c3e9fee8973a2e9b08f54ec2409c2a9f223b65372c943c18a9c8"
+  },
+  "excluded": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset_excluded_rows.csv",
+   "sha256": "1e9bec85b332b1456d366632cb1ba9449ee2e172a5bbd2eae6936febb2a06508"
+  },
+  "decisions": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/level4_consensus_decisions.csv",
+   "sha256": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893"
+  },
+  "val21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_validation_summary.csv",
+   "sha256": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d"
+  },
+  "meta21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_reproducibility_metadata.json",
+   "sha256": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804"
+  },
+  "handoff": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_handoff_instructions.md",
+   "sha256": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "inputs_unchanged_verified": true,
+ "optuna": {
+  "e1_study": "qrf_e1_6714e7f2_42",
+  "e1_trials": 40,
+  "e4_study": "et_e4_6714e7f2_42",
+  "e4_trials": 16,
+  "sampler": "TPESampler(seed)",
+  "pruner": "MedianPruner"
+ },
+ "lightgbm_params": {
+  "objective": "l1",
+  "n_estimators": 300,
+  "learning_rate": 0.03,
+  "num_leaves": 15,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 5.0,
+  "random_state": 42,
+  "n_jobs": -1,
+  "deterministic": true,
+  "force_row_wise": true,
+  "verbose": -1
+ },
+ "frozen": {
+  "optimized": {
+   "source": "E3",
+   "features": [
+    "y__diff1",
+    "y__diff6",
+    "y__diff24",
+    "y__diff168",
+    "y__pct1",
+    "y__pct24",
+    "y__pct168",
+    "y__slope6",
+    "y__slope24",
+    "y__momentum24",
+    "wx_temperature__diff24",
+    "wx_temperature__rstd12",
+    "wx_humidity__rstd12",
+    "wx_precipitation__lag3",
+    "wx_precipitation__diff3",
+    "wx_cdd__sum24",
+    "wx_temp_x_weekend",
+    "cyc_hour_sin",
+    "cyc_hour_cos",
+    "seas_fourier_annual3_cos",
+    "cal_hour",
+    "cal_dow",
+    "atto_temperature_2m__paper_std12",
+    "atto_temperature_2m__paper_skew12",
+    "atto_temperature_2m__paper_minmax24",
+    "atto_temperature_2m__paper_lag128",
+    "atto_temperature_2m__paper_minmax128",
+    "atto_relative_humidity_2m__paper_std24",
+    "atto_wind_speed_10m__paper_kurt128",
+    "chak_relative_humidity_2m__paper_std12",
+    "chak_relative_humidity_2m__paper_p5012",
+    "chak_relative_humidity_2m__paper_minmax128",
+    "jehl_relative_humidity_2m__paper_std12",
+    "rawa_temperature_2m__paper_skew12",
+    "rawa_temperature_2m__paper_lag128",
+    "rawa_temperature_2m__paper_kurt128",
+    "rawa_relative_humidity_2m__paper_minmax12",
+    "opt_chg_yday",
+    "opt_yday_ramp",
+    "opt_week_ramp"
+   ],
+   "params": {
+    "forest": "rf",
+    "anchored": true,
+    "max_depth": null,
+    "min_samples_split": 8,
+    "min_samples_leaf": 3,
+    "max_features": 0.37551111824366074,
+    "bootstrap": false,
+    "criterion": "friedman_mse"
+   },
+   "n_estimators": 100,
+   "seed": 42,
+   "anchored": true,
+   "forest": "rf",
+   "conformal_adjustment_q_hat": 4.0,
+   "n_calibration": 1480,
+   "rank_k": 1185,
+   "model_file": "models/best_optimized_qrf.joblib",
+   "model_sha256": "fc722c38e6767601b93aac5acc923dc748c06aa9404e36a85fe899bc8cc7335d"
+  },
+  "hybrid": {
+   "kind": "E5b LightGBM(L1) residual",
+   "adopted_by_dev_rule": false,
+   "conformal_adjustment_q_hat": 2.757029184018279,
+   "n_calibration": 1480,
+   "rank_k": 1185,
+   "lightgbm_params": {
+    "objective": "l1",
+    "n_estimators": 300,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "deterministic": true,
+    "force_row_wise": true,
+    "verbose": -1
+   },
+   "oof_scheme": {
+    "warm_fraction": 0.4,
+    "blocks": 4,
+    "block_sizes": [
+     1846,
+     1846,
+     1846,
+     1846
+    ],
+    "n_oof_rows": 7384
+   },
+   "shift_rule": "all three quantiles are shifted by the same predicted residual; conformal adjustment recomputed on the calibration block"
+  },
+  "final_train_first_origin": "2023-08-03 07:00:00",
+  "final_train_last_origin": "2025-01-11 03:00:00",
+  "calibration_first_origin": "2025-01-11 05:00:00",
+  "calibration_last_origin": "2025-03-13 20:00:00",
+  "alpha": 0.19999999999999996,
+  "seed": 42,
+  "qrf_ext_module_sha256": "617f31854ff19b20fea4297db5b3bc13f870f7960026c9bd6bed04b9df955ebc",
+  "baseline_qrf_module_sha256": "d258d6d4d015ec148b4d37f5803943a01b9154ab28ee02c8d2a6f9000894849e",
+  "new_feature_groups_available": {
+   "lag": [
+    "opt_lag2",
+    "opt_lag3",
+    "opt_lag4",
+    "opt_lag6",
+    "opt_lag23",
+    "opt_lag24",
+    "opt_lag25",
+    "opt_lag47",
+    "opt_lag48",
+    "opt_lag49",
+    "opt_lag72",
+    "opt_lag96",
+    "opt_lag120",
+    "opt_lag144",
+    "opt_lag167",
+    "opt_lag168",
+    "opt_lag169",
+    "opt_lag336"
+   ],
+   "diff": [
+    "opt_d2",
+    "opt_chg_yday",
+    "opt_chg_week",
+    "opt_yday_ramp",
+    "opt_week_ramp",
+    "opt_dod_level"
+   ],
+   "roll": [
+    "opt_rmean3",
+    "opt_rstd3",
+    "opt_rmean6",
+    "opt_rstd6",
+    "opt_rmean12",
+    "opt_rstd12",
+    "opt_rmean24",
+    "opt_rstd24",
+    "opt_rmean48",
+    "opt_rstd48",
+    "opt_rmean168",
+    "opt_rstd168",
+    "opt_sameh_mean3",
+    "opt_sameh_std3",
+    "opt_samewd_mean2"
+   ],
+   "ewm": [
+    "opt_ewm3",
+    "opt_ewm6",
+    "opt_ewm12",
+    "opt_ewm24",
+    "opt_ewm72",
+    "opt_ewm168"
+   ],
+   "cal": [
+    "opt_hsin1",
+    "opt_hcos1",
+    "opt_hsin2",
+    "opt_hcos2",
+    "opt_hsin3",
+    "opt_hcos3",
+    "opt_wsin1",
+    "opt_wcos1",
+    "opt_wsin2",
+    "opt_wcos2",
+    "opt_ysin1",
+    "opt_ycos1",
+    "opt_ysin2",
+    "opt_ycos2"
+   ]
+  },
+  "e1_best_params": {
+   "forest": "rf",
+   "anchored": true,
+   "max_depth": null,
+   "min_samples_split": 8,
+   "min_samples_leaf": 3,
+   "max_features": 0.37551111824366074,
+   "bootstrap": false,
+   "criterion": "friedman_mse"
+  },
+  "e4_params": {
+   "forest": "et",
+   "anchored": true,
+   "bootstrap": false,
+   "max_depth": null,
+   "min_samples_split": 7,
+   "min_samples_leaf": 6,
+   "max_features": 0.9840250937370516,
+   "criterion": "squared_error"
+  },
+  "n_final_estimators": 100
+ },
+ "checks_summary": {
+  "PASS": 55
+ },
+ "e6": "Optimized QRF (E3, anchored)",
+ "target_mae_reached": false
+}

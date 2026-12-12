@@ -1,0 +1,91 @@
+{
+ "paper_specified": {
+  "prophet": {
+   "changepoint_prior_scale": 0.05,
+   "seasonality_prior_scale": 10.0,
+   "interval_width": 0.8,
+   "uncertainty_samples": 0,
+   "growth": "linear",
+   "seasonality_mode": "additive",
+   "yearly": true,
+   "weekly": true,
+   "daily": true
+  },
+  "xgboost_table3": {
+   "learning_rate": 0.068,
+   "max_depth": 6,
+   "min_child_weight": 3.92,
+   "subsample": 0.945,
+   "colsample_bytree": 0.612,
+   "gamma": 3.14,
+   "reg_lambda": 1.207,
+   "reg_alpha": 0.98
+  },
+  "catboost_table3": {
+   "iterations": 100,
+   "depth": 6,
+   "learning_rate": 0.1
+  },
+  "eq20_blend_weights": [
+   0.7,
+   0.3
+  ],
+  "search_ranges": {
+   "xgboost": "lr [0.001,0.1] log; max_depth [3,10]; min_child_weight [1,100] log; subsample [0.5,1]; colsample_bytree [0.3,1]; gamma [0,10]; reg_lambda [0,10]; reg_alpha [0,10]",
+   "catboost": "iterations [10,1000]; depth [4,10]; lr [0.001,0.3] log"
+  }
+ },
+ "tuned": {
+  "xgboost": {
+   "params": {
+    "learning_rate": 0.025499563469782698,
+    "max_depth": 6,
+    "min_child_weight": 2.61865644471494,
+    "subsample": 0.812595880555661,
+    "colsample_bytree": 0.7940335484802736,
+    "gamma": 0.27931473670869644,
+    "reg_lambda": 2.801951008831375,
+    "reg_alpha": 2.616714025375317
+   },
+   "n_estimators": 965,
+   "val_rmse": 32.79490413766613,
+   "fold_rmse": [
+    32.79490413766613
+   ],
+   "fold_best_iteration": [
+    965
+   ],
+   "is_paper_config": false
+  },
+  "catboost_meta": {
+   "params": {
+    "iterations": 711,
+    "depth": 4,
+    "learning_rate": 0.2526878207508456
+   },
+   "val_rmse_last_oof_block": 33.44903455050287,
+   "is_paper_config": false
+  },
+  "tuning_strategy": "optuna",
+  "n_trials": {
+   "xgboost": 46,
+   "catboost_meta": 5
+  }
+ },
+ "implementation_constraints": {
+  "max_estimators": 2000,
+  "early_stopping_rounds": 50,
+  "max_bin": 256,
+  "tree_method": "hist",
+  "n_estimators_rule": "mean early-stopping best iteration over the tuning fold(s), frozen for every later fit",
+  "prophet": "univariate (ds, y): holidays_prior_scale not applicable",
+  "oof": {
+   "folds": 6,
+   "fold_days": 45
+  },
+  "catboost_meta_tuning": "fit on OOF blocks 1..K-1, scored on block K, refit on all K",
+  "seed": 42,
+  "n_jobs": 2
+ },
+ "lightgbm_reference": "reloaded frozen P50 booster (read-only, sha256 verified): /content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs_new1/models/lightgbm_quantile_P50.txt"
+}

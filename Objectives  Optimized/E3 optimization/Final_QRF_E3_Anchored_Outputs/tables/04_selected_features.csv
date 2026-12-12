@@ -1,0 +1,41 @@
+position,feature,source,is_anchor_column,share_missing_dev_rows_pct
+1,y__diff1,Objective 2.1 predictor,False,0.0
+2,y__diff6,Objective 2.1 predictor,False,0.0
+3,y__diff24,Objective 2.1 predictor,False,0.0
+4,y__diff168,Objective 2.1 predictor,False,0.0
+5,y__pct1,Objective 2.1 predictor,False,0.0
+6,y__pct24,Objective 2.1 predictor,False,0.0
+7,y__pct168,Objective 2.1 predictor,False,0.0
+8,y__slope6,Objective 2.1 predictor,False,0.0
+9,y__slope24,Objective 2.1 predictor,False,0.0
+10,y__momentum24,Objective 2.1 predictor,False,0.0
+11,wx_temperature__diff24,Objective 2.1 predictor,False,0.0
+12,wx_temperature__rstd12,Objective 2.1 predictor,False,0.0
+13,wx_humidity__rstd12,Objective 2.1 predictor,False,0.0
+14,wx_precipitation__lag3,Objective 2.1 predictor,False,0.0
+15,wx_precipitation__diff3,Objective 2.1 predictor,False,0.0
+16,wx_cdd__sum24,Objective 2.1 predictor,False,0.0
+17,wx_temp_x_weekend,Objective 2.1 predictor,False,0.0
+18,cyc_hour_sin,Objective 2.1 predictor,False,0.0
+19,cyc_hour_cos,Objective 2.1 predictor,False,0.0
+20,seas_fourier_annual3_cos,Objective 2.1 predictor,False,0.0
+21,cal_hour,Objective 2.1 predictor,False,0.0
+22,cal_dow,Objective 2.1 predictor,False,0.0
+23,atto_temperature_2m__paper_std12,Objective 2.1 predictor,False,0.0
+24,atto_temperature_2m__paper_skew12,Objective 2.1 predictor,False,0.0
+25,atto_temperature_2m__paper_minmax24,Objective 2.1 predictor,False,0.0
+26,atto_temperature_2m__paper_lag128,Objective 2.1 predictor,False,0.0
+27,atto_temperature_2m__paper_minmax128,Objective 2.1 predictor,False,0.0
+28,atto_relative_humidity_2m__paper_std24,Objective 2.1 predictor,False,0.0
+29,atto_wind_speed_10m__paper_kurt128,Objective 2.1 predictor,False,0.0
+30,chak_relative_humidity_2m__paper_std12,Objective 2.1 predictor,False,0.0
+31,chak_relative_humidity_2m__paper_p5012,Objective 2.1 predictor,False,0.0
+32,chak_relative_humidity_2m__paper_minmax128,Objective 2.1 predictor,False,0.0
+33,jehl_relative_humidity_2m__paper_std12,Objective 2.1 predictor,False,0.0
+34,rawa_temperature_2m__paper_skew12,Objective 2.1 predictor,False,0.0
+35,rawa_temperature_2m__paper_lag128,Objective 2.1 predictor,False,0.0
+36,rawa_temperature_2m__paper_kurt128,Objective 2.1 predictor,False,0.0
+37,rawa_relative_humidity_2m__paper_minmax12,Objective 2.1 predictor,False,0.0
+38,opt_chg_yday,E2 diff feature (recomputed),False,0.0
+39,opt_yday_ramp,E2 diff feature (recomputed),False,0.0
+40,opt_week_ramp,E2 diff feature (recomputed),False,0.0

@@ -1,0 +1,40 @@
+run_id,file,description,bytes,sha256
+20261209T162928,02_chronological_splits.csv,chronological boundaries and row counts of every split,800,d4efc1bf96b76b69c6d8c5e1bc4a2034f0e25bfafeffd0ce3f4502d9c6892ddd
+20261209T162928,03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261209T162928,04_feasibility_assessment.csv,computational feasibility report and exact-vs-approximate decision (made before any tuning),958,33fddb44e43de154518cb65f6060e8d524c778bb740be17f0e91114c510cd9a1
+20261209T162928,04_runtime_probe.csv,timing-probe fits (discarded models) used only to project runtime,385,a5ac317be4bf912a234ad79e1947239aaf2a6e07a29095bbadf91731bd99bba6
+20261209T162928,05_hyperparameter_tuning_by_fold.csv,"tuning: every configuration x fold (MAE, RMSE, WAPE, MAPE, bias, fit time, support vectors, convergence warnings)",17165,e4cc95a9f5f50a956370537745bb09a7b6a241c25718efac72818047dfd46884
+20261209T162928,05_hyperparameter_tuning_summary.csv,tuning summary: mean over folds per configuration (all kernels screened),5299,4b395bdbc874846fa7475f7ab6385dac71cc4f62af39560a414214d775c251c0
+20261209T162928,05_extra_kernel_screening.csv,best configuration per kernel on the development folds (context only; RBF is the primary model; locked test not used),605,ca5be85d51e226059830f48d3261045d52594a36bc51fd27fbebd5aa70e3b66e
+20261209T162928,figures/fig0_tuning_results.png,best tuning configurations by mean fold-validation criterion,284935,a694501c544a0fc9f34c8ef84303e4efd5b2bea1099e8bd31d32a5080fb19708
+20261209T162928,06_final_model_summary.csv,frozen SVR vs baselines on the held-out fold-3 validation block (development data; descriptive),792,eedf844b021781e5a87b104587f02d727f656a18ba56d1ed26bc444fc18b939e
+20261209T162928,models/svr_pipeline.joblib,fitted Pipeline(imputer -> scaler -> SVR): preprocessing and model together,8179450,ee9a5542fb1a474bd105a605b140db620f70c1760e31d7f0a3c7344a04eef8f7
+20261209T162928,models/svr_preprocessing_only.joblib,fitted preprocessing steps only (median imputer + standard scaler),5280,d4a37dbd2940fde0a10fa86a700d3d3acf1ce718498c2b739cc9a764b93e7c21
+20261209T162928,selected_features.txt,exact ordered predictor list used by the SVR pipeline (same schema as the LightGBM models),3214,8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6
+20261209T162928,best_hyperparameters.json,selected SVR hyper-parameters (relative and target units) and selection criterion,646,5977c94f9a1ae188dbc31968eb63eb9c6e43bc481703eff9cdf66e4c7f8af06d
+20261209T162928,frozen_model_config.json,"frozen model configuration, boundaries, feature schema and file hash (fixed BEFORE test evaluation)",5367,ab0802fcd41c4a550250611214c4c3f1088ba335927578c65317fe9261baa70f
+20261209T162928,06_permutation_importance.csv,permutation importance (increase in validation MAE) on a seeded subset of the fold-3 validation block; not causal,11591,40dd1b5e0429a1630f439ec379e4d91b06150a21d35f703ce00f8bdfd1adc253
+20261209T162928,figures/fig8_permutation_importance.png,permutation feature importance (development validation block),242015,56ceb9ba32393d628535a08fa5c99983e46411c16900e136ac7f78a9e0a9fd38
+20261209T162928,08_point_metrics.csv,"point-forecast metrics for SVR, LightGBM P50 and baselines (common and own-availability sets)",1355,e2def56138d5feeaabd3cd8edc040e904a51d48301884969cbecc8d43c7afb88
+20261209T162928,08_comparison_table.csv,"comparison table on the common evaluation timestamps (LightGBM P50, SVR, persistence, seasonal naive 24 h / 168 h)",491,78ed9ac058178ec67eb7442b3292b71b6e78e876265f533cf2500277d35832ae
+20261209T162928,08_svr_vs_lightgbm.csv,SVR relative to LightGBM P50 on common timestamps (positive improvement = SVR better) with block-bootstrap interval,541,4bc670b6ba55eed6855b5443131cbfbcce92e0d5c347ffba1a577338ab9e816c
+20261209T162928,08_comparison_table.md,Markdown version of the comparison table and the generated verdict,872,e96b7ef550090fc1d51ed6285cfe1478f6bff81adc135655ceba7dc9fae2c9cb
+20261209T162928,09_error_by_hour.csv,SVR (and LightGBM) absolute error by target hour (descriptive),1521,889c3d15847f97516fb3145ee1af1d7d665931290cc42c75d4e894995bd737fe
+20261209T162928,09_error_by_day_of_week.csv,"error by target day of week, 0=Monday (descriptive)",463,33e638f00a4659faea18ff8d23f141c76ad193abb8ace44d28ad5a35618fe2fb
+20261209T162928,09_error_by_month.csv,monthly error (descriptive drift check),306,52840f4ee47d96301439a1e10d7db44a0fa97bc8e1f6b424d3b8ba3153f9cdd2
+20261209T162928,08_error_distribution_summary.csv,residual distribution summary of the SVR locked-test forecasts,540,6925af19294527c315d86d1459f2b84c1536b19ef7b14e4304cafed2c1dda29b
+20261209T162928,figures/fig1_forecast_trace_7days.png,seven-day trace: actual vs SVR (and LightGBM P50),444089,ec37dacc95acf8c204afa9022c736c5f08f9fd7ce9869550372d91e548563991
+20261209T162928,figures/fig2_actual_vs_predicted_scatter.png,actual vs predicted scatter,687274,bb37c48edc75710526270df59d12b6284161384b7c4c569e20d10ab3f216fb5d
+20261209T162928,figures/fig3_residual_diagnostics.png,residual histogram and residuals over time,275517,3a8c95b8ef17c2129292411b6c725e13b8266cea4013cece21d99d8127e60e72
+20261209T162928,figures/fig4_mae_rmse_comparison.png,"MAE and RMSE comparison: SVR, LightGBM P50, baselines",183934,5b23a522adf5222008cf8a6b68bca61d6596f54a47716bd3637408bec9fdbc60
+20261209T162928,figures/fig5_error_by_hour_and_weekday.png,MAE by hour of day and by day of week,108615,de858512b1c136b9c766a834921dd334937f3c880883bb87801c05d24945b661
+20261209T162928,figures/fig6_worst_24h.png,worst contiguous 24-hour SVR test period,260183,f8db983a9271eeb7dd189ce634fff467ee7654268f3fa235468c706c8cf6e7c1
+20261209T162928,09_worst_24h_period.csv,rows of the worst 24 h window (SVR criterion),2515,00fad8dc453cb2ebbd6b8b26bdc13bd738d8f264bc92af8a23f3051b7997f316
+20261209T162928,10_conformal_extension_metrics.csv,EXTENSION E1: symmetric split-conformal interval around SVR (calibrated on the fold-3 validation block),322,748192ea26284d6bcdf89f5d6f3cb5defd2e682e287621788774840d174d4947
+20261209T162928,10_conformal_calibration_curve.csv,nominal vs observed coverage of the conformal extension at several levels (locked test),297,62f949b55fd5cedec8a25a8e3e368a85507e2d5aefb659420e5d0bb28c0a8158
+20261209T162928,10_conformal_coverage_by_month.csv,monthly coverage of the conformal extension (drift check),141,19e5d827b32ca864109f0c267bbc3fd1dedad291170b4aaf4daae590c52d1781
+20261209T162928,07_test_predictions.csv,locked-test predictions incl. optional conformal bounds (extension E1),576937,076f38cea65950af2c4ccb929ba1fcd768516d9775c9df4bf25b08e5fb4ec215
+20261209T162928,figures/fig9_conformal_extension.png,extension E1: conformal band and calibration curve,488943,48cddeb9aa40122039a003ed4a660b66d816b04024682a5061f420e15a228a77
+20261209T162928,final_report.md,concise final report generated from this run's measured results,9384,120aa5ffb4d7ccf6e52162c13e6ed2131f2ac882dac8bb2a1df0db9ea8e6ea1a
+20261209T162928,01_input_validation_checks.csv,"validation table incl. design, final-model, comparison and reproducibility checks",6644,7f0c876f33503bb38f0b00965937e308bba39080d292912f4c97a3141628d21c
+20261209T162928,run_metadata.json,"seeds, package versions, input paths and hashes, config, SVR mode decision, boundaries, check summary",11869,9ee018ffe26222a82afa02aadb6060fbaed0445e882ab173a917c33caf12b6f6

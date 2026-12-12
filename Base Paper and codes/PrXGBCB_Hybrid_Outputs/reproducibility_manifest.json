@@ -1,0 +1,455 @@
+{
+ "run_id": "20261209T064303",
+ "mode": "RESEARCH",
+ "started": "2026-12-09T06:43:03",
+ "finished": "2026-12-09T06:46:19",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "scikit-learn": "1.6.1",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1",
+  "prophet": "1.5.0",
+  "cmdstanpy": "1.3.2",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.6.0",
+  "catboost": "1.2.10",
+  "optuna": "5.1.0"
+ },
+ "seed": 42,
+ "config": {
+  "horizon_hours": 1,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "obj1_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs",
+   "Outputs",
+   "."
+  ],
+  "lgbm_reference_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs_new1",
+   "Lightgbm_Outputs_new1"
+  ],
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/PrXGBCB_Hybrid_Outputs",
+  "mount_drive": true,
+  "expected_n_features": 126,
+  "seed": 42,
+  "n_jobs": 2,
+  "xgb_device": "cpu",
+  "catboost_task_type": "CPU",
+  "calibration_fold": 3,
+  "tuning_folds": [
+   1
+  ],
+  "min_calibration_rows": 600,
+  "mape_min_denominator": 1.0,
+  "allow_persistence_by_convention": false,
+  "reload_tolerance": 1e-06,
+  "worst_window_hours": 24,
+  "ramp_quantile": 0.9,
+  "final_fit_partition": "train",
+  "tuning_strategy": "optuna",
+  "n_trials_xgb": 5,
+  "n_trials_catboost": 5,
+  "max_estimators": 2000,
+  "early_stopping_rounds": 50,
+  "oof_folds": 6,
+  "oof_fold_days": 45,
+  "prophet_params": {
+   "changepoint_prior_scale": 0.05,
+   "seasonality_prior_scale": 10.0,
+   "interval_width": 0.8,
+   "uncertainty_samples": 0
+  },
+  "blend_weights": [
+   0.7,
+   0.3
+  ],
+  "include_lightgbm_benchmark": true,
+  "lightgbm_benchmark_mode": "auto",
+  "lightgbm_fallback_config": {
+   "fixed_params": {
+    "learning_rate": 0.07,
+    "min_child_samples": 120,
+    "subsample": 0.16,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0
+   },
+   "best_params": {
+    "num_leaves": 15,
+    "n_estimators": 300
+   }
+  },
+  "run_conformal_experiment": true,
+  "nominal_coverage": 0.8,
+  "use_checkpoints": true,
+  "code_version": "prxgbcb-obj21-v1",
+  "smoke": {
+   "n_trials_xgb": 3,
+   "n_trials_catboost": 3,
+   "max_estimators": 150,
+   "early_stopping_rounds": 20,
+   "oof_folds": 2,
+   "oof_fold_days": 30
+  }
+ },
+ "protocol_notes": [
+  "Optuna budget below the paper's 100 trials",
+  "Prophet univariate (ds, y only); XGBoost on the unchanged Objective 2.1 predictor matrix; CatBoost meta-learner on the two OOF base forecasts"
+ ],
+ "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+ "input_files": {
+  "full": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_full_rows.parquet",
+   "sha256": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb"
+  },
+  "elig": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_modeling_eligibility.csv",
+   "sha256": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba"
+  },
+  "manifest": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_output_manifest.csv",
+   "sha256": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44"
+  },
+  "subset": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset.parquet",
+   "sha256": "7076d32a41e1c3e9fee8973a2e9b08f54ec2409c2a9f223b65372c943c18a9c8"
+  },
+  "excluded": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset_excluded_rows.csv",
+   "sha256": "1e9bec85b332b1456d366632cb1ba9449ee2e172a5bbd2eae6936febb2a06508"
+  },
+  "decisions": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/level4_consensus_decisions.csv",
+   "sha256": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893"
+  },
+  "val21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_validation_summary.csv",
+   "sha256": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d"
+  },
+  "meta21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_reproducibility_metadata.json",
+   "sha256": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804"
+  },
+  "handoff": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_handoff_instructions.md",
+   "sha256": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "objective1_check_source": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/01_analysis_ready_dataset.parquet",
+ "lightgbm_reference_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs_new1",
+ "fingerprints": {
+  "feature_schema": "cbf14430f4d4bc2cfd78bf9a0683557e2041b789b6fa3605f5ca7f604bc8aea5",
+  "data": "6320374ebe1851ac3033cc298e09aedc02d6248c02886001c9ed9dff0830dc4f",
+  "prophet_config": "e37cce4842ee80897e484af02afc34db708e8f0b0c2943e4abec85d5651a0b51",
+  "xgboost_config": "fe3ca705677314d6cd4c10c052be72bb423c774bef453ceba7ff5e5f9caabb22",
+  "oof_set": "5397575cb5568c115575f1b17d3d46eff31fd68f7eb39c886a96838eb5b0fb80"
+ },
+ "n_predictors": 126,
+ "architecture": {
+  "prophet": {
+   "type": "univariate",
+   "train_columns": [
+    "ds",
+    "y"
+   ],
+   "predict_columns": [
+    "ds"
+   ],
+   "n_external_regressors": 0,
+   "holiday_frame": null
+  },
+  "xgboost": {
+   "type": "multivariate",
+   "n_predictors": 126,
+   "missing_values": "native (NaN preserved)"
+  },
+  "catboost_meta": {
+   "inputs": [
+    "Prophet",
+    "XGBoost"
+   ],
+   "training": "chronological out-of-fold base predictions",
+   "n_oof_rows": 6141
+  }
+ },
+ "boundaries": {
+  "final_fit_partition": "train",
+  "final_fit_rows": 12306,
+  "final_fit_end": "2025-01-11 05:00:00",
+  "calibration_start": "2025-01-11 05:00:00",
+  "calibration_end": "2025-03-13 20:00:00",
+  "locked_test_start": "2025-03-13 22:00:00",
+  "n_test": 2611,
+  "n_common": 2611,
+  "oof_bounds": [
+   [
+    "2024-04-16 05:00:00",
+    "2024-05-31 05:00:00"
+   ],
+   [
+    "2024-05-31 05:00:00",
+    "2024-07-15 05:00:00"
+   ],
+   [
+    "2024-07-15 05:00:00",
+    "2024-08-29 05:00:00"
+   ],
+   [
+    "2024-08-29 05:00:00",
+    "2024-10-13 05:00:00"
+   ],
+   [
+    "2024-10-13 05:00:00",
+    "2024-11-27 05:00:00"
+   ],
+   [
+    "2024-11-27 05:00:00",
+    "2025-01-11 05:00:00"
+   ]
+  ],
+  "tuning_folds": {
+   "1": {
+    "train": 9685,
+    "val": 1141
+   }
+  }
+ },
+ "persistence_features": [
+  "y__lag1"
+ ],
+ "frozen": {
+  "run_id": "20261209T064303",
+  "mode": "RESEARCH",
+  "features": [
+   "y__lag1",
+   "y__lag12",
+   "y__lag24",
+   "y__lag48",
+   "y__lag72",
+   "y__lag96",
+   "y__lag168",
+   "y__lag336",
+   "y__rstd24",
+   "y__riqr24",
+   "y__ewm_std12",
+   "y__ewm_std24",
+   "y__diff1",
+   "y__diff3",
+   "y__diff6",
+   "y__diff24",
+   "y__diff168",
+   "y__diff2nd",
+   "y__pct1",
+   "y__pct24",
+   "y__pct168",
+   "y__slope6",
+   "y__slope24",
+   "y__momentum24",
+   "y__levelchg12",
+   "y__maxabsstep6",
+   "wx_temperature__lag3",
+   "wx_temperature__lag12",
+   "wx_temperature__diff3",
+   "wx_temperature__diff24",
+   "wx_temperature__rstd12",
+   "wx_humidity__diff3",
+   "wx_humidity__diff24",
+   "wx_humidity__rstd12",
+   "wx_precipitation__lag3",
+   "wx_precipitation__diff3",
+   "wx_precipitation__rstd12",
+   "wx_cdd__sum24",
+   "wx_temp_x_weekend",
+   "wx_humidex__at_origin",
+   "cyc_hour_sin",
+   "cyc_hour_cos",
+   "cyc_dow_sin",
+   "cyc_dow_cos",
+   "cyc_doy_sin",
+   "seas_doy",
+   "seas_fourier_annual2_cos",
+   "seas_fourier_annual3_sin",
+   "seas_fourier_annual3_cos",
+   "seas_profile_how_expanding",
+   "seas_profile_how_4w",
+   "spec336__band_semi_daily",
+   "spec336__band_daily",
+   "spec336__total_power",
+   "cal_hour",
+   "cal_dow",
+   "cal_is_weekend",
+   "cal_is_jumuah",
+   "cal_peak_winter",
+   "cal_peak_summer",
+   "cal_peak_any",
+   "wx_cdd_x_weekend",
+   "y__paper_lag128",
+   "atto_temperature_2m__paper_std12",
+   "atto_temperature_2m__paper_ewmstd12",
+   "atto_temperature_2m__paper_minmax12",
+   "atto_temperature_2m__paper_skew12",
+   "atto_temperature_2m__paper_minmax24",
+   "atto_temperature_2m__paper_skew24",
+   "atto_temperature_2m__paper_lag128",
+   "atto_temperature_2m__paper_minmax128",
+   "atto_relative_humidity_2m__paper_std12",
+   "atto_relative_humidity_2m__paper_skew12",
+   "atto_relative_humidity_2m__paper_std24",
+   "atto_relative_humidity_2m__paper_skew128",
+   "atto_precipitation__paper_skew128",
+   "atto_wind_speed_10m__paper_skew12",
+   "atto_wind_speed_10m__paper_minmax24",
+   "atto_wind_speed_10m__paper_std128",
+   "atto_wind_speed_10m__paper_skew128",
+   "atto_wind_speed_10m__paper_kurt128",
+   "chak_temperature_2m__paper_kurt12",
+   "chak_temperature_2m__paper_minmax24",
+   "chak_temperature_2m__paper_minmax128",
+   "chak_relative_humidity_2m__paper_std12",
+   "chak_relative_humidity_2m__paper_p5012",
+   "chak_relative_humidity_2m__paper_minmax24",
+   "chak_relative_humidity_2m__paper_minmax128",
+   "chak_precipitation__paper_lag128",
+   "chak_precipitation__paper_mean128",
+   "chak_wind_speed_10m__paper_std24",
+   "isla_temperature_2m__paper_kurt12",
+   "isla_temperature_2m__paper_kurt128",
+   "isla_relative_humidity_2m__paper_minmax12",
+   "isla_relative_humidity_2m__paper_std128",
+   "isla_precipitation__paper_kurt24",
+   "isla_precipitation__paper_kurt128",
+   "isla_wind_speed_10m__paper_lag12",
+   "isla_wind_speed_10m__paper_skew12",
+   "isla_wind_speed_10m__paper_kurt12",
+   "isla_wind_speed_10m__paper_p5012",
+   "jehl_temperature_2m__paper_ewmstd12",
+   "jehl_temperature_2m__paper_skew12",
+   "jehl_temperature_2m__paper_kurt12",
+   "jehl_temperature_2m__paper_ewmstd24",
+   "jehl_temperature_2m__paper_skew24",
+   "jehl_temperature_2m__paper_skew128",
+   "jehl_relative_humidity_2m__paper_std12",
+   "jehl_relative_humidity_2m__paper_minmax24",
+   "jehl_wind_speed_10m__paper_kurt24",
+   "jehl_wind_speed_10m__paper_minmax128",
+   "jehl_wind_speed_10m__paper_kurt128",
+   "rawa_temperature_2m__paper_minmax12",
+   "rawa_temperature_2m__paper_skew12",
+   "rawa_temperature_2m__paper_kurt12",
+   "rawa_temperature_2m__paper_lag24",
+   "rawa_temperature_2m__paper_minmax24",
+   "rawa_temperature_2m__paper_lag128",
+   "rawa_temperature_2m__paper_ewmmean128",
+   "rawa_temperature_2m__paper_kurt128",
+   "rawa_relative_humidity_2m__paper_minmax12",
+   "rawa_relative_humidity_2m__paper_kurt12",
+   "rawa_relative_humidity_2m__paper_std24",
+   "rawa_wind_speed_10m__paper_lag12",
+   "rawa_wind_speed_10m__paper_kurt12",
+   "rawa_wind_speed_10m__paper_std24"
+  ],
+  "n_features": 126,
+  "feature_schema_sha256": "cbf14430f4d4bc2cfd78bf9a0683557e2041b789b6fa3605f5ca7f604bc8aea5",
+  "final_fit_partition": "train",
+  "final_fit_first_origin": "2023-08-03 07:00:00",
+  "final_fit_last_origin": "2025-01-11 03:00:00",
+  "final_fit_rows": 12306,
+  "final_fit_end": "2025-01-11 05:00:00",
+  "oof_bounds": [
+   [
+    "2024-04-16 05:00:00",
+    "2024-05-31 05:00:00"
+   ],
+   [
+    "2024-05-31 05:00:00",
+    "2024-07-15 05:00:00"
+   ],
+   [
+    "2024-07-15 05:00:00",
+    "2024-08-29 05:00:00"
+   ],
+   [
+    "2024-08-29 05:00:00",
+    "2024-10-13 05:00:00"
+   ],
+   [
+    "2024-10-13 05:00:00",
+    "2024-11-27 05:00:00"
+   ],
+   [
+    "2024-11-27 05:00:00",
+    "2025-01-11 05:00:00"
+   ]
+  ],
+  "prophet_params": {
+   "changepoint_prior_scale": 0.05,
+   "seasonality_prior_scale": 10.0,
+   "interval_width": 0.8,
+   "uncertainty_samples": 0
+  },
+  "xgboost": {
+   "params": {
+    "learning_rate": 0.025499563469782698,
+    "max_depth": 6,
+    "min_child_weight": 2.61865644471494,
+    "subsample": 0.812595880555661,
+    "colsample_bytree": 0.7940335484802736,
+    "gamma": 0.27931473670869644,
+    "reg_lambda": 2.801951008831375,
+    "reg_alpha": 2.616714025375317
+   },
+   "n_estimators": 965,
+   "val_rmse": 32.79490413766613,
+   "fold_rmse": [
+    32.79490413766613
+   ],
+   "fold_best_iteration": [
+    965
+   ],
+   "is_paper_config": false
+  },
+  "catboost_meta": {
+   "params": {
+    "iterations": 711,
+    "depth": 4,
+    "learning_rate": 0.2526878207508456
+   },
+   "val_rmse_last_oof_block": 33.44903455050287,
+   "is_paper_config": false
+  },
+  "meta_features": [
+   "Prophet",
+   "XGBoost"
+  ],
+  "blend_weights": [
+   0.7,
+   0.3
+  ],
+  "lightgbm_reference": "reloaded frozen P50 booster (read-only, sha256 verified): /content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs_new1/models/lightgbm_quantile_P50.txt",
+  "conformal": {
+   "enabled": true,
+   "q_hat": 50.10874500629666,
+   "n": 1480,
+   "k": 1185,
+   "alpha": 0.19999999999999996,
+   "score": "|y - y_hat_hybrid|"
+  },
+  "model_sha256": {
+   "prophet": "5cbaab9cc02050263eeed8109499088eb559d3342e4934443f569d86980cdb1e",
+   "xgboost": "678dd0033870a815575de59e6d27378083c4e1c834f471cced6ef944f08ffe47",
+   "catboost_meta": "3016602bcfafc37dead24bffbf39937c219dd5971298e5f2d10a1daf0bafe30f"
+  }
+ },
+ "checks_summary": {
+  "PASS": 48
+ },
+ "test_rows_outside_meta_training_range": 0.0
+}

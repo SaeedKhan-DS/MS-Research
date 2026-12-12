@@ -1,0 +1,54 @@
+run_id,file,description,bytes,sha256
+20261209T135442,tables/02_chronological_splits.csv,chronological boundaries and row counts of every split,800,d4efc1bf96b76b69c6d8c5e1bc4a2034f0e25bfafeffd0ce3f4502d9c6892ddd
+20261209T135442,tables/03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261209T135442,tables/04_hyperparameter_tuning_by_fold.csv,"GRU search: pinball loss per configuration, fold and quantile (+ early-stopped epoch counts)",3102,4bcdf4cbef3a0e49f4c77bf778004c369efc50a3e98d9e20e716bbffe194ed48
+20261209T135442,tables/04_hyperparameter_tuning_summary.csv,"GRU search summary (mean over folds), ranked; rank 1 = selected configuration",1481,f34eefd54d01d87664249a9f2d10f6fe19ed0f4e908830eeaf4aecf2764c20c0
+20261209T135442,figures/fig15_lookback_search.png,stage-A lookback search: mean tuning pinball loss per lookback,77520,0edf7c78fa3438195c4b1abda9188cf97f173cec457c5f8efcec55dbe218be18
+20261209T135442,tables/13_training_history.csv,per-epoch training loss and chronological hold-out loss (scaled-target pinball) for the three quantile GRUs,9181,0c178421e0135a766d5241c5d70189ad6d9072ca88868d27912e4c460c4f0ec0
+20261209T135442,tables/13_training_metadata.csv,"selected epochs, sample sizes and training time per quantile model",212,1cc9873f95c52cf3514b68d15cb782172f5f6bc4b7758399f34a0b8b981c7c50
+20261209T135442,tables/05_calibration_report.csv,split-conformal calibration report (GRU),865,9898420f1a7036b302a2234c3f87750d09bffd5f81fa5ac21d60ae7ec4d6593a
+20261209T135442,models/gru_quantile_P10.keras,"GRU quantile model P10 (tau=0.1), Keras format",501873,9b20b526659f1ae749d0111538e10356581750825e8fc4af224e37c1006460ef
+20261209T135442,models/gru_quantile_P50.keras,"GRU quantile model P50 (tau=0.5), Keras format",501873,55d2aae3a2ae91a975bff2dd26784b503dc8be038a4c0f3ada290efb60dc4548
+20261209T135442,models/gru_quantile_P90.keras,"GRU quantile model P90 (tau=0.9), Keras format",501873,eee96a878175a92fc180a17eee5a5dfb1d02818523133aaf1a2202d7a5bf6271
+20261209T135442,models/feature_scaler.joblib,StandardScaler for the predictors (fitted on the final-training block only),3639,2a45115891ed7a1c522631cecaddb7142a49fee7a9fc653ac96911089b134b85
+20261209T135442,models/target_scaler.joblib,StandardScaler for the target (fitted on the final-training block only),623,8f29b473c7b0c72a6725128792a20ed8a705f7750f9d419d265dc2db42f61731
+20261209T135442,models/imputation_parameters.joblib,causal imputation parameters: training-block medians and forward-fill limit,4756,a3e5918c6bcfe5a16cff79b0e1d246d44c7ea8be7f5950d18041930bb4e1e1e7
+20261209T135442,models/selected_features.txt,exact ordered predictor list used by all three GRU models (same order as LightGBM),3214,8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6
+20261209T135442,models/gru_architecture_summary.txt,Keras summary of the selected GRU architecture,2276,f6b26e10d8cefab7987cc07d13b1441bd263398158e9c84c4956cae0c23b7a7f
+20261209T135442,metadata/frozen_model_and_calibration_config.json,"frozen models' configuration, boundaries, feature schema, scalers and conformal adjustment (fixed BEFORE test evaluation)",5361,369293d189845f49dddc66f731624cdf511d4d34ef14f9e464f58e5aff80b7df
+20261209T135442,metadata/selected_hyperparameters.json,selected GRU hyper-parameters and selection rule,438,a5507c3e9815bf458719d83f6fe44ace9025bba0c259866cca0081c1d409e1ca
+20261209T135442,tables/06_test_predictions.csv,GRU locked-test predictions in the SAME schema as the LightGBM 06_test_predictions.csv (merge on target_time),566386,b81f3ece1fea3109df67dc4cef8a27cc0c89938991a1823aabf63bd2a758df62
+20261209T135442,tables/07_point_metrics.csv,"point-forecast metrics: GRU P50 vs baselines (common and own-availability sets); schema = LightGBM 07 + Bias, R2",1249,f872671afc2caef5d488c26ff8de2d91e02572c4041ee2702108dfd2f65c00c0
+20261209T135442,tables/08_probabilistic_interval_metrics.csv,"nominal-80% interval metrics, GRU uncalibrated vs conformal",644,66dfbcae1dc20c5891568d1ce2cda51a01dc8ff9dea1982efc7d38a35b685e8c
+20261209T135442,tables/08_pinball_loss_and_quantile_calibration.csv,pinball loss and observed quantile frequencies for P10/P50/P90 (after ordering),206,563f546d9ae88a555b2c021c1c7557f80216b053d28988c0f03c02840df25578
+20261209T135442,tables/08_conformal_calibration_curve.csv,nominal vs observed coverage for GRU CQR intervals at 50/60/70/80/90% (locked test),423,f98498bea9cfe4b4ad2e9e16d9411a00cbd115afbd45a8eb02d0d4c4ff5edf25
+20261209T135442,tables/09_model_evaluation_summary.csv,concise GRU evaluation summary (point on common set; interval methods),1353,e9d1a62b02fe98ddcb16e9309b24c74191dabce2e44ff54ac0f7b94c354e75d5
+20261209T135442,tables/12_comparison_point_metrics.csv,GRU P50 vs LightGBM P50 vs baselines (point metrics; common timestamps = primary),1542,2a8c7ca28ce5ae22486c48460603d9fd23ccee8c7ab2757c298d02c5d5fed96f
+20261209T135442,tables/12_comparison_interval_metrics.csv,"80% interval metrics: GRU and LightGBM, uncalibrated and conformal (common timestamps)",701,5035e9614d234679bd3a5c3d915592e1efa91f1d9907a3fad0945a6471f29202
+20261209T135442,tables/12_comparison_pinball_quantile_calibration.csv,"pinball loss and quantile reliability, GRU vs LightGBM (common timestamps)",372,778016208ca287870ae080baac2e6d88a6382129630d52a818fd446b328c4a98
+20261209T135442,tables/12_comparison_paired_differences.csv,paired GRU-minus-LightGBM loss differences with moving-block bootstrap 95% intervals (descriptive),419,19e7819c66216668d28917157aa130fdb2c5309d87714875caa4d6152341c30d
+20261209T135442,tables/10_error_by_hour.csv,GRU P50 error by target hour (descriptive),1054,14d899181799dd44f944341acafd1162f716147d8626a1fb9be12c443ac1fb6a
+20261209T135442,tables/10_error_by_day_of_week.csv,"GRU P50 error by target day of week, 0=Monday (descriptive)",309,c9f57ed965e90dfee01e01aa557fddfbb2888139f15ac8aacc8b9d3c080706fb
+20261209T135442,tables/10_coverage_and_error_by_month.csv,monthly GRU P50 MAE and conformal coverage (descriptive drift check),227,f401cc018db5598a6198bcd9159e5a29963d8d0bc0a89d35a7522385cb469da2
+20261209T135442,figures/fig01_actual_vs_gru_p50_trace.png,forecast trace: actual vs GRU P50 (central 168 h of the locked test),461604,f707706d287ca93dc559ff7793532baf86484540a470ae7c392be6652c367241
+20261209T135442,figures/fig02_gru_p50_conformal_interval.png,"forecast trace: actual, GRU P50 and conformal 80% interval",522620,30ffca423017d209f1c70264855657cc74a3149ed502fb560856da667818e407
+20261209T135442,figures/fig03_quantile_calibration_curve.png,quantile reliability diagram for P10/P50/P90,148478,0c757a21ac790c95df6ef311afed4b6b6ff8109e9eafa804025be2727aff882e
+20261209T135442,figures/fig04_interval_calibration_curve.png,nominal vs observed coverage at 50-90% (GRU CQR) and uncalibrated 80% point,138442,5e2d1fc5baffa65aa8058c9b7d35842c2bb1af165da5779e2794fc835d5d1e06
+20261209T135442,figures/fig05_residual_distribution.png,residual histogram and residuals over time,259990,8f92c00f836fba58acea42160d7a33ccb7a92ae0609628f25a1fc60213ad5d5d
+20261209T135442,figures/fig06_actual_vs_predicted_scatter.png,actual vs GRU P50 scatter,343117,0ad99add824896728aeb47e5220785ce5f3c6237db75c0f855b3a1c60ba380f5
+20261209T135442,figures/fig07_error_by_hour.png,MAE and bias by target hour,110319,e97d8dd3e35c72281854ab9abc056a2351b6cf84e30b8c2b163ffa702f13ec68
+20261209T135442,figures/fig08_error_by_day_of_week.png,MAE by target day of week,62575,0ff59857723efc6167721aa2e69b013dcaad6283c705243a8b75fb8ead0e672d
+20261209T135442,figures/fig09_error_by_month.png,monthly MAE and conformal coverage,112719,c84704cebe78ad1d6f4b3092df7f09621109ac215c4a30867dba31388285ef0c
+20261209T135442,figures/fig10_rolling_error.png,rolling 168 h MAE: GRU (and LightGBM / seasonal naive 168),234817,5c836903881e738c42a1b0755e89330a0e777032ff9683045062fbe2bab8b8a6
+20261209T135442,figures/fig11_worst_24h.png,worst contiguous 24-hour GRU test period,344284,1dc4b1c771756795874fb524b2882ba93fea85e4dbac650817463d3e742c8206
+20261209T135442,tables/10_worst_24h_period.csv,rows of the worst 24 h window (GRU),2982,dcb783210482178598f3e3a47663afaee89514345a9589a75fe7689c9bba1440
+20261209T135442,figures/fig12_model_vs_baseline_comparison.png,"GRU vs baselines (and LightGBM when available): MAE, RMSE, WAPE on common timestamps",155145,2bd59bc62753dc19d861a8ec945759ffd4a0329903d335d7cfe3441bc3b79810
+20261209T135442,figures/fig13_training_validation_loss.png,training and hold-out loss curves of the epoch-selection runs,257294,e4681e1356129426f1abeb26332cd6c0fd940d9ed0a558f3564125ffc694d7f1
+20261209T135442,figures/fig14_residual_autocorrelation.png,residual autocorrelation function,83057,d59a831c5eab0147c07429e2993f9edb1d3fcc796e763818a939f128d361908d
+20261209T135442,tables/10_residual_acf.csv,residual autocorrelation of GRU P50 on the hourly test grid,3886,9a13e6641750e45f8622fc2c09d8a095ad671e4c3023f5e7210d26a175348008
+20261209T135442,tables/11_permutation_importance_P50_calibration_block.csv,post-hoc permutation importance of the GRU P50 model on the calibration block (not locked test; no model change),13447,bbf5ee0959e49d78044373a063efd55c384e1ef5a8b1156154d7f46a33027cc4
+20261209T135442,figures/fig16_permutation_importance.png,permutation importance of the GRU P50 model (calibration block),154952,fd5e892887c7c169a3f02363444b91bec093bdf2c237b2dcd360018b5f9cc6e0
+20261209T135442,reports/GRU_research_report.md,comprehensive Markdown research report generated from this run's measured results,12397,9082b810217cfe86989135563a6e180df8aa48795b05e0611add7117e3b7391c
+20261209T135442,tables/01_input_validation_checks.csv,"validation table incl. design, comparability, reproducibility and integrity checks",6728,b95cfa3a940efefa8b961400188e38f5ecebedf9ca1521b948a7885ffaa6dfca
+20261209T135442,metadata/run_metadata.json,"seeds, package versions, input paths and hashes, config, boundaries, training metadata, check summary",14842,bc558f1d60f094a0423d5f48320e9d6e42cf4b2bb1400b8c4922c8e87a60a336
+20261209T135442,metadata/package_versions.txt,versions of the packages used,138,b6c27b3f97d2b10d98e933a3d43c1118dd42049d7f8c8ce49b8864c5ac99f6bc

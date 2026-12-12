@@ -1,0 +1,705 @@
+feature,family,decision,decision_reason,redundant_with,method_points,n_methods_supporting
+y__lag1,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__lag2,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__lag3,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__lag6,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__lag12,autoregressive,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+y__lag23,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag24',y__lag24,6.0,3.0
+y__lag24,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__lag25,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag24',y__lag24,3.0,2.0
+y__lag47,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag48',y__lag48,5.0,3.0
+y__lag48,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+y__lag49,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag48',y__lag48,5.0,3.0
+y__lag71,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag72',y__lag72,5.0,3.0
+y__lag72,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+y__lag73,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag72',y__lag72,5.0,3.0
+y__lag96,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__lag167,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag168',y__lag168,6.0,3.0
+y__lag168,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__lag169,autoregressive,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag168',y__lag168,3.0,2.0
+y__lag336,autoregressive,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+y__rmean6,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__rmean12,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__rmean24,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__rmean48,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__rmean72,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,2.0,2.0
+y__rmean128,smoothing,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+y__rmean168,smoothing,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+y__rstd12,smoothing,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+y__rmedian12,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,3.0,2.0
+y__rstd24,smoothing,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+y__rmedian24,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__rstd128,smoothing,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+y__rmedian128,smoothing,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+y__rstd168,smoothing,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+y__rmedian168,smoothing,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+y__riqr24,smoothing,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+y__riqr168,smoothing,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+y__ewm_mean12,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__ewm_std12,smoothing,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+y__ewm_mean24,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,4.0,2.0
+y__ewm_std24,smoothing,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+y__ewm_mean128,smoothing,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'y__lag1',y__lag1,3.0,2.0
+y__ewm_std128,smoothing,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+y__diff1,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__diff3,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__diff6,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+y__diff24,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__diff168,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__diff2nd,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+y__pct1,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,6.0,3.0
+y__pct24,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+y__pct168,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+y__slope6,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+y__slope24,trend_inertia,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+y__momentum24,trend_inertia,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+y__levelchg12,trend_inertia,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+y__maxabsstep6,trend_inertia,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+y__cv24,trend_inertia,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__mean_at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__lag1,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_temperature__lag3,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+wx_temperature__lag6,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,3.0,2.0
+wx_temperature__lag12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+wx_temperature__lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__diff3,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_temperature__diff24,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+wx_temperature__rmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__rstd12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_temperature__rmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__rstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__rmean128,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,4.0,2.0
+wx_temperature__rstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temperature__spread_at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_temperature_2m__at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__mean_at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_humidity__lag1,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_humidity__lag3,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__lag6,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_humidity__lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__diff3,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_humidity__diff24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+wx_humidity__rmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__rstd12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_humidity__rmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__rstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_humidity__rmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_humidity__rstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__mean_at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__lag1,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_precipitation__lag3,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+wx_precipitation__lag6,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_precipitation__lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_precipitation__diff3,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_precipitation__diff24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__rmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__rstd12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_precipitation__rmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__rstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__rmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_precipitation__rstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__mean_at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_wind__lag1,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__lag3,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__lag6,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__lag24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+wx_wind__diff3,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_wind__diff24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_wind__rmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__rstd12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+wx_wind__rmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_wind__rstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_wind__rmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_wind__rstd128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_cdd__at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_hdd__at_origin,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_cdd__sum24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_hdd__sum24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_temp_sq__at_origin,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_temp_x_weekend,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+wx_temp_x_summer,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+wx_temp_x_winter,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+wx_humidex__at_origin,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+wx_humidex__lag24,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'wx_humidex__at_origin',wx_humidex__at_origin,2.0,2.0
+cyc_hour_sin,cyclical,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+cyc_hour_cos,cyclical,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+cyc_dow_sin,cyclical,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+cyc_dow_cos,cyclical,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+cyc_doy_sin,cyclical,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+cyc_doy_cos,cyclical,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+cyc_month_sin,cyclical,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+cyc_month_cos,cyclical,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+seas_month,seasonal,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+seas_doy,seasonal,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+seas_weekofyear,seasonal,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+seas_season_code,seasonal,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+seas_fourier_annual2_sin,seasonal,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+seas_fourier_annual2_cos,seasonal,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+seas_fourier_annual3_sin,seasonal,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+seas_fourier_annual3_cos,seasonal,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+seas_profile_how_expanding,seasonal,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+seas_profile_how_4w,seasonal,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+spec336__band_semi_daily,frequency_domain,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+spec336__band_daily,frequency_domain,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+spec336__band_weekly,frequency_domain,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+spec336__dom_period_h,frequency_domain,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+spec336__entropy,frequency_domain,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+spec336__total_power,frequency_domain,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+cal_hour,calendar,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+cal_dow,calendar,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+cal_is_weekend,calendar,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+cal_is_jumuah,calendar,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+cal_is_month_start,calendar,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+cal_is_month_end,calendar,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+cal_peak_winter,calendar,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+cal_peak_spring,calendar,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+cal_peak_summer,calendar,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+cal_peak_autumn,calendar,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+cal_peak_any,calendar,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+wx_cdd_x_weekend,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+y__paper_lag128,autoregressive,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_temperature_2m__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_mean12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_temperature_2m__paper_std12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+atto_temperature_2m__paper_ewmmean12,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+atto_temperature_2m__paper_ewmstd12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+atto_temperature_2m__paper_minmax12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_temperature_2m__paper_skew12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_temperature_2m__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_p5012,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,3.0,2.0
+atto_temperature_2m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_temperature_2m__paper_mean24,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+atto_temperature_2m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_temperature_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+atto_temperature_2m__paper_skew24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+atto_temperature_2m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_temperature_2m__paper_p5024,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_temperature_2m__paper_lag128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+atto_temperature_2m__paper_mean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_temperature_2m__paper_ewmmean128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_temperature_2m__paper_ewmstd128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_minmax128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_temperature_2m__paper_skew128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_temperature_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_temperature_2m__paper_p50128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_mean12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_relative_humidity_2m__paper_std12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+atto_relative_humidity_2m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_ewmstd12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_relative_humidity_2m__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_skew12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_relative_humidity_2m__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_std24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+atto_relative_humidity_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_relative_humidity_2m__paper_minmax128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_relative_humidity_2m__paper_skew128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+atto_relative_humidity_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_relative_humidity_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_precipitation__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_ewmstd12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_precipitation__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_kurt12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_minmax24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_std128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_precipitation__paper_minmax128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_precipitation__paper_skew128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+atto_precipitation__paper_kurt128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_precipitation__paper_p50128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_ewmstd12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_wind_speed_10m__paper_minmax12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_skew12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_wind_speed_10m__paper_kurt12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_mean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_ewmstd24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_wind_speed_10m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_wind_speed_10m__paper_skew24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_wind_speed_10m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+atto_wind_speed_10m__paper_p5024,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+atto_wind_speed_10m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_std128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+atto_wind_speed_10m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+atto_wind_speed_10m__paper_skew128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+atto_wind_speed_10m__paper_kurt128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+atto_wind_speed_10m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_std12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_minmax12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+chak_temperature_2m__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+chak_temperature_2m__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_p5024,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_ewmstd128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_minmax128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+chak_temperature_2m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_temperature_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_temperature_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_std12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+chak_relative_humidity_2m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_ewmstd12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_p5012,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+chak_relative_humidity_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_mean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+chak_relative_humidity_2m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_kurt24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+chak_relative_humidity_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_mean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_std128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_relative_humidity_2m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_minmax128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+chak_relative_humidity_2m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_relative_humidity_2m__paper_kurt128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+chak_relative_humidity_2m__paper_p50128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_minmax12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_kurt12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_lag24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+chak_precipitation__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_lag128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+chak_precipitation__paper_mean128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+chak_precipitation__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_precipitation__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_precipitation__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_minmax12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_lag24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+chak_wind_speed_10m__paper_mean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_std24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+chak_wind_speed_10m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_minmax24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_p5024,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+chak_wind_speed_10m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+chak_wind_speed_10m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_kurt128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+chak_wind_speed_10m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_ewmstd12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_minmax12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_temperature_2m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_temperature_2m__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_mean24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_temperature_2m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_minmax24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_mean128,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+isla_temperature_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_temperature_2m__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_ewmstd128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_minmax128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_temperature_2m__paper_kurt128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_temperature_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_std12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_minmax12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_relative_humidity_2m__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_kurt12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_relative_humidity_2m__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_mean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_ewmmean24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_relative_humidity_2m__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_minmax24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_std128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+isla_relative_humidity_2m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_relative_humidity_2m__paper_kurt128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_relative_humidity_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_precipitation__paper_ewmmean12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_precipitation__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_kurt12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_std24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_precipitation__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_minmax24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_precipitation__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_kurt24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_precipitation__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_mean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_precipitation__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_precipitation__paper_ewmstd128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_precipitation__paper_minmax128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_precipitation__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_precipitation__paper_kurt128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_precipitation__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_lag12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_wind_speed_10m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_ewmstd12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_skew12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_wind_speed_10m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_wind_speed_10m__paper_p5012,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+isla_wind_speed_10m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_skew24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+isla_wind_speed_10m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+isla_wind_speed_10m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_kurt128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+isla_wind_speed_10m__paper_p50128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_mean12,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+jehl_temperature_2m__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_temperature_2m__paper_ewmmean12,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,3.0,2.0
+jehl_temperature_2m__paper_ewmstd12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+jehl_temperature_2m__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_skew12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,5.0,3.0
+jehl_temperature_2m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+jehl_temperature_2m__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_mean24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_temperature_2m__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_ewmmean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_ewmstd24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+jehl_temperature_2m__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_skew24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+jehl_temperature_2m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_p5024,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+jehl_temperature_2m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_mean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_temperature_2m__paper_minmax128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_temperature_2m__paper_skew128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,3.0
+jehl_temperature_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_temperature_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_std12,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,3.0
+jehl_relative_humidity_2m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_minmax12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_relative_humidity_2m__paper_skew12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_relative_humidity_2m__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+jehl_relative_humidity_2m__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_p5024,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_ewmmean128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_relative_humidity_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_relative_humidity_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_lag12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_precipitation__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_kurt12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_p5012,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_precipitation__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_std24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_precipitation__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_precipitation__paper_minmax24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_kurt24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_precipitation__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_ewmstd128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_precipitation__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_precipitation__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_precipitation__paper_kurt128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_ewmstd12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_wind_speed_10m__paper_minmax12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_wind_speed_10m__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_kurt12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_wind_speed_10m__paper_p5012,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_wind_speed_10m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_wind_speed_10m__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_kurt24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+jehl_wind_speed_10m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_lag128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+jehl_wind_speed_10m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_ewmmean128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+jehl_wind_speed_10m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_minmax128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+jehl_wind_speed_10m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+jehl_wind_speed_10m__paper_kurt128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+jehl_wind_speed_10m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_lag12,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'wx_temperature__lag12',wx_temperature__lag12,2.0,2.0
+rawa_temperature_2m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+rawa_temperature_2m__paper_ewmmean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_ewmstd12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_minmax12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_skew12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+rawa_temperature_2m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_p5012,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,2.0,2.0
+rawa_temperature_2m__paper_lag24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_mean24,meteorological,EXCLUDE_REDUNDANT,near-duplicate information (|r|>0.98) of better-supported 'rawa_temperature_2m__paper_ewmmean128',rawa_temperature_2m__paper_ewmmean128,3.0,2.0
+rawa_temperature_2m__paper_std24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_minmax24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_kurt24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_lag128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_std128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_temperature_2m__paper_ewmmean128,meteorological,RETAIN_STRONG,supported by ≥2 independent methods with ≥4 points,,4.0,2.0
+rawa_temperature_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_temperature_2m__paper_kurt128,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_temperature_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+rawa_relative_humidity_2m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_minmax12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_relative_humidity_2m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_relative_humidity_2m__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_std24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_relative_humidity_2m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_lag128,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+rawa_relative_humidity_2m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_std128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_minmax128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_skew128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_relative_humidity_2m__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_relative_humidity_2m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_lag12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_mean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_std12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_skew12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_kurt12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_lag24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_mean24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_std24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_ewmstd24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_minmax24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_skew24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_std128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_precipitation__paper_minmax128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_kurt128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_precipitation__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_lag12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_wind_speed_10m__paper_mean12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_wind_speed_10m__paper_std12,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+rawa_wind_speed_10m__paper_ewmmean12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_ewmstd12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_minmax12,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_skew12,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_wind_speed_10m__paper_kurt12,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,2.0,2.0
+rawa_wind_speed_10m__paper_p5012,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_lag24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_mean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_std24,meteorological,RETAIN_COMPLEMENTARY,repeated support from ≥2 methods without top rank everywhere,,3.0,2.0
+rawa_wind_speed_10m__paper_ewmmean24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_ewmstd24,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_minmax24,meteorological,CONDITIONAL,single-method support only; evidence conflicts,,2.0,1.0
+rawa_wind_speed_10m__paper_skew24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_wind_speed_10m__paper_kurt24,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_wind_speed_10m__paper_p5024,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_lag128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_mean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_std128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_ewmmean128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_ewmstd128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_minmax128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_skew128,meteorological,INSUFFICIENT_EVIDENCE,weak support,,1.0,1.0
+rawa_wind_speed_10m__paper_kurt128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0
+rawa_wind_speed_10m__paper_p50128,meteorological,EXCLUDE_NO_EVIDENCE,no method supports the feature,,0.0,0.0

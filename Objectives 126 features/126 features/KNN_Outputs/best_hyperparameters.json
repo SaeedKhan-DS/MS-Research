@@ -1,0 +1,23 @@
+{
+ "n_neighbors": 30,
+ "weights": "distance",
+ "p": 1.0,
+ "metric": "minkowski",
+ "algorithm": "brute",
+ "leaf_size": 30,
+ "p_name": "Manhattan (p=1)",
+ "selection_rule": "lowest mean RMSE among configurations within 0.5% of the best mean tuning MAE (folds [1, 2])",
+ "mean_tuning_MAE": 69.15979321536913,
+ "mean_tuning_RMSE": 87.01202831283297,
+ "grid_extended": false,
+ "k_values_searched": [
+  3,
+  5,
+  7,
+  10,
+  15,
+  20,
+  30,
+  50
+ ]
+}

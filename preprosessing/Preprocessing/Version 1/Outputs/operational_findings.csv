@@ -1,0 +1,8 @@
+finding,evidence_class,evidence
+Suspected-shedding hours exist,plausible,"196 hours flagged by rule (demand < typical hour-of-week level by >20%, 1–12 h runs)"
+Time-of-day concentration of suspected events,unresolved,peak hour 12; peak share 2.20% vs mean 1.13%
+Suspected share on Holiday vs non-Holiday,unresolved,14.58% vs 0.74% (confounded; overlapping effects)
+Suspected events vs temperature,unresolved,mean T during suspected hours 28.0 vs 22.2 otherwise (could reflect heat-driven grid stress OR heat-driven mis-flagging)
+Are suspected drops ACTUAL load shedding?,unresolved,"no interruption/feeder logs in the data; drops equally consistent with outages, telemetry loss or genuine demand dips"
+Relationship between missing timestamps and operational events,unresolved,0% of candidate drops lie within ±3 h of a missing timestamp
+Recorded shedding / delivered-load comparison,unresolved,"NOT POSSIBLE: no operational column. Need IESCO interruption logs (start/end, feeder, MW curtailed) or a delivered-vs-demanded load pair"

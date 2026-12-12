@@ -1,0 +1,12 @@
+item,value
+eligible test forecast origins (after 70/15/15 split),2459
+forecasts generated,2459
+eligible targets WITHOUT a forecast,0
+duplicate forecast targets,0
+first forecast origin,2025-03-20 06:00:00
+last forecast origin,2025-06-30 16:00:00
+first target timestamp,2025-03-20 07:00:00
+last target timestamp,2025-06-30 17:00:00
+hourly slots in the test span,2459
+"hourly slots without a forecast (excluded upstream, not omitted here)",0
+forecast target - origin == 1 h for all rows,True

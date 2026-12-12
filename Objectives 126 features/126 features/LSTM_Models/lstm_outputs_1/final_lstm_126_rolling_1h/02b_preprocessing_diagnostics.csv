@@ -1,0 +1,4 @@
+block,rows,share_raw_NaN_cells,share_clipped_cells
+train,11478,0.0,4.2178688284281595e-05
+validation,2459,0.0,6.455069488823047e-06
+test,2459,0.0,3.550288218852676e-05

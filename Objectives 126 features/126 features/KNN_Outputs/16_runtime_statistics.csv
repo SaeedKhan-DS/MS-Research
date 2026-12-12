@@ -1,0 +1,10 @@
+stage,seconds,n_train,n_features,n_rows,repeats,individual,note
+algorithm_benchmark,20.23251853299996,,,,,,
+hyperparameter_tuning,204.90221875500004,,,,,,
+tuning_audit_full_pipelines,212.761527506,,,,,,
+final_fit,0.19730692300004193,12306.0,126.0,,,,single fit on the final-training block (KNN 'training' = storing/indexing the data)
+calibration_predict,3.022892342999967,,,1480.0,,,
+permutation_importance_individual,1673.064910856,,,,4.0,True,
+family_ablation,20.66792039899974,,,,,,
+locked_test_predict,6.49595410899974,,,2611.0,,,2611 rows; 2.488 ms/row
+total_notebook_runtime_so_far,2249.316137061,,,,,,wall-clock since the configuration cell

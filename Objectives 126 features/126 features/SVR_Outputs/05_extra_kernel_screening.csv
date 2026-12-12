@@ -1,0 +1,4 @@
+config_id,kernel,family,C,epsilon,gamma,degree,coef0,n_folds,mean_metric,mean_MAE,mean_RMSE,total_fit_seconds,n_not_converged
+family=exact|kernel=rbf|C=1|epsilon=0.01|gamma=scale,rbf,exact,1,0.01,scale,,,2,45.078699175665285,45.078699175665285,59.93299115756312,69.84372362100004,0
+family=exact|kernel=linear|C=1|epsilon=0.1,linear,exact,1,0.1,,,,2,24.187002181404434,24.187002181404434,34.12862513789118,177.33665402399993,2
+family=exact|kernel=poly|C=1|epsilon=0.1|gamma=scale|degree=2|coef0=1.0,poly,exact,1,0.1,scale,2.0,1.0,2,38.72312393187073,38.72312393187073,50.7439909712523,17.140171519999967,0

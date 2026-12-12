@@ -1,0 +1,2 @@
+n,MAE,RMSE,WAPE_pct,MAPE_pct,n_mape,n_mape_excluded,bias_pred_minus_actual,median_error_pred_minus_actual,mean_residual_actual_minus_pred,predict_seconds,predict_ms_per_row,fit_seconds
+2611,127.69411787031123,164.5854896160839,7.794516168191423,8.222339480845735,2611,0,55.09640135041123,45.96869034997053,-55.09640135041123,6.49595410899974,2.4879180808118497,0.19730692300004193

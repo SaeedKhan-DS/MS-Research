@@ -1,0 +1,13 @@
+configuration,fold,max_abs_diff
+"k=10, distance, p=1",1,0.0
+"k=10, distance, p=1",2,0.0
+"k=30, distance, p=1",1,0.0
+"k=30, distance, p=1",2,0.0
+"k=10, distance, p=1.5",1,0.0
+"k=10, distance, p=1.5",2,0.0
+"k=10, distance, p=2",1,0.0
+"k=10, distance, p=2",2,0.0
+"k=10, uniform, p=2",1,0.0
+"k=10, uniform, p=2",2,0.0
+"k=10, distance, p=3",1,0.0
+"k=10, distance, p=3",2,0.0

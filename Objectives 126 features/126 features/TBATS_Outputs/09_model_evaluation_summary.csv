@@ -1,0 +1,9 @@
+name,n,MAE,RMSE,WAPE_pct,MAPE_pct,n_mape,n_mape_excluded,kind,method,evaluation_set,q_hat,nominal_coverage,observed_coverage,mean_width,winkler,width_over_range,frac_below,frac_above,width_over_range_definition
+TBATS,2611,82.04434214711793,111.0578499142576,5.008029829720309,5.0428882900536385,2611.0,0.0,point,,,,,,,,,,,
+persistence,2611,56.1749265921103,76.49594736159463,3.428947087553915,3.6635887672527,2611.0,0.0,point,,,,,,,,,,,
+seasonal_naive_24,2611,107.71186007889699,148.5384638620988,6.574788634693503,6.829741932578129,2611.0,0.0,point,,,,,,,,,,,
+seasonal_naive_168,2611,209.41530703408654,274.1541553239036,12.782820569712904,12.4647010781808,2611.0,0.0,point,,,,,,,,,,,
+TBATS,2611,,,,,,,interval,conformal_abs_residual_80,common,60.28194956900529,0.8,0.49138261202604366,120.5638991380106,500.71617337755583,0.0537751557261421,0.22903102259670624,0.2795863653772501,mean width / (max actual - min actual) over all locked-test rows
+TBATS,2611,,,,,,,interval,conformal_abs_residual_80,own_available,60.28194956900529,0.8,0.49138261202604366,120.5638991380106,500.71617337755583,0.0537751557261421,0.22903102259670624,0.2795863653772501,mean width / (max actual - min actual) over all locked-test rows
+TBATS,2611,,,,,,,interval,native_gaussian_80 (reference),common,,0.8,0.4856376867100728,125.04247556211206,478.5163123832382,0.05577273664679396,0.2313289927230946,0.2830333205668326,mean width / (max actual - min actual) over all locked-test rows
+TBATS,2611,,,,,,,interval,native_gaussian_80 (reference),own_available,,0.8,0.4856376867100728,125.04247556211206,478.5163123832382,0.05577273664679396,0.2313289927230946,0.2830333205668326,mean width / (max actual - min actual) over all locked-test rows

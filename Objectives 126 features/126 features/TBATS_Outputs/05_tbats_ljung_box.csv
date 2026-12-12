@@ -1,0 +1,7 @@
+lag,lb_stat,lb_pvalue,residuals
+24,572.181137479094,1.5480789079272758e-105,"in-sample (fit segment, after burn-in)"
+48,1026.6023680431626,1.0521165842157941e-183,"in-sample (fit segment, after burn-in)"
+168,2760.684921094612,0.0,"in-sample (fit segment, after burn-in)"
+24,692.8627559542762,7.859035303225266e-131,out-of-sample (calibration)
+48,1284.0605146892676,2.2228063808423446e-237,out-of-sample (calibration)
+168,3232.3489189943343,0.0,out-of-sample (calibration)

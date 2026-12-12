@@ -1,0 +1,5 @@
+family,n_features,examples
+calendar_time,12,"cyc_hour_sin, cyc_hour_cos, cyc_dow_sin, cyc_dow_cos"
+historical_load,17,"y__lag1, y__lag12, y__lag24, y__lag48"
+other,19,"y__rstd24, y__riqr24, y__pct1, y__pct24"
+weather,78,"wx_temperature__lag3, wx_temperature__lag12, wx_temperature__diff3, wx_temperature__diff24"

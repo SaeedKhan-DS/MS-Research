@@ -1,0 +1,6 @@
+stage,n,crossings_lower_gt_median,crossings_median_gt_upper,crossings_any,max_violation
+Training (in-sample),12306,0,0,0,0.0
+Validation fold 1,1141,0,0,0,0.0
+Validation fold 2,1480,0,0,0,0.0
+Calibration,1480,0,0,0,0.0
+Locked test,2611,0,0,0,0.0

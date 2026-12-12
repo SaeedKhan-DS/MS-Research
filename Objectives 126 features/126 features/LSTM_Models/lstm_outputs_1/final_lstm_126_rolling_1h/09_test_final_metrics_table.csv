@@ -1,0 +1,13 @@
+metric,value,unit,n,note
+MAE (P50),139.0927260097283,source demand units,2459,primary point metric
+RMSE (P50),181.0184450031119,source demand units,2459,primary point metric
+WAPE (P50),8.309930450395422,%,2459,sum |error| / sum |actual|
+MAPE (P50),8.367630114893373,%,2459,0 observations with |actual| <= 15.65 excluded
+Pinball loss P10,20.7241702832061,source demand units,2459,tau = 0.10
+Pinball loss P50,69.54636300486415,source demand units,2459,tau = 0.50 (= MAE / 2)
+Pinball loss P90,26.82294467241142,source demand units,2459,tau = 0.90
+P10-P90 empirical coverage,0.733631557543717,fraction,2459,nominal 0.80; intervals are UNCALIBRATED
+P10-P90 mean width,328.9304050660239,source demand units,2459,
+P10-P90 median width,320.40917182748103,source demand units,2459,
+Interval score (alpha=0.2),475.47114955617525,source demand units,2459,lower is better
+Quantile crossing frequency (raw),0.2708418056120374,fraction,2459,10 rows P10>P50; 656 rows P50>P90

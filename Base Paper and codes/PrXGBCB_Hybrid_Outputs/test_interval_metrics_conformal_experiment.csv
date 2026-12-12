@@ -1,0 +1,2 @@
+method,q_hat,n_calibration,n,nominal_coverage,observed_coverage,mean_width,winkler,width_over_range,frac_below,frac_above
+Pr-XGB-CB split-conformal |residual| (OPTIONAL EXPERIMENT),50.10874500629666,1480,2611,0.8,0.5840674071237074,100.21749001259334,299.5049100312797,0.04470004014834672,0.23745691306013023,0.17847567981616239

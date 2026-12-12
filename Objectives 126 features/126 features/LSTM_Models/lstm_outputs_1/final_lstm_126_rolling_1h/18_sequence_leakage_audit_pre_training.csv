@@ -1,0 +1,60 @@
+section,check,status,critical,result
+leakage audit (global),every TRAIN target time precedes the first validation origin; every VALIDATION target time precedes the first test origin,PASS,True,2024-12-07 16:00:00 < 2024-12-07 17:00:00; 2025-03-20 05:00:00 < 2025-03-20 06:00:00
+leakage audit (global),target timestamps are disjoint across train / validation / test (no training target from the validation or test period),PASS,True,
+leakage audit (global),preprocessing statistics were fitted on training rows only (last fitted origin lies inside the training block),PASS,True,"11478 rows, last origin 2024-12-07 15:00:00"
+leakage audit (global),scaler / imputation statistics unchanged when every feature after the last training origin is corrupted,PASS,True,validation / test rows do not influence any fitted statistic
+leakage audit (global),target scaler uses training targets only and the inverse transform is exact,PASS,True,"mean 1565.414, SD 520.624"
+leakage audit (global),no centered / forward-looking window in predictor names,PASS,False,name screen only; definitions are verified in Sections 3 and 3b
+leakage audit (global),sequence length is an input-history length: the target is always demand at origin + 1 h (horizon fixed),PASS,True,"candidate input lengths [6, 12, 24, 48] h"
+sequence audit pre-training (L=6),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=6),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=6),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=6),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=6),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=6),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=6),validation: every sample has a full 6-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=6),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=6),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=6),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=6),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=6),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=6),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=12),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=12),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=12),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=12),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=12),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=12),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=12),validation: every sample has a full 12-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=12),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=12),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=12),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=12),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=12),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=12),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=24),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=24),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=24),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=24),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=24),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=24),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=24),validation: every sample has a full 24-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=24),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=24),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=24),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=24),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=24),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=24),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=48),train: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,11478 windows
+sequence audit pre-training (L=48),train: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=48),train: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=48),train: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 11478 pairs
+sequence audit pre-training (L=48),train: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=48),train: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40
+sequence audit pre-training (L=48),validation: every sample has a full 48-hour history (none dropped),PASS,True,0 dropped
+sequence audit pre-training (L=48),validation: last input timestamp == forecast origin and no input timestamp is later than the origin,PASS,True,2459 windows
+sequence audit pre-training (L=48),validation: inputs strictly chronological in exact 1-hour steps,PASS,True,
+sequence audit pre-training (L=48),validation: target_time - forecast_origin == exactly 1 hour,PASS,True,
+sequence audit pre-training (L=48),validation: target equals the demand recorded one hour later by the independent y__lag1 feature (timestamp lookup),PASS,True,1.00000 of 2459 pairs
+sequence audit pre-training (L=48),validation: perturbation test - window unchanged when all rows after the origin are corrupted,PASS,True,0 changed windows of 40
+sequence audit pre-training (L=48),validation: windows rebuilt from history truncated at the origin equal the vectorised windows,PASS,True,0 differing windows of 40

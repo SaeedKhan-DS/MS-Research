@@ -1,0 +1,46 @@
+file,description,bytes,sha256
+tables/01_input_validation_checks.csv,"data integrity / leakage audit: every check, status and result",3046,3293f41342b39c810ad5bd3fe4b219dbd50e42f02ca52f15a60f2f759bc23bf7
+tables/02_chronological_splits.csv,chronological boundaries and row counts of every split,786,db13bfce1ad13bfd8e132b4ab10a09d2d5ce66a1f22a68ee1e7f4e21cfd3799f
+tables/03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason,431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+tables/04_selected_features.csv,"the 40 frozen E3 (RFE-40) predictors, in their original order",2462,1a5c80d58d50e45d349c69ec3016fafa82e628a1a127f77b76b139b70f8f3b17
+tables/05_calibration_report.csv,split-conformal calibration report (q_hat and calibration-block coverage),580,5277d29972cd4e01d0ae24a649d914833342299e40d0f21e55f18eca274d55dd
+models/final_qrf_e3_anchored.joblib,"final anchored QRF (forest + training increments + training-leaf index), QRFExt format",12391510,fc722c38e6767601b93aac5acc923dc748c06aa9404e36a85fe899bc8cc7335d
+frozen_final_model_and_calibration_config.json,"frozen final model configuration, feature list, split boundaries and conformal adjustment (written BEFORE the locked test is read)",2728,ce60591d961f55786f395d46a9795aa5817514e5ddad4b084a0b38a02dd5c4fb
+selected_features.txt,ordered list of the 40 selected predictors,908,bcb40e8fba1fdff9ca6a2e7204e32b23d0c2fdcf9e09529724191fc29de47df9
+tables/06_quantile_crossing_diagnostics.csv,"quantile crossing counts before ordering, per evaluation stage",245,33b270b7db6dfd7e61ef716276f4105fd1414d61c2c4cef7cfc110a6f366875a
+tables/07_locked_test_predictions.csv,"locked-test predictions: actual, anchor, raw/ordered quantiles, conformal bounds",285834,928c6e3e0d48aa5a019798fb3ae1f225fe85077d18dc08f50b1eb624d1d22a99
+tables/08_point_forecast_metrics.csv,point-forecast (P50) metrics per evaluation stage,1349,02b995058d5020d5eb5ebca036d88255123aa001ed354cc3eebd8d57e670ebb5
+tables/09_r2_matrix.csv,"R² matrix across training, validation folds, calibration and locked test",533,8d3254e94c0b848a38a4dbf07748eebce8ab2e220bfb9717749296aa1bcacac9
+figures/R2_matrix.png,R² matrix heat-map,161576,849d72bbd2b267ab6602df43909fdaba3658690d16bbc4ee1d4033608ee31b95
+tables/10_residual_summary.csv,residual (actual - P50) summary per stage,1033,6edecf55f2688ea58ecaef1828a1746733717a9744c6c569a2d02db1602f7196
+figures/residual_analysis_locked_test.png,"residual distribution, Q-Q plot, residual vs forecast, residual by hour (locked test)",613557,734f1fb3525823165f22a772967ddc594486f59a97738fc7b209f4bc38b43f34
+figures/actual_vs_p50_scatter_and_bias.png,actual-vs-forecast scatter and rolling bias,462592,ce6647f69d5984638eceb2c7c4e2acbc58fc5de9a9dca15902e7a01559ed7131
+tables/11_reproduction_check_vs_original.csv,this notebook vs the saved results of the experimental notebook,1114,07b5f833cf2be2917d4f4e9a287dca3f794dd45d5cbb4dd23a0f87e141458297
+tables/12_probabilistic_metrics.csv,"pinball loss, interval coverage/width/Winkler (raw and conformal) per stage",1496,247cb943f212ca315b936517ae3a4ee06694bfc844a37e1af1ba7a2d8339d6a9
+tables/13_locked_test_probabilistic_summary.csv,locked-test probabilistic metrics summary,480,a82fd44fdc3c41776335b71dc6a30c61093f37cd2501c62a290bdf0c2ebf5630
+tables/14_locked_test_block_bootstrap_ci.csv,block-bootstrap 95% CIs of locked-test coverage and MAE,242,dbaebe209a507488708b86e30aea7b55d30f00af21b14346aa36d7e7b8d6fae9
+figures/actual_vs_p50_locked_test.png,"actual vs P50 forecast, locked test",987035,7859592a2c679c5e4855c5891c7b7fbaf50436052501a7d35ee5ef500855ff98
+figures/prediction_intervals_locked_test.png,"raw and conformal prediction intervals vs actual, locked test",1478301,b530f38ad05d18c62f1848e673b844b8d1dc6202a458bf3ec26d22061acb1d63
+tables/15_conformal_calibration_curve.csv,nominal vs observed locked-test coverage of CQR intervals at several levels,307,ca4fd46e75dcd1c9ad1926016bf9fb4570f79299a392f96fe763a9511be5aef1
+tables/16_coverage_by_month.csv,locked-test coverage by month,222,b5527823452da52b8e6d58646997f63c154a93d8c379090fe016394215a217b9
+tables/17_coverage_by_hour.csv,locked-test coverage by hour of day,979,0e63e07d3abb3a08584fb1b2ff294aa69150dc0086969bae79ae39a0d09cf3a8
+tables/18_coverage_by_forecast_level.csv,locked-test coverage by P50 quartile,199,b5efd35d4f6aa2f9bbf50ddc4c4efa823604fe2af72650fbf6c47c9afa2dd7cf
+figures/coverage_diagnostics_locked_test.png,"prediction-interval coverage visualisation: by month, rolling, calibration curve, by hour",381328,22caef6fe6194615ff0e1ee60cd1a9fa08cbf8360afa757404317782ac258274
+figures/pinball_by_stage.png,pinball loss per stage and quantile,128754,a7998214d692cf958d2b678e00c3d98c75a5e2448fdc6daa108f3594a609acf0
+tables/19_global_feature_importance_mdi.csv,impurity-based global importance of the 40 features,3691,278945a3be8b312b8a14ead98bd10a1b70e3fb834a694432065ff6105a698461
+figures/xai_global_importance_all40.png,MDI importance of all 40 features,354361,286820d6be51478a79f8ff796fea1048acf83f8decff41cb9be92c910516fc5a
+figures/xai_global_importance_top10_top20.png,top-10 and top-20 MDI importance,235663,888c5000c35ba57cd8e62c363c91f1b0222a15eae50967d58a5c8bc8fe63f8dd
+tables/20_permutation_importance_calibration_block.csv,permutation importance (MAE increase of the final P50) on the calibration block,3488,ff15ff65bef0b55a39da069a303e6ee418de7c9ea827719c017d72a9c29f2d3e
+figures/xai_permutation_importance_top20.png,"permutation importance, top 20",188886,fb16bac60d98efe001e31b53b95abffa11975c885b59612a4742fb09acfbbd50
+figures/xai_permutation_importance_all40.png,"permutation importance, all 40 features",345855,c0f437f2185c312625db860da21665ffea7f137b4e187596e21049446d1cd2c8
+tables/21_shap_importance.csv,mean |SHAP| of the 40 features for P50 and for the P90-P10 spread,4175,fcfe91dd10c720b7fb73ca36b57f850d6301fc13a79620591637a5603229b44f
+tables/22_anchor_vs_final_mae.csv,MAE of the anchor term alone vs the final P50,222,bfab148a68f9a6fa3e66be0659cf822c5e67f6931fb3212e77856a0c3ff615d4
+figures/xai_shap_beeswarm_P50.png,SHAP beeswarm of the 40 features for the P50 forecast (top 20 shown),481211,f2c1fe98a382ba2a6e406a4b4f3ca0d8c5b8fddde9f99f48150b54c0b6d63706
+figures/xai_shap_importance_bar.png,mean |SHAP| bar charts: P50 and interval spread,387072,b870915dcecbe09a71ddd92fb86dadc83194516db74078c85c43fbfd65268a02
+tables/23_shap_group_shares.csv,SHAP share by feature group and anchor channel,382,766941962fa3912480d2bc9b56f8d951567ce7a2b9a6b51d701f15c18b3c0547
+figures/xai_shap_dependence_top5.png,SHAP dependence plots of the five most influential features (colour: anchor level),623094,edc4223a66aad54120a30ef095e1f07e38832e3a25ef8e24cdb9c34ae5fb67a5
+tables/24_shap_dependence_direction.csv,direction of SHAP dependence for the top-5 features,582,2742945fcfa2ec8eccefd4806a6b9266ed9df31543da9410f355faa0327775fa
+final_summary.md,generated summary of the final results,1380,a3cad7175e20c696262a9d5aae167120911932e86ceb564aa3123fb7f75f1ec7
+run_metadata.json,"reproducibility metadata: seed, versions, config, split info, input hashes, all checks",17195,cb816c35b10d924b7409729d385da931f49dde8b96a88540214d4f108b1c4533
+requirements_used.txt,package versions used in this run,123,69181ef2f0b5c22ad295d38b59b71b31e7ff479a8a42cba35c8da8099548e56a
+tables/01_input_validation_checks.csv,all validation / leakage / reproducibility checks (final state),8196,1e1857ee517456e636c72c1554ebefaecb15466fd0fc3382be49f81d02ceb292

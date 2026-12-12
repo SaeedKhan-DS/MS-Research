@@ -1,0 +1,52 @@
+run_id,file,description,bytes,sha256
+20261210T101618,02_chronological_splits.csv,chronological boundaries and row counts of every split,800,d4efc1bf96b76b69c6d8c5e1bc4a2034f0e25bfafeffd0ce3f4502d9c6892ddd
+20261210T101618,03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261210T101618,04_data_dimensionality_and_cost.csv,"training/query sizes, dimensionality and expected brute-force distance cost per stage",480,410de4ae3364b4091eb6a66c9e54860c70d838b5ebdee68a53592aac6aa77ee6
+20261210T101618,05_feature_scale_before_after.csv,per-predictor distribution before / after median imputation + standardisation (final-training block only),28929,4b4409b94067b9f77abb1fd94c2a89c9a4e76a1de308c33994f860a124b474bc
+20261210T101618,05_feature_families.csv,feature family classification used ONLY for interpretation (token rules in FAMILY_RULES; verify),313,7b35a6aef6e7704a3747b970228812415efa023a18572585a5f60869c811a56d
+20261210T101618,figures/fig11_predictor_scale_before_after.png,predictor scale before and after standardisation (final-training block),157957,523112dcfaef899ef8e5c2eb30452ef9c5ef76e2a18421bbe8e787c50d147a04
+20261210T101618,06_algorithm_benchmark.csv,"neighbour-search algorithm benchmark on tuning fold 2 (k=10, uniform, p=2); exact methods, speed only",490,0cbbe25594acca560eb0593f7d256a99a903a3c059fad7b5d7d0ea2ecad03ce5
+20261210T101618,07_hyperparameter_tuning_results.csv,"complete tuning table: configuration, fold MAE/RMSE, mean MAE, mean RMSE (development folds only)",11737,8f787d17562a699fba78e087e528d6637fd5a63350eb7cde38eed82a460b2ac4
+20261210T101618,07_hyperparameter_tuning_by_fold.csv,"tuning results in long format (one row per configuration and fold, with shared neighbour-search times)",13359,5b8c3a249867e432f50a3a14f974188cc79bcd4afcdbadc88113a56af1983a3e
+20261210T101618,07_weighting_comparison.csv,"mean tuning MAE of uniform vs distance weighting for every (k, p)",2754,67d2118ed7577e6e6a038da86336cc48c17955d01c8c71788dadfac83dbc38d0
+20261210T101618,07_best_mae_by_distance_metric.csv,best mean tuning MAE per Minkowski p,182,bd730a1160d5032df30f501057390de4e306d129f89430e3089ebda8c2e78622
+20261210T101618,figures/fig10_knn_configuration_performance.png,"tuning MAE across KNN configurations (k, weighting, Minkowski p) with selected configuration",322882,463e8ac8fd3fd2b04be9ef29f54830d9372660d8d90d0c2a21e6cdfaaf88c26d
+20261210T101618,07_tuning_audit_full_pipeline_equivalence.csv,full-pipeline refits vs neighbour-prefix tuning predictions,370,6156f02ce2b5469a76cf80249f9bf37a30e9d2b27b7a83cc8dd03dba2711dbac
+20261210T101618,models/knn_pipeline.joblib,"frozen KNN pipeline (SimpleImputer -> StandardScaler -> KNeighborsRegressor), joblib",9508895,77e75715e34ad35979f73c2e6f9a1419fc8a5eb50f5905d5483e7d3d9989b0e6
+20261210T101618,selected_features.txt,exact ordered predictor list used by the KNN pipeline (identical to the LightGBM schema),3214,8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6
+20261210T101618,best_hyperparameters.json,selected KNN hyper-parameters and selection rule,443,e9e4be95e103cc0d3ad487dadf2251615d5e976c2980348a58dabd1b7ab11e14
+20261210T101618,frozen_knn_model_config.json,"frozen KNN pipeline configuration, boundaries, feature schema, model hash (fixed BEFORE test evaluation)",4615,9fff92a0565e3833c47ae3429c2f6bbd4e26b219c6079b6d6604ee091e90b281
+20261210T101618,12_permutation_importance_individual.csv,permutation importance of each predictor on the calibration block (frozen model; development data; not causal),14540,3c21f1d1397f50b9c01328938181c1de74b9845b9c4a670e6378412ba06c40af
+20261210T101618,12_permutation_importance_by_family.csv,grouped permutation importance by feature family (calibration block; development data),341,58c259de53bef11d1cced62f176c81a9bf289caee89062b226d6b0f65125ae95
+20261210T101618,12_family_ablation_tuning_folds.csv,refit without a feature family on tuning folds 1-2 (selected configuration; development data; interpretation only),432,5cb2dd3d1bbe75a64303321deae0bbbb77051f7da081e0d9a10dc4bfbbfabab5
+20261210T101618,figures/fig12_feature_importance.png,"permutation importance (individual, grouped by family) and family ablation (development data)",358838,9f9f4d2bc1e3b43fb30d2f5691e69da5c249935a26c5e5e199284a2950cdc08b
+20261210T101618,09_conformal_calibration_report.csv,OPTIONAL extension: split-conformal calibration report for the frozen KNN point forecasts,591,494aaaa5d1131e96c85678ebd70e144226a6ebde356aae828052c45f26b5c778
+20261210T101618,frozen_conformal_adjustment.json,frozen conformal adjustment (fixed BEFORE test evaluation),176,d56761fffd1ca2d2342d62c161ea7c24d0f649395ebd7b701753ceafe89196a2
+20261210T101618,10_knn_test_predictions.csv,"locked-test KNN point forecasts with timestamps, actual, baselines and (if aligned) LightGBM P50",273963,56ff5f55deb0044872fbec5e34b462062df7e70b4307d1a5cdeb8150e4711b86
+20261210T101618,11_point_metrics_all_models.csv,"point metrics: KNN, LightGBM P50 and baselines (common and own-availability sets)",1150,db3f43648d7702bbbd20cbf0995e2b2233b4557554b9f6a2fbc2fee2169b7806
+20261210T101618,13_comparison_table.csv,KNN vs LightGBM P50 vs baselines on the common locked-test timestamps,488,f05628319a16f066f7414960223c205ba268ae690d969bfa1adceee8989bc7da
+20261210T101618,11_knn_point_metrics.csv,"KNN locked-test point metrics (MAE, RMSE, WAPE, MAPE, n, bias, timing)",381,3adc39ed0f3a9017d49c7e30dba471102d1e90aed6a4baa2951bf7133bb714f6
+20261210T101618,13_knn_relative_to_other_models.csv,percentage change of KNN MAE/RMSE relative to each other model (negative = KNN better),708,ffe93790a14416773f87206b579626d44d5d50e03451c654f89301a458eea694
+20261210T101618,13_paired_block_bootstrap_mae_difference.csv,paired moving-block bootstrap 95% CI of the MAE difference (negative = KNN has lower error),381,070fb6cacc05ac3f9d56a0c8a83878a62d43af2119690f555556bcdbc6c48a3b
+20261210T101618,14_error_by_hour.csv,KNN (and comparators) error by target hour,2024,3eeb145ea1e28d5c2c09bc1eb3ca2e5463f82199730fc22e1f5616b3a187be12
+20261210T101618,14_error_by_day_of_week.csv,"error by target day of week, 0=Monday",624,3755b827e48f2637801324c3cc92061765b1acfc6f21926227655d91f781146c
+20261210T101618,14_error_by_month.csv,error by month (descriptive drift check),420,fa3b83ff32e3c31387f3b9cc3cc488aec3c03e28e9ae46df20043d266be58f41
+20261210T101618,figures/fig01_actual_vs_knn_7day.png,actual vs KNN forecast over the central 7-day locked-test window,423141,166beddd7ad7fd826d5e58131a19dbd34e7f49ac848bb79b89e6e76789ecb7af
+20261210T101618,figures/fig02_actual_vs_predicted_scatter.png,actual vs predicted scatter (locked test),466150,9263a0fb04e6a8429769641f1f8b538a0f6f7f47015b41ed0afa737b6e29c227
+20261210T101618,figures/fig03_residual_distribution.png,KNN residual distribution,76203,af9b92cf1b1fab1ac7369cb8adf0d7e736b735001c4c4ba064dc9529dfdc65de
+20261210T101618,figures/fig04_residuals_over_time.png,KNN residuals over the locked test,395315,d716d4bf0a2a7a25c0a66e86198f66449f5df2315d04119c253d20a0623170be
+20261210T101618,figures/fig05_mae_comparison.png,MAE comparison: KNN vs LightGBM P50 vs baselines,144493,7f3da73be7f220775d56b80189a4b93b7a4b2a4db0117da5caf53b1807ad5980
+20261210T101618,figures/fig06_rmse_comparison.png,RMSE comparison: KNN vs LightGBM P50 vs baselines,142510,e5efc0a18b6f6430ae59d7b7364d49e954f1c5f17b19301bf6caf2a75604f4ce
+20261210T101618,figures/fig07_error_by_hour.png,MAE by hour of day,197620,2b738d1c3d6a5d707f07284482f67bf4308be9cd6586bfa1ad0f0d6a38c34993
+20261210T101618,figures/fig08_error_by_day_of_week.png,MAE by day of week,84221,9b9000056a1f80d7da5f23d66b999d5217cf52d1de812a97c64ea0fc6b259b93
+20261210T101618,figures/fig09_worst_24h_period.png,worst contiguous 24-hour KNN test period,236397,8446f39adb3692c3cf6561de265557efef8ba628e76e991dc2fb5d80b4fec263
+20261210T101618,14_worst_24h_period.csv,rows of the worst 24 h window,2058,f5ec58b8a519a0827fe07d25b377da04861e2d68b193eb7b8c1c76dbec295e2f
+20261210T101618,15_conformal_interval_metrics.csv,OPTIONAL extension: interval coverage/width/Winkler on the locked test,587,bef7e199a661bdf01756389436173684bfd6e8bc76578766443ddab2f3565a7a
+20261210T101618,15_conformal_calibration_curve.csv,"nominal vs observed coverage at several levels (KNN conformal, locked test)",285,06bb70a8f2aa3f9def7985c4734a071eb85361ff37d54b0296705707bb941372
+20261210T101618,15_conformal_coverage_by_month.csv,monthly KNN conformal coverage (drift check),124,faec3409e98f6ea1b89d3e1dfb2c62092f26401edb8b4bab08213303e81391aa
+20261210T101618,figures/fig13_optional_conformal_intervals.png,OPTIONAL extension: KNN conformal interval trace and calibration curve,565827,95a40bacf6db47e357bd10fe062a0ef008906764cf27b9e0b3c54f1155c27d25
+20261210T101618,16_runtime_statistics.csv,"wall-clock time of each stage (tuning, fit, predict, permutation importance, ...)",648,2caf432d58176d798898286e8d4bfdb2f08b8dc205b6be7f835997e92f7e3799
+20261210T101618,16_memory_and_resource_summary.json,memory footprint of the training matrix and saved pipeline,165,e49392f00f2f3a939ac96e0d53ab332e7b97b37a1cb521c4bcd8ffdaa5dc1f15
+20261210T101618,final_report.md,scholarly Markdown report generated from this run's measured results,13028,fbc5b5e982db59dc6977fcc9f5023a0d55d915e76247780140d6de45ef47f6e4
+20261210T101618,01_input_validation_checks.csv,"validation and leakage audit incl. design, tuning, leakage, comparison and reproducibility checks",6080,e534d663d6a0c749ae4f39a20ce579982945a95a2ad4b97751877de8bb43b986
+20261210T101618,run_metadata.json,"seeds, package versions, input paths and hashes, config, boundaries, selected hyper-parameters, check summary",13080,3009381d7951e710129394cf48f066c6d6de72ad77f4289f1401cebc26487ed0

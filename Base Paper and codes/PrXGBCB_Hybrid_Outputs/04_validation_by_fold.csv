@@ -1,0 +1,3 @@
+fold,model,n_val,RMSE,MAE
+1,Prophet,1141,686.9859047315343,649.7285110936239
+1,XGBoost (selected trial),1141,32.79490413766613,

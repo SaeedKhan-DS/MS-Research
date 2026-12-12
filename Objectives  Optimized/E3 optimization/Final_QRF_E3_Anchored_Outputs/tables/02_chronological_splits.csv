@@ -1,0 +1,8 @@
+set,first_origin,last_origin,n_rows,rule
+final training block,2023-08-03 07:00:00,2025-01-11 03:00:00,12306,usable development rows with target_time < 2025-01-11 05:00:00
+validation fold 1 - train,2023-08-03 07:00:00,2024-09-09 19:00:00,9685,expanding window
+validation fold 1 - validation,2024-09-09 21:00:00,2024-11-10 12:00:00,1141,next chronological block
+validation fold 2 - train,2023-08-03 07:00:00,2024-11-10 11:00:00,10826,expanding window
+validation fold 2 - validation,2024-11-10 13:00:00,2025-01-11 04:00:00,1480,next chronological block
+calibration block,2025-01-11 05:00:00,2025-03-13 20:00:00,1480,usable development rows in 2.1 fold-3 validation block
+locked test (eligible),2025-03-13 22:00:00,2025-06-30 16:00:00,2611,2.1 locked_test_row_eligible_for_later_evaluation

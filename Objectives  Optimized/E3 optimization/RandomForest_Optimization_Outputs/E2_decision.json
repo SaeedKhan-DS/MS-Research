@@ -1,0 +1,15 @@
+{
+ "retained_groups": [
+  "diff",
+  "cal"
+ ],
+ "features_added": [
+  "opt_d2",
+  "opt_chg_yday",
+  "opt_chg_week",
+  "opt_yday_ramp",
+  "opt_week_ramp",
+  "opt_dod_level"
+ ],
+ "rule": ">= 0.500% pooled MAE gain, no fold worse, pinball guardrail"
+}

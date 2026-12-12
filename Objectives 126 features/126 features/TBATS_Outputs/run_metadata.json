@@ -1,0 +1,251 @@
+{
+ "run_id": "20261207T051239",
+ "started": "2026-12-07T05:12:39",
+ "finished": "2026-12-07T05:53:18",
+ "python": "3.13.18",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "packages": {
+  "statsmodels": "0.15.0",
+  "tbats": "1.2.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1"
+ },
+ "config": {
+  "horizon_hours": 1,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "obj1_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs",
+   "Outputs",
+   "."
+  ],
+  "output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/TBATS_Outputs",
+  "lightgbm_output_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/Lightgbm_Outputs",
+  "mount_drive": true,
+  "seed": 42,
+  "nominal_coverage": 0.8,
+  "conformal_levels": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "calibration_fold": 3,
+  "tuning_folds": [
+   1,
+   2
+  ],
+  "min_calibration_rows": 300,
+  "mape_min_denominator": 1.0,
+  "allow_persistence_by_convention": false,
+  "reload_tolerance": 1e-08,
+  "representative_window_hours": 168,
+  "worst_window_hours": 24,
+  "leak_test_n": 3,
+  "repeat_fit_check": false,
+  "tbats": {
+   "fit_window_hours": 2016,
+   "min_fit_hours": 504,
+   "n_jobs": 1,
+   "selection_tie_rel_tol": 0.005,
+   "ljungbox_lags": [
+    24,
+    48,
+    168
+   ],
+   "burn_in_hours": 168,
+   "grid": [
+    {
+     "name": "T0",
+     "seasonal_periods": [
+      24,
+      168
+     ],
+     "use_box_cox": false,
+     "use_trend": false,
+     "use_damped_trend": false,
+     "use_arma_errors": false
+    },
+    {
+     "name": "T1",
+     "seasonal_periods": [
+      24,
+      168
+     ],
+     "use_box_cox": true,
+     "use_trend": false,
+     "use_damped_trend": false,
+     "use_arma_errors": false
+    },
+    {
+     "name": "T2",
+     "seasonal_periods": [
+      24,
+      168
+     ],
+     "use_box_cox": false,
+     "use_trend": true,
+     "use_damped_trend": true,
+     "use_arma_errors": false
+    },
+    {
+     "name": "T3",
+     "seasonal_periods": [
+      24,
+      168
+     ],
+     "use_box_cox": false,
+     "use_trend": false,
+     "use_damped_trend": false,
+     "use_arma_errors": true
+    },
+    {
+     "name": "T4",
+     "seasonal_periods": [
+      24
+     ],
+     "use_box_cox": false,
+     "use_trend": false,
+     "use_damped_trend": false,
+     "use_arma_errors": true
+    },
+    {
+     "name": "T5",
+     "seasonal_periods": [
+      24,
+      168
+     ],
+     "use_box_cox": true,
+     "use_trend": true,
+     "use_damped_trend": true,
+     "use_arma_errors": true
+    }
+   ]
+  }
+ },
+ "seed": 42,
+ "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+ "input_files": {
+  "full": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_full_rows.parquet",
+   "sha256": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb"
+  },
+  "elig": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_modeling_eligibility.csv",
+   "sha256": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba"
+  },
+  "manifest": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_output_manifest.csv",
+   "sha256": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44"
+  },
+  "subset": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset.parquet",
+   "sha256": "7076d32a41e1c3e9fee8973a2e9b08f54ec2409c2a9f223b65372c943c18a9c8"
+  },
+  "excluded": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_selected_features_modeling_subset_excluded_rows.csv",
+   "sha256": "1e9bec85b332b1456d366632cb1ba9449ee2e172a5bbd2eae6936febb2a06508"
+  },
+  "decisions": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/level4_consensus_decisions.csv",
+   "sha256": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893"
+  },
+  "val21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_validation_summary.csv",
+   "sha256": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d"
+  },
+  "meta21": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_reproducibility_metadata.json",
+   "sha256": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804"
+  },
+  "handoff": {
+   "path": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs/objective_2_1_handoff_instructions.md",
+   "sha256": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "objective1_check_source": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 1/Version 2/Outputs/01_analysis_ready_dataset.parquet",
+ "persistence_features": [
+  "y__lag1"
+ ],
+ "persistence_eligible": true,
+ "locked_test_start": "2025-03-13 22:00:00",
+ "n_predictors": 126,
+ "tbats_frozen": {
+  "model": "TBATS",
+  "uses_exogenous_variables": false,
+  "selected_config": {
+   "name": "T5",
+   "seasonal_periods": [
+    24,
+    168
+   ],
+   "use_box_cox": true,
+   "use_trend": true,
+   "use_damped_trend": true,
+   "use_arma_errors": true
+  },
+  "fit_info": {
+   "aic": 28382.646043918015,
+   "fit_seconds": 448.49248395099994,
+   "harmonics": "[10, 1]",
+   "arma_p": 0,
+   "arma_q": 0,
+   "use_box_cox": true,
+   "box_cox_lambda": 4.5447922331004825e-08,
+   "use_trend": true,
+   "use_damped_trend": true,
+   "n_params": 32,
+   "n_warnings": 5,
+   "admissible": true,
+   "filter_replication_max_abs_diff": 0.0
+  },
+  "fit_segment_first_hour": "2024-10-22 22:00:00",
+  "fit_segment_last_hour": "2025-01-11 04:00:00",
+  "fit_segment_info": {
+   "n_runs": 4,
+   "n_valid_runs": 2,
+   "longest_run_hours": 10045,
+   "chosen_run_length": 1927,
+   "n_fit_hours": 1927
+  },
+  "innovation_sigma_boxcox_scale": 0.029857844662026525,
+  "final_train_first_origin": "2023-08-03 07:00:00",
+  "final_train_last_origin": "2025-01-11 03:00:00",
+  "calibration_first_origin": "2025-01-11 05:00:00",
+  "calibration_last_origin": "2025-03-13 20:00:00",
+  "n_train": 12306,
+  "n_calibration": 1480,
+  "alpha": 0.19999999999999996,
+  "conformal_score": "abs(actual - forecast)",
+  "conformal_rank_k": 1185,
+  "conformal_adjustment_q_hat": 60.28194956900529,
+  "conformal_level_adjustments": {
+   "0.5": 25.57362301329806,
+   "0.6": 33.688545201398256,
+   "0.7": 44.730926160026,
+   "0.8": 60.28194956900529,
+   "0.9": 86.21321822497157
+  },
+  "model_file": "models/tbats_final_model.pkl",
+  "model_sha256": "365c95f0238b7e814777063dcb28a08f42871bccb452e798946b63e2b158da9b",
+  "seed": 42,
+  "forecasting": "frozen parameters; innovations state updated with each newly observed demand; missing hour = state propagated without update",
+  "summary_text": "Use Box-Cox: True\nUse trend: True\nUse damped trend: True\nSeasonal periods: [ 24. 168.]\nSeasonal harmonics [10  1]\nARMA errors (p, q): (0, 0)\nBox-Cox Lambda 0.000000\nSmoothing (Alpha): 1.340956\nTrend (Beta): -0.188590\nDamping Parameter (Phi): 0.863879\nSeasonal Parameters (Gamma): [-5.33810915e-07 -1.50855125e-07  3.42850577e-07 -2.92062280e-07]\nAR coefficients []\nMA coefficients []\nSeed vector [ 7.43069758e+00 -5.62662249e-02 -2.02479786e-02  3.93678067e-02\n -4.28919159e-03 -1.29967232e-02  6.06936474e-03  5.99341664e-03\n -3.88648100e-03 -1.30173921e-03  1.55203816e-03 -1.01127742e-03\n -1.49411675e-01 -1.07616123e-01  3.09937970e-02  5.70838042e-03\n -1.08743756e-02  4.23643343e-03  8.14337571e-04 -4.17762678e-03\n  2.86524409e-03 -9.88107021e-05 -2.02840668e-02  1.00572190e-02]\n\nAIC 28382.646044"
+ },
+ "timing_seconds": {
+  "TBATS tuning": 1945.2322450759998,
+  "TBATS final fit": 448.5174670199999,
+  "TBATS calibration pass": 0.017807162000281096,
+  "TBATS test forecasts": 0.04483733699998993
+ },
+ "checks_summary": {
+  "PASS": 61
+ }
+}

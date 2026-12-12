@@ -1,0 +1,9 @@
+{
+ "training_matrix_MB": 12.404448,
+ "saved_pipeline_MB": 9.508895,
+ "n_train": 12306,
+ "n_features": 126,
+ "algorithm": "brute",
+ "leaf_size": 30,
+ "cpu_count": 2
+}

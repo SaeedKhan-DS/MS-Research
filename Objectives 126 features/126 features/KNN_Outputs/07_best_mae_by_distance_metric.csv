@@ -1,0 +1,5 @@
+p,best_mean_MAE_for_p,metric
+1.0,69.15979321536913,Manhattan (p=1)
+1.5,76.47101306764176,Minkowski (p=1.5)
+2.0,83.9638512782177,Euclidean (p=2)
+3.0,97.80652038903233,Minkowski (p=3)

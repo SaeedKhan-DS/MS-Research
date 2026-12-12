@@ -1,0 +1,456 @@
+{
+ "config": {
+  "horizon_hours": 1,
+  "seed": 42,
+  "mount_drive": true,
+  "deterministic_ops": true,
+  "quick_run": false,
+  "obj21_dirs": [
+   "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+   "Objective_2_1_Outputs",
+   "."
+  ],
+  "calibration_fold": 3,
+  "selection_folds": [
+   1,
+   2
+  ],
+  "quantiles": {
+   "P10": 0.1,
+   "P50": 0.5,
+   "P90": 0.9
+  },
+  "nominal_coverage": 0.8,
+  "mape_min_denominator": 1.0,
+  "preprocessing": {
+   "ffill_limit": 3,
+   "clip_z": 10.0
+  },
+  "tuning": {
+   "n_trials": 14,
+   "max_minutes": 60,
+   "seq_lengths": [
+    6,
+    12,
+    24,
+    48
+   ],
+   "units": [
+    32,
+    64,
+    128
+   ],
+   "n_layers": [
+    1,
+    2
+   ],
+   "dropout": [
+    0.0,
+    0.4
+   ],
+   "lr": [
+    0.0003,
+    0.003
+   ],
+   "batch_sizes": [
+    64,
+    128,
+    256
+   ],
+   "dense": [
+    0,
+    32
+   ],
+   "max_epochs": 60,
+   "patience": 6,
+   "inner_val_frac": 0.15,
+   "pruner_startup_trials": 4
+  },
+  "rule_seeds": [
+   42,
+   43,
+   44
+  ],
+  "final_extra_seeds": [
+   43,
+   44
+  ],
+  "rfe": {
+   "step_frac": 0.15,
+   "min_features": 8,
+   "size_tol": 0.01,
+   "perm_repeats": 3,
+   "perm_max_query_rows": 500,
+   "perm_round_budget_s": 300
+  },
+  "final_perm_repeats": 5,
+  "boot_block_hours": 24,
+  "boot_reps": 2000,
+  "representative_window_hours": 168,
+  "reload_tolerance": 0.0001
+ },
+ "packages": {
+  "tensorflow": "2.21.0",
+  "optuna": "5.1.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3"
+ },
+ "seed": 42,
+ "splits": [
+  {
+   "set": "fold 1 train",
+   "first": "2023-08-03 07:00:00",
+   "last": "2024-09-09 19:00:00",
+   "n": "9685"
+  },
+  {
+   "set": "fold 2 train",
+   "first": "2023-08-03 07:00:00",
+   "last": "2024-11-10 11:00:00",
+   "n": "10826"
+  },
+  {
+   "set": "fold 1 validation",
+   "first": "2024-09-09 21:00:00",
+   "last": "2024-11-10 12:00:00",
+   "n": "1141"
+  },
+  {
+   "set": "fold 2 validation",
+   "first": "2024-11-10 13:00:00",
+   "last": "2025-01-11 04:00:00",
+   "n": "1480"
+  },
+  {
+   "set": "final training block",
+   "first": "2023-08-03 07:00:00",
+   "last": "2025-01-11 03:00:00",
+   "n": "12306"
+  },
+  {
+   "set": "hold-out check block (fold-3 validation)",
+   "first": "2025-01-11 05:00:00",
+   "last": "2025-03-13 20:00:00",
+   "n": "1480"
+  },
+  {
+   "set": "locked test",
+   "first": "2025-03-13 22:00:00",
+   "last": "2025-06-30 16:00:00",
+   "n": "2611"
+  }
+ ],
+ "audit": [
+  {
+   "check": "SHA-256 of objective_2_1_selected_features_full_rows.parquet equals manifest",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "SHA-256 of objective_2_1_modeling_eligibility.csv equals manifest",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "artifacts are not synthetic demo output; horizon is 1 h",
+   "status": "PASS",
+   "detail": "False"
+  },
+  {
+   "check": "metadata and eligibility columns present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "unique, numeric predictors",
+   "status": "PASS",
+   "detail": "126 predictors"
+  },
+  {
+   "check": "no target/metadata/diagnostic/forecast-weather/unverified-calendar predictors",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "predictors == Objective 2.1 consensus RETAIN set",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "origins unique, chronological; row_id = position; timestamps identical to eligibility file",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "target_time - forecast_origin == exactly 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "no infinite predictor values",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "target NaN positions == target_observed False (target never imputed)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "partition labels valid",
+   "status": "PASS",
+   "detail": "{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+  },
+  {
+   "check": "locked test is one contiguous block after development; development targets precede it (purge)",
+   "status": "PASS",
+   "detail": "locked from 2025-03-13 22:00:00"
+  },
+  {
+   "check": "usable-development / locked-eligible rows are consistent with partitions and observed targets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "origin demand D(o) verified as an available predictor (development rows) -> valid anchor / persistence",
+   "status": "PASS",
+   "detail": "['y__lag1']"
+  },
+  {
+   "check": "final-training targets precede hold-out start; hold-out ends before locked test",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "selection fold 1: train targets precede validation; validation ends before hold-out; train within final-train block",
+   "status": "PASS",
+   "detail": "train 9685, val 1141"
+  },
+  {
+   "check": "selection fold 2: train targets precede validation; validation ends before hold-out; train within final-train block",
+   "status": "PASS",
+   "detail": "train 10826, val 1480"
+  },
+  {
+   "check": "locked-test rows lie after the hold-out block and in no training/selection set",
+   "status": "PASS",
+   "detail": "2611 rows"
+  },
+  {
+   "check": "E2 diff features are causal (recomputed from demand truncated at the origin, 100 random origins)",
+   "status": "PASS",
+   "detail": "0 mismatches"
+  },
+  {
+   "check": "design 1: preprocessing fitted on training rows only; early-stopping rows follow the inner-train rows",
+   "status": "PASS",
+   "detail": "8231 inner-train / 1453 early-stopping rows"
+  },
+  {
+   "check": "design 2: preprocessing fitted on training rows only; early-stopping rows follow the inner-train rows",
+   "status": "PASS",
+   "detail": "9201 inner-train / 1624 early-stopping rows"
+  },
+  {
+   "check": "design final: preprocessing fitted on training rows only; early-stopping rows follow the inner-train rows",
+   "status": "PASS",
+   "detail": "10459 inner-train / 1846 early-stopping rows"
+  },
+  {
+   "check": "scaler / imputation statistics unchanged when every row after the last training origin is corrupted",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "train L=6: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "12306 windows"
+  },
+  {
+   "check": "train L=6: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "train L=6: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "12306 pairs"
+  },
+  {
+   "check": "train L=6: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "hold-out L=6: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "1480 windows"
+  },
+  {
+   "check": "hold-out L=6: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "hold-out L=6: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "1480 pairs"
+  },
+  {
+   "check": "hold-out L=6: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "train L=12: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "12306 windows"
+  },
+  {
+   "check": "train L=12: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "train L=12: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "12306 pairs"
+  },
+  {
+   "check": "train L=12: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "hold-out L=12: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "1480 windows"
+  },
+  {
+   "check": "hold-out L=12: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "hold-out L=12: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "1480 pairs"
+  },
+  {
+   "check": "hold-out L=12: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "train L=24: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "12306 windows"
+  },
+  {
+   "check": "train L=24: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "train L=24: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "12306 pairs"
+  },
+  {
+   "check": "train L=24: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "hold-out L=24: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "1480 windows"
+  },
+  {
+   "check": "hold-out L=24: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "hold-out L=24: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "1480 pairs"
+  },
+  {
+   "check": "hold-out L=24: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "train L=48: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "12306 windows"
+  },
+  {
+   "check": "train L=48: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "train L=48: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "12306 pairs"
+  },
+  {
+   "check": "train L=48: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "hold-out L=48: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "1480 windows"
+  },
+  {
+   "check": "hold-out L=48: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "hold-out L=48: target equals demand recorded one hour later by y__lag1",
+   "status": "PASS",
+   "detail": "1480 pairs"
+  },
+  {
+   "check": "hold-out L=48: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  },
+  {
+   "check": "development diff features unchanged when locked-test targets become visible",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "grid rows before the locked period are identical after the test diff features are filled",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "test L=12: last input timestamp == origin, none later, strict 1-hour steps",
+   "status": "PASS",
+   "detail": "2611 windows"
+  },
+  {
+   "check": "test L=12: target_time - origin == 1 h",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "test L=12: target equals demand recorded one hour later by y__lag1",
+   "status": "WARN",
+   "detail": "2611 pairs"
+  },
+  {
+   "check": "test L=12: windows unchanged when all later rows are corrupted / rebuilt from history truncated at the origin",
+   "status": "PASS",
+   "detail": "0 + 0 differing of 25"
+  }
+ ],
+ "input_dir": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs"
+}

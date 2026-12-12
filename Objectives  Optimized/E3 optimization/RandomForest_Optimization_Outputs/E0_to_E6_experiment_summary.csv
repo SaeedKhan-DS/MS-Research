@@ -1,0 +1,9 @@
+experiment,method,dev_MAE,adopted,locked_test_MAE
+E0,Existing QRF (4-config grid),26.03471957268218,baseline,47.91314311298353
+E1,TPE-optimised hyper-parameters (+anchor option),24.810377718428082,True,
+E2,improved causal features (group ablation),20.287676459366654,True,
+E3,feature selection (permutation-importance RFE / correlation pruning),19.977107974055706,True,
+E4,Extra-Trees quantile forest,20.28004578405189,False,
+Optimised QRF (E1-E4 as adopted),"Optimized QRF (E3, anchored)",19.977107974055706,True,44.62674581922635
+E5,residual correction: E5b LightGBM(L1) residual,,False,44.60368025747202
+E6,"Optimized QRF (E3, anchored)",,True,44.62674581922635

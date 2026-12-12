@@ -1,0 +1,46 @@
+run_id,file,description,bytes,sha256
+20261207T051239,02_chronological_splits.csv,chronological boundaries and row counts of every split,800,d4efc1bf96b76b69c6d8c5e1bc4a2034f0e25bfafeffd0ce3f4502d9c6892ddd
+20261207T051239,03_row_exclusion_report.csv,rows by partition and eligibility/exclusion reason (rule = Objective 2.1 eligibility manifest),431,23b3d0a7ca2a780a11daa89cf4e8de10663f48beeb3ff2656300b87fb892a1aa
+20261207T051239,03b_hourly_grid_report.csv,"regular hourly grid: rows present, missing hours, unobserved targets (nothing is filled)",402,5b8c6d8fafb0f3cf0a110d16787fd6641d4219bf974930676b5eccf7f9da204f
+20261207T051239,04a_baselines_on_development_blocks.csv,baseline metrics on tuning-fold validation blocks and the calibration block (development data only),1181,c0eb55e494a14a3288c9113fa67bbd021f0783db9859fe0310e231120d034c4d
+20261207T051239,04_tbats_tuning_by_fold.csv,"TBATS tuning: sequential one-step validation MAE/RMSE, AIC, chosen harmonics / ARMA orders, fit segment and fit time per configuration and fold",3434,010cd20bef0366f43bacc60b05a90322c634e6f184ac141399ac79183c1fa231
+20261207T051239,04_tbats_tuning_summary.csv,TBATS tuning summary (mean over folds) and selected configuration,946,e22b8c762f2f130f4c8aedffc99c55f3f357e78f4b2ad7700c5e8ed9438399d5
+20261207T051239,figures/diag_tbats_components.png,TBATS level / trend / seasonal / ARMA components (state recursion over the fit segment),591063,958bd5d8a1671f02e51a0537840334946d353b828635d3170ebc654a1e590965
+20261207T051239,05_tbats_ljung_box.csv,Ljung-Box tests on TBATS one-step residuals (in-sample with model_df = ARMA orders; out-of-sample without df adjustment),472,c6e8b6622bd1154b79b5d68a7dec06ac1a19e861e4ebe0846214b7f12dced5fc
+20261207T051239,figures/diag_tbats_residuals.png,"TBATS residual ACF (in-sample and calibration), residual histogram and calibration forecast trace",502720,cbce0aa3d4b67edac575491dd55f7c15493b48bf04cc8d259519dfb4b4115cad
+20261207T051239,models/tbats_final_model.pkl,"fitted TBATS model (pickle of tbats.abstract.Model: parameters, matrices, final state)",73285,365c95f0238b7e814777063dcb28a08f42871bccb452e798946b63e2b158da9b
+20261207T051239,tbats_parameters.csv,"final TBATS parameters (smoothing, damping, Box-Cox, seasonal gammas, ARMA coefficients, harmonics, initial and final state)",1416,5a11e596dedac35f44de655d395dfac2a2e5e5dbbf8a9ce0430e42a4b1a6a30a
+20261207T051239,frozen_tbats_and_calibration_config.json,"frozen TBATS configuration, fit-segment boundaries, parameters summary and conformal adjustment (fixed BEFORE test evaluation)",2609,a278487003f78681d1bde61fb282e315c19d570aa6601c1abc3c3fbc9d59fd9f
+20261207T051239,06b_lookahead_perturbation_test.csv,perturbation test: a forecast must not react to its own target (or later data) but must react to the previous hour,455,ec71296a26b8578f683b7ac270b66d7b33b5599ad187ba2b6aa62e7fea183126
+20261207T051239,06_test_predictions.csv,"locked-test predictions: actual, TBATS forecasts, conformal and native-Gaussian bounds, baselines (identical timestamps)",420086,2462cc6ea7359290528f061829f53ad80aa2b95311a6cfb262feee9e6f62dab2
+20261207T051239,07_point_metrics.csv,point-forecast metrics: TBATS and baselines (common and own-availability sets),939,083cd00840cfc9077834c7ee577a792f7514173d04e52b059fe7cc7898918378
+20261207T051239,07b_evaluation_sample_accounting.csv,evaluated / missing / excluded observations per model and the common evaluation sample,470,fb48486ba2e16cd1a483be12c05d64ace23dda910b3a6136bfcaf89b1a078039
+20261207T051239,07c_common_evaluation_timestamps.csv,exact target timestamps of the common evaluation sample (identical for every model),52232,53ad94e1dc63c348d091a9e85e73d47eff4c198e1c7bb5e9c3d1419416c39ae4
+20261207T051239,08_probabilistic_interval_metrics.csv,nominal-80% interval metrics for TBATS: conformal (absolute-residual) vs native Gaussian reference; common and own-availability sets,1129,ab2eb44f889dcebde873b63307a857bc6554d886c2cf2d167e59b6895670be3a
+20261207T051239,08_conformal_calibration_curve.csv,"nominal vs observed coverage of absolute-residual conformal intervals at several levels (locked test, common sample)",332,1001355e0d6d96a76596236aa790086e5f851dfed622a4764d7a53606b34ef3f
+20261207T051239,09_final_comparison_table.csv,"final comparison: point, interval and runtime metrics for TBATS and baselines on the common sample",861,5b3ea83fe6e185406b4d6de17278194098e2645b71b3b4e37e54516960b4fbde
+20261207T051239,09_model_evaluation_summary.csv,concise evaluation summary (point on common set; interval methods),1718,161f89ff533ba4dd1d91381508f7660f184d3d04a0a7ccdf507686645a390840
+20261207T051239,10_error_by_hour.csv,MAE by target hour for TBATS and baselines (common sample; descriptive),1885,ef082233aa9f586f72b493082c619590dbac53625a34d84dd96661c4ea1fa88e
+20261207T051239,10_error_by_day_of_week.csv,"MAE by target day of week, 0=Monday, for TBATS and baselines (common sample; descriptive)",554,8c89f717b1a3c0f103c684f95c7f7c9b9df4e05b1befc97264df42e81ac668ad
+20261207T051239,10_coverage_and_error_by_month.csv,monthly MAE (TBATS and baselines) and TBATS conformal coverage (descriptive drift check),523,2ae41c8ca6eabcc37533e3f9bde3a542a19e957e0c49917a8a66bfba207dfbf6
+20261207T051239,10_bias_by_hour.csv,mean residual (actual - forecast) by target hour for TBATS,534,86686040576910bfd3d152ed7ad7eab639145caea06d98f1ada589fc056779b8
+20261207T051239,10_residual_summary.csv,"residual summary statistics for TBATS and baselines on the common sample (bias, spread, shape, autocorrelation at 1/24/168 h)",808,1e27b74b585f47cdeb8a78045e9735fee333dc0f29c182336ed28bd94432568b
+20261207T051239,10_test_residual_ljung_box.csv,Ljung-Box on locked-test one-step residuals (gaps closed by dropping missing hours; descriptive),123,8bdd044ee52c59a34f1bbf5dd40d86e3ec57a0fb282bca77f8fc869be4f439e3
+20261207T051239,10_worst_24h_period.csv,rows of the worst 24 h window for TBATS (own MAE criterion),3136,d76d70bb1efe15f4b7341d971cbcd0b0287ebb287bdd1029939b36e72b3bc12d
+20261207T051239,figures/fig2_tbats_forecast_trace.png,actual vs TBATS forecast with calibrated interval,597123,10074dad95f62843328997b44cb98af63863effb63ad6e3abcd36ef421b137c1
+20261207T051239,figures/fig3a_all_models_trace.png,"actual vs predicted, TBATS and baselines, same window",664450,afbfe86be71e6aa4c555160d1c4dd66f7728b02d29bb681a07f30191c8958c0f
+20261207T051239,figures/fig3c_tbats_vs_baselines_trace.png,"actual vs TBATS vs each baseline, same window",1169389,5ae1350eab2de482e29485a4da2a3df4fcba7f45245fddb2a5f2a3f37c6d9c70
+20261207T051239,figures/fig3b_actual_vs_predicted_scatter.png,"actual vs predicted scatter for TBATS and baselines (common sample, identical axes)",935223,3eac6e8d862993ee5a52b264619ea57003ff3e7b130c96fa8f81d49aaaf22338
+20261207T051239,figures/fig4_calibrated_interval_behaviour.png,rolling coverage and width of the TBATS calibrated interval over the locked test,222639,59ef51316df62716418e02acec8545c4112c59bf2a9d897b1d6f97ac27131352
+20261207T051239,figures/fig5_residual_distributions.png,residual histogram and Q-Q plot for TBATS,152613,c59621e3e74eeee8cff71767ae933a8220b057b1d4d0cb72924a1e5e04281e08
+20261207T051239,figures/fig6_residuals_over_time.png,residuals over time for TBATS,412600,52872f7b21a758c9f72a5dd3e03d48cc9b4704d26ca066f80c426bf4f0bd3f6e
+20261207T051239,figures/fig7_error_by_hour.png,MAE by hour of day for TBATS and baselines,244434,10986217e97714da31be33801ebbb05d9074dcb5cd53b2a5a4ba04066f67e582
+20261207T051239,figures/fig8_error_by_day_of_week.png,MAE by day of week for TBATS and baselines,77658,93df0752d8dcd65d29108964fb784d3466f859d8ea6e01e585a73034f4ad8bfb
+20261207T051239,figures/fig9_worst_24h.png,worst contiguous 24-hour period for TBATS (by its own MAE),368874,cf4a2c1cdd4fce63e759b84de40415f4216a4193007ae83994fb9a2fd5e15c32
+20261207T051239,figures/fig10_interval_coverage_comparison.png,"TBATS coverage: calibration curve, monthly coverage, below/above misses (conformal vs native Gaussian)",268571,f4a1c66c1101f9b8dd741d9881bdbe7116239dda399071dcb83d384898ce22f9
+20261207T051239,figures/fig11_model_performance_comparison.png,point performance of TBATS and baselines; TBATS interval performance,204250,f698e8553b86ec2ef02a25e66c7ab52c43be69c4cfb92938b44a61b0279efc55
+20261207T051239,figures/fig12_runtime.png,TBATS computational cost per stage,76116,dbc6b077116c16f003e1fe7ee622a0ca40fa06362befa98c9f5463d7ac76e8a0
+20261207T051239,selected_features_objective_2_1.txt,exact ordered Objective 2.1 predictor list (validated and used for the persistence-eligibility check; TBATS uses none),3214,8e59b30b218c7006d8f18f34b581b090063d4c685e3195b845263606265356b6
+20261207T051239,final_report.md,final report generated from this run's measured results,5312,fa2d0d20a773cd41cb87433355d7b4f9a5bb15cfab92eef410c730bf44e25ca9
+20261207T051239,01_input_validation_checks.csv,"validation table incl. design, leakage and reproducibility checks",7142,b6f1fa5958a155030ce36bb6f6604984ebf3d71d27c9a9caa3ef9302679e37be
+20261207T051239,run_metadata.json,"seeds, package versions, input paths and hashes, config, boundaries, selected configurations, timings, check summary",8812,fd0b27988319331ba4db4ecc89fe158911d5908c7603d8e1b269eb804d7b527e

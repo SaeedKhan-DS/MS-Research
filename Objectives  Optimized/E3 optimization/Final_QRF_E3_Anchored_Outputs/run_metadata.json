@@ -1,0 +1,562 @@
+{
+ "run_id": "20261204T053258",
+ "started": "2026-12-04 05:32:58.058349",
+ "finished": "2026-12-04 05:42:57.166673",
+ "python": "3.13.18",
+ "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "packages": {
+  "sklearn": "1.6.1",
+  "joblib": "1.6.0",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pyarrow": "23.0.1",
+  "shap": "0.54.1"
+ },
+ "seed": 42,
+ "config": {
+  "horizon_hours": 1,
+  "seed": 42,
+  "n_jobs": -1,
+  "mount_drive": true,
+  "quantiles": {
+   "P10": 0.1,
+   "P50": 0.5,
+   "P90": 0.9
+  },
+  "nominal_coverage": 0.8,
+  "conformal_levels": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "calibration_fold": 3,
+  "validation_folds": [
+   1,
+   2
+  ],
+  "min_calibration_rows": 300,
+  "mape_min_denominator": 1.0,
+  "reload_tolerance": 1e-08,
+  "n_selected_features": 40,
+  "anchored": true,
+  "final_n_estimators": 100,
+  "frozen_hyperparameters": {
+   "min_samples_leaf": 3,
+   "min_samples_split": 8,
+   "max_features": 0.37551111824366074,
+   "max_depth": null,
+   "bootstrap": false,
+   "criterion": "friedman_mse"
+  },
+  "representative_window_hours": 168,
+  "boot_block_hours": 24,
+  "boot_reps": 2000,
+  "xai": {
+   "perm_repeats": 5,
+   "n_explain": 150,
+   "n_background": 25,
+   "shap_permutations": 5,
+   "n_dependence": 5
+  }
+ },
+ "hyperparameters": {
+  "n_estimators": 100,
+  "anchored": true,
+  "min_samples_leaf": 3,
+  "min_samples_split": 8,
+  "max_features": 0.37551111824366074,
+  "max_depth": null,
+  "bootstrap": false,
+  "criterion": "friedman_mse"
+ },
+ "selected_features": [
+  "y__diff1",
+  "y__diff6",
+  "y__diff24",
+  "y__diff168",
+  "y__pct1",
+  "y__pct24",
+  "y__pct168",
+  "y__slope6",
+  "y__slope24",
+  "y__momentum24",
+  "wx_temperature__diff24",
+  "wx_temperature__rstd12",
+  "wx_humidity__rstd12",
+  "wx_precipitation__lag3",
+  "wx_precipitation__diff3",
+  "wx_cdd__sum24",
+  "wx_temp_x_weekend",
+  "cyc_hour_sin",
+  "cyc_hour_cos",
+  "seas_fourier_annual3_cos",
+  "cal_hour",
+  "cal_dow",
+  "atto_temperature_2m__paper_std12",
+  "atto_temperature_2m__paper_skew12",
+  "atto_temperature_2m__paper_minmax24",
+  "atto_temperature_2m__paper_lag128",
+  "atto_temperature_2m__paper_minmax128",
+  "atto_relative_humidity_2m__paper_std24",
+  "atto_wind_speed_10m__paper_kurt128",
+  "chak_relative_humidity_2m__paper_std12",
+  "chak_relative_humidity_2m__paper_p5012",
+  "chak_relative_humidity_2m__paper_minmax128",
+  "jehl_relative_humidity_2m__paper_std12",
+  "rawa_temperature_2m__paper_skew12",
+  "rawa_temperature_2m__paper_lag128",
+  "rawa_temperature_2m__paper_kurt128",
+  "rawa_relative_humidity_2m__paper_minmax12",
+  "opt_chg_yday",
+  "opt_yday_ramp",
+  "opt_week_ramp"
+ ],
+ "splits": [
+  {
+   "set": "final training block",
+   "first_origin": "2023-08-03 07:00:00",
+   "last_origin": "2025-01-11 03:00:00",
+   "n_rows": 12306,
+   "rule": "usable development rows with target_time < 2025-01-11 05:00:00"
+  },
+  {
+   "set": "validation fold 1 - train",
+   "first_origin": "2023-08-03 07:00:00",
+   "last_origin": "2024-09-09 19:00:00",
+   "n_rows": 9685,
+   "rule": "expanding window"
+  },
+  {
+   "set": "validation fold 1 - validation",
+   "first_origin": "2024-09-09 21:00:00",
+   "last_origin": "2024-11-10 12:00:00",
+   "n_rows": 1141,
+   "rule": "next chronological block"
+  },
+  {
+   "set": "validation fold 2 - train",
+   "first_origin": "2023-08-03 07:00:00",
+   "last_origin": "2024-11-10 11:00:00",
+   "n_rows": 10826,
+   "rule": "expanding window"
+  },
+  {
+   "set": "validation fold 2 - validation",
+   "first_origin": "2024-11-10 13:00:00",
+   "last_origin": "2025-01-11 04:00:00",
+   "n_rows": 1480,
+   "rule": "next chronological block"
+  },
+  {
+   "set": "calibration block",
+   "first_origin": "2025-01-11 05:00:00",
+   "last_origin": "2025-03-13 20:00:00",
+   "n_rows": 1480,
+   "rule": "usable development rows in 2.1 fold-3 validation block"
+  },
+  {
+   "set": "locked test (eligible)",
+   "first_origin": "2025-03-13 22:00:00",
+   "last_origin": "2025-06-30 16:00:00",
+   "n_rows": 2611,
+   "rule": "2.1 locked_test_row_eligible_for_later_evaluation"
+  }
+ ],
+ "q_hat": 4.0,
+ "inputs": {
+  "folder": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs",
+  "sha256": {
+   "full": "6714e7f21b3479c5b1b14d8065f8a5bda9f1d171c4466db46383e8c1f46f85fb",
+   "elig": "32fe8a77df3b80aff49950855adc756f239a2115bbc1d85044b564e286a65fba",
+   "manifest": "c36c803036cc30fb811651c3b725ad6b61447e898e4f7aad92ca9e0aa6216d44",
+   "decisions": "bc202b5e230ba2a4371a621d24093978de994d0a230a5728a3a6a94fe75c7893",
+   "val21": "81e12c84e77b1dd1577ab175db8f2d8e6724120cbaa02d7a245920f9bb9c2d6d",
+   "meta21": "26b7ec12146a8e132c6eeecb68107d3feb61b29d145d2bbb122e8a7f32772804",
+   "handoff": "666665bca0ecf1aa59bdc62b90e0631e143fa6231b9cc9f16517b70bfbfd316a"
+  }
+ },
+ "checks": [
+  {
+   "section": "provenance",
+   "check": "required artifacts present (full-row parquet, eligibility CSV, manifest)",
+   "status": "PASS",
+   "result": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2.1/Objective_2_1_Outputs"
+  },
+  {
+   "section": "provenance",
+   "check": "SHA-256 of objective_2_1_selected_features_full_rows.parquet equals the Objective 2.1 manifest value",
+   "status": "PASS",
+   "result": "in manifest"
+  },
+  {
+   "section": "provenance",
+   "check": "SHA-256 of objective_2_1_modeling_eligibility.csv equals the Objective 2.1 manifest value",
+   "status": "PASS",
+   "result": "in manifest"
+  },
+  {
+   "section": "provenance",
+   "check": "manifest row counts equal loaded row counts",
+   "status": "PASS",
+   "result": "full 17410, elig 17410"
+  },
+  {
+   "section": "provenance",
+   "check": "artifacts are not synthetic demo output",
+   "status": "PASS",
+   "result": "synthetic flag = False"
+  },
+  {
+   "section": "provenance",
+   "check": "Objective 2.1 validation summary contains no FAIL",
+   "status": "PASS",
+   "result": "{'PASS': 32, 'INFO': 2, 'NOT_PERFORMED': 1}"
+  },
+  {
+   "section": "provenance",
+   "check": "Objective 2.1 horizon is 1 h",
+   "status": "PASS",
+   "result": "1"
+  },
+  {
+   "section": "schema",
+   "check": "full-row file has the documented metadata columns",
+   "status": "PASS",
+   "result": "[]"
+  },
+  {
+   "section": "schema",
+   "check": "eligibility manifest has the documented columns",
+   "status": "PASS",
+   "result": "[]"
+  },
+  {
+   "section": "schema",
+   "check": "feature column names are unique",
+   "status": "PASS",
+   "result": "0"
+  },
+  {
+   "section": "schema",
+   "check": "at least one predictor",
+   "status": "PASS",
+   "result": "126 Objective 2.1 predictors"
+  },
+  {
+   "section": "schema",
+   "check": "all predictors are numeric/boolean",
+   "status": "PASS",
+   "result": "[]"
+  },
+  {
+   "section": "schema",
+   "check": "no target / metadata / diagnostic / forecast-weather / unverified-calendar columns among predictors",
+   "status": "PASS",
+   "result": "[]"
+  },
+  {
+   "section": "schema",
+   "check": "predictors == Objective 2.1 consensus RETAIN set",
+   "status": "PASS",
+   "result": "126 vs 126; sym.diff 0"
+  },
+  {
+   "section": "alignment",
+   "check": "forecast origins unique and strictly chronological",
+   "status": "PASS",
+   "result": "2023-07-06 08:00:00 -> 2025-06-30 17:00:00"
+  },
+  {
+   "section": "alignment",
+   "check": "row_id unique and equals canonical position",
+   "status": "PASS",
+   "result": ""
+  },
+  {
+   "section": "alignment",
+   "check": "full-row and eligibility timestamps identical row by row",
+   "status": "PASS",
+   "result": ""
+  },
+  {
+   "section": "alignment",
+   "check": "target_time - forecast_origin == exactly 1 hour for every row",
+   "status": "PASS",
+   "result": "['0 days 01:00:00']"
+  },
+  {
+   "section": "alignment",
+   "check": "regular hourly origin grid",
+   "status": "PASS",
+   "result": "0 non-hourly steps (informational)"
+  },
+  {
+   "section": "alignment",
+   "check": "no duplicate rows (ignoring row_id)",
+   "status": "PASS",
+   "result": "0"
+  },
+  {
+   "section": "values",
+   "check": "no infinite predictor values",
+   "status": "PASS",
+   "result": "0"
+  },
+  {
+   "section": "values",
+   "check": "audit_n_missing_selected_features equals recomputed missing count",
+   "status": "PASS",
+   "result": ""
+  },
+  {
+   "section": "values",
+   "check": "target has no infinities; NaN positions equal eligibility target_observed==False (target never imputed)",
+   "status": "PASS",
+   "result": "2 missing targets"
+  },
+  {
+   "section": "partitions",
+   "check": "partition labels are the documented set",
+   "status": "PASS",
+   "result": "{'development': 14797, 'locked_test': 2612, 'purge_target_in_locked_period': 1}"
+  },
+  {
+   "section": "partitions",
+   "check": "locked test is one contiguous block after all development origins",
+   "status": "PASS",
+   "result": "locked from 2025-03-13 22:00:00"
+  },
+  {
+   "section": "partitions",
+   "check": "all development TARGET times precede the locked test start (purge verified)",
+   "status": "PASS",
+   "result": "last dev target 2025-03-13 21:00:00"
+  },
+  {
+   "section": "partitions",
+   "check": "usable-development rows are development rows with observed target",
+   "status": "PASS",
+   "result": ""
+  },
+  {
+   "section": "partitions",
+   "check": "locked-test-eligible rows are locked-test rows with observed target",
+   "status": "PASS",
+   "result": ""
+  },
+  {
+   "section": "target definition",
+   "check": "origin demand verified as an available predictor (development rows only) -> valid anchor",
+   "status": "PASS",
+   "result": "matching predictor(s): ['y__lag1']"
+  },
+  {
+   "section": "target definition",
+   "check": "target equals Objective 1 demand at origin + 1 h (equality only; all rows)",
+   "status": "PASS",
+   "result": "0 mismatches in 17410 rows; source 01_analysis_ready_dataset.parquet"
+  },
+  {
+   "section": "design",
+   "check": "calibration and final-training rows are disjoint usable development rows",
+   "status": "PASS",
+   "result": "train 12306, calibration 1480"
+  },
+  {
+   "section": "design",
+   "check": "every final-training TARGET time precedes the calibration start (no label overlap)",
+   "status": "PASS",
+   "result": "last train target 2025-01-11 04:00:00 < 2025-01-11 05:00:00"
+  },
+  {
+   "section": "design",
+   "check": "calibration block ends before the locked test start (targets included)",
+   "status": "PASS",
+   "result": "2025-03-13 20:00:00 / last target 2025-03-13 21:00:00 < 2025-03-13 22:00:00"
+  },
+  {
+   "section": "design",
+   "check": "calibration block large enough for the conformal rank",
+   "status": "PASS",
+   "result": "n=1480, k=1185"
+  },
+  {
+   "section": "design",
+   "check": "validation fold 1: train targets precede validation; validation ends before calibration; train within final-train block",
+   "status": "PASS",
+   "result": "train 9685 (<= 2024-09-09 20:00:00), val 1141 (2024-09-09 21:00:00 -> 2024-11-10 12:00:00)"
+  },
+  {
+   "section": "design",
+   "check": "validation fold 2: train targets precede validation; validation ends before calibration; train within final-train block",
+   "status": "PASS",
+   "result": "train 10826 (<= 2024-11-10 12:00:00), val 1480 (2024-11-10 13:00:00 -> 2025-01-11 04:00:00)"
+  },
+  {
+   "section": "design",
+   "check": "locked test rows lie after calibration block and are not in any training/validation set",
+   "status": "PASS",
+   "result": "2611 eligible test rows from 2025-03-13 22:00:00"
+  },
+  {
+   "section": "features",
+   "check": "feature list in best_model_selected_features.txt is identical (content and order) to best_model_selected_features.txt",
+   "status": "PASS",
+   "result": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/best_model_selected_features.txt"
+  },
+  {
+   "section": "features",
+   "check": "feature list in E3_decision.json is identical (content and order) to best_model_selected_features.txt",
+   "status": "PASS",
+   "result": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/E3_decision.json"
+  },
+  {
+   "section": "features",
+   "check": "feature list in frozen_optimized_model_and_calibration_config.json is identical (content and order) to best_model_selected_features.txt",
+   "status": "PASS",
+   "result": "/content/drive/My Drive/MS Research work/Final Year Research/Proposed forecasting work/Objective 2/RandomForest_Optimization_Outputs/frozen_optimized_model_and_calibration_config.json"
+  },
+  {
+   "section": "features",
+   "check": "exactly 40 unique selected features",
+   "status": "PASS",
+   "result": "40 features"
+  },
+  {
+   "section": "features",
+   "check": "every selected feature is an Objective 2.1 predictor or an E2 'diff' feature",
+   "status": "PASS",
+   "result": "[]"
+  },
+  {
+   "section": "features",
+   "check": "E2 diff features are causal: recomputed from demand truncated at the forecast origin, identical for 120 random origins",
+   "status": "PASS",
+   "result": "0 mismatches []"
+  },
+  {
+   "section": "features",
+   "check": "locked-test targets are masked while development features are built",
+   "status": "PASS",
+   "result": "masked from 2025-03-13 22:00:00"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'anchored' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON True vs here True"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'forest' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON 'rf' vs here 'rf'"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'bootstrap' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON False vs here False"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'max_depth' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON None vs here None"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'min_samples_split' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON 8 vs here 8"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'min_samples_leaf' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON 3 vs here 3"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON parameter 'criterion' equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON 'friedman_mse' vs here 'friedman_mse'"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON max_features equals the configuration used here",
+   "status": "PASS",
+   "result": "JSON 0.37551111824366074 vs here 0.37551111824366074"
+  },
+  {
+   "section": "frozen-config",
+   "check": "frozen JSON n_estimators / seed / selection source / feature count",
+   "status": "PASS",
+   "result": "n_estimators 100, seed 42, source E3, n_features 40"
+  },
+  {
+   "section": "calibration",
+   "check": "quantile crossing before ordering is zero on the calibration block (expected by QRF construction)",
+   "status": "PASS",
+   "result": "{'lower_gt_median': 0, 'median_gt_upper': 0, 'any': 0, 'max_violation': 0.0}"
+  },
+  {
+   "section": "reproducibility",
+   "check": "saved model reloads and reproduces the calibration quantiles (max abs diff <= 1e-08)",
+   "status": "PASS",
+   "result": "max abs diff 0.000e+00"
+  },
+  {
+   "section": "reproducibility",
+   "check": "QRF leaf weights sum to 1 for every calibration row (tolerance 1e-9)",
+   "status": "PASS",
+   "result": "max |sum(w) - 1| = 4.441e-16"
+  },
+  {
+   "section": "reproducibility",
+   "check": "this refit reproduces the originally saved best_optimized_qrf.joblib on the calibration block (max abs diff <= 1e-8)",
+   "status": "PASS",
+   "result": "max abs diff 0.000e+00; original sklearn 1.6.1, here 1.6.1; same feature order: True"
+  },
+  {
+   "section": "reproducibility",
+   "check": "q_hat equals the conformal adjustment stored in the frozen configuration",
+   "status": "PASS",
+   "result": "here 4.0 vs frozen 4.0"
+  },
+  {
+   "section": "locked-test",
+   "check": "development features are identical whether or not locked-test targets are visible (no backward leakage into development)",
+   "status": "PASS",
+   "result": "recomputed with the full demand history"
+  },
+  {
+   "section": "locked-test",
+   "check": "origin demand equals the anchor predictor 'y__lag1' on the locked-test rows (info)",
+   "status": "PASS",
+   "result": "100.00 % of rows"
+  },
+  {
+   "section": "reproducibility",
+   "check": "all metrics match the experimental notebook's saved E3-anchored results (tolerance 1e-3)",
+   "status": "PASS",
+   "result": "14/14 match"
+  },
+  {
+   "section": "xai",
+   "check": "SHAP additivity: sum of SHAP values + base value = residual-QRF quantile (max abs error < 1e-6)",
+   "status": "PASS",
+   "result": "max abs error 5.68e-14"
+  },
+  {
+   "section": "xai",
+   "check": "final P50 = mean background anchor + base + anchor contribution + sum of feature SHAP values (max abs error < 1e-6)",
+   "status": "PASS",
+   "result": "max abs error 1.14e-13"
+  }
+ ]
+}

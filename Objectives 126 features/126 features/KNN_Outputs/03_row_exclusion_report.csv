@@ -1,0 +1,8 @@
+partition,reason,n_rows
+development,core predictors incomplete (history warm-up / look-back gap),1008
+development,eligible,13787
+development,origin_not_observed (missing hour),1
+development,target_missing (last origin or missing/invalid target hour),1
+locked_test,eligible,2611
+locked_test,target_missing (last origin or missing/invalid target hour),1
+purge_target_in_locked_period,purged: target falls in the locked test period,1
